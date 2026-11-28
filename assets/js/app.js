@@ -18,26 +18,68 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const hasGSAP = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
-  const hasData = typeof PROJECTS_DATA !== 'undefined' && typeof SKILLS_DATA !== 'undefined';
+  const hasData = typeof PROJECTS_DATA !== 'undefined' && Array.isArray(PROJECTS_DATA);
+  const ORIGINAL_TITLE = document.title;
 
   let lenis = null;
 
   /* ==========================================================================
-     RENDU DES DONNÉES
+     HYDRATATION DU CONTENU STATIQUE (index.html)
      ========================================================================== */
-  function renderStats() {
-    const el = $('#stats');
-    if (!el) return;
-    const stats = [
-      { value: PROJECTS_DATA.length, label: 'Projets sélectionnés' },
-      { value: SKILLS_DATA.languages.length + SKILLS_DATA.tools.length, label: 'Langages & outils' },
-      { value: EXPERIENCES_DATA.length, label: 'Expériences terrain' }
-    ];
-    el.innerHTML = stats.map((s) => `
-      <div class="stat">
-        <span class="stat-value" data-count="${s.value}">${pad(s.value)}</span>
-        <span class="stat-label mono">${esc(s.label)}</span>
-      </div>`).join('');
+  function hydrateContent() {
+    const cards = $$('.project-card[data-project]');
+    $$('[data-projects-total]').forEach((e) => { e.textContent = pad(cards.length); });
+
+    if (hasData) {
+      const dataById = new Map(PROJECTS_DATA.map((p) => [p.id, p]));
+      const domIds = new Set(cards.map((c) => c.dataset.project));
+      domIds.forEach((id) => {
+        if (!dataById.has(id)) {
+          console.warn('[Portfolio] Carte HTML sans fiche dans projects-data.js :', id);
+        }
+      });
+      dataById.forEach((_, id) => {
+        if (!domIds.has(id)) {
+          console.warn('[Portfolio] Fiche dans projects-data.js sans carte HTML :', id);
+        }
+      });
+
+      cards.forEach((card) => {
+        const id = card.dataset.project;
+        const p = dataById.get(id);
+        if (!p) return;
+        const imgs = Array.isArray(p.images) ? p.images : [];
+        const countEl = card.querySelector('.project-count');
+        if (countEl) {
+          if (imgs.length > 1) {
+            countEl.textContent = `${imgs.length} captures`;
+            countEl.hidden = false;
+          } else {
+            countEl.hidden = true;
+          }
+        } else if (imgs.length > 1) {
+          const stage = card.querySelector('.project-stage');
+          if (stage) {
+            const badge = document.createElement('span');
+            badge.className = 'project-count mono';
+            badge.textContent = `${imgs.length} captures`;
+            stage.appendChild(badge);
+          }
+        }
+
+        const coverImg = card.querySelector('.project-window-screen img');
+        const coverSrc = coverImg?.getAttribute('src') || '';
+        if (imgs[0] && coverSrc && coverSrc !== imgs[0]) {
+          console.warn('[Portfolio] Couverture de carte différente de images[0] :', id, coverSrc, '!=', imgs[0]);
+        }
+      });
+    }
+
+    const marquee = $('#marquee-track');
+    if (marquee && !reduceMotion && marquee.children.length > 0 && !marquee.dataset.duped) {
+      marquee.innerHTML += marquee.innerHTML;
+      marquee.dataset.duped = '1';
+    }
   }
 
   const IMAGE_DIMENSIONS = {
@@ -117,63 +159,12 @@
     });
   }
 
-  const PROJECT_PRESENTATION = {
-    'mocapia-idia-tech': { tone: 'sky', theme: 'light', windowLabel: 'Mocapia — Desktop Studio' },
-    'homelab-system': { tone: 'horizon', theme: 'dark', windowLabel: 'Homelab — Raspberry Pi 5' },
-    'particles': { tone: 'mist', theme: 'dark', windowLabel: 'Go-Particles — Simulation 2D' },
-    'f7': { tone: 'cloud-pink', theme: 'dark', windowLabel: 'Flip7 — Kotlin Desktop' },
-    'chess': { tone: 'dawn', theme: 'light', windowLabel: 'Échecs TCP — Client Pygame' },
-    'facturation': { tone: 'glacier', theme: 'dark', windowLabel: 'Facturation — Boulangerie' }
-  };
-
-  function renderProjects() {
-    const grid = $('#projects-grid');
-    if (!grid) return;
-    $$('[data-projects-total]').forEach((e) => { e.textContent = pad(PROJECTS_DATA.length); });
-
-    grid.innerHTML = PROJECTS_DATA.map((p, i) => {
-      const cover = (p.images && p.images[0]) || '';
-      const count = (p.images && p.images.length) || 0;
-      const tags = (p.tags || []).slice(0, 4).map((t) => `<li class="tag">${esc(t)}</li>`).join('');
-      const pres = PROJECT_PRESENTATION[p.id] || { tone: 'sky', theme: 'light', windowLabel: p.categoryLabel };
-      const featuredClass = i < 2 && p.featured ? ' project-card--featured' : '';
-
-      return `
-      <article class="project-card${featuredClass}" data-index="${i}" data-category="${esc(p.category)}" data-featured="${p.featured ? '1' : '0'}">
-        <button class="project-stage" type="button" data-open="${esc(p.id)}" data-tone="${esc(pres.tone)}" aria-label="Voir le projet ${esc(p.title)}">
-          <span class="project-window" data-theme="${esc(pres.theme)}">
-            <span class="project-window-bar" aria-hidden="true">
-              <span class="window-dots"><i></i><i></i><i></i></span>
-              <span class="window-title mono">${esc(pres.windowLabel)}</span>
-            </span>
-            <span class="project-window-screen">
-              <img src="${esc(cover)}" alt="Aperçu du projet ${esc(p.title)}"${imgDimsAttrs(cover)} data-fallback-title="${esc(p.title)}" loading="lazy" decoding="async">
-            </span>
-          </span>
-          ${p.badge ? `<span class="project-badge mono">${esc(p.badge)}</span>` : ''}
-          ${count > 1 ? `<span class="project-count mono">${count} captures</span>` : ''}
-        </button>
-        <div class="project-body">
-          <div class="project-meta mono">
-            <span class="project-num">${pad(i + 1)}</span>
-            <span>${esc(p.categoryLabel)}</span>
-            <span>${esc(p.year)}</span>
-          </div>
-          <h3 class="project-title">${esc(p.title)}</h3>
-          <p class="project-sub mono">${esc(p.subtitle)}</p>
-          <p class="project-summary">${esc(p.summary)}</p>
-          <ul class="tags">${tags}</ul>
-          <button class="project-cta" type="button" data-open="${esc(p.id)}">Ouvrir la fiche <span aria-hidden="true">↗</span></button>
-        </div>
-      </article>`;
-    }).join('');
-  }
-
   function initProjectFilters() {
     const bar = $('#projects-filters');
     const grid = $('#projects-grid');
     if (!bar || !grid) return;
 
+    const cards = $$('.project-card', grid);
     const groups = [
       { id: 'all', label: 'Tous', match: () => true },
       { id: 'logiciel', label: 'Logiciel & IA', match: (c) => c === 'logiciel' },
@@ -182,7 +173,7 @@
     ];
 
     bar.innerHTML = groups.map((g, idx) => {
-      const n = PROJECTS_DATA.filter((p) => g.match(p.category)).length;
+      const n = cards.filter((card) => g.match(card.dataset.category)).length;
       return `<button class="filter-pill${idx === 0 ? ' is-active' : ''}" type="button" role="tab" aria-selected="${idx === 0}" data-filter="${g.id}">${esc(g.label)} <span class="filter-count">${pad(n)}</span></button>`;
     }).join('');
 
@@ -198,7 +189,6 @@
         b.setAttribute('aria-selected', String(active));
       });
 
-      const cards = $$('.project-card', grid);
       const shown = [];
       cards.forEach((card) => {
         const visible = group.match(card.dataset.category);
@@ -213,59 +203,6 @@
       }
       if (hasGSAP) ScrollTrigger.refresh();
     });
-  }
-
-  function renderSkills() {
-    const marquee = $('#marquee-track');
-    if (marquee) {
-      const names = [...SKILLS_DATA.languages, ...SKILLS_DATA.tools].map((s) => s.name);
-      const seq = names.map((n) => `<span>${esc(n)}</span><span class="sep">✶</span>`).join('');
-      marquee.innerHTML = reduceMotion ? seq : seq + seq;
-    }
-
-    const groups = $('#skills-groups');
-    if (!groups) return;
-    const defs = [
-      { title: 'Langages', items: SKILLS_DATA.languages.map((s) => ({ name: s.name, desc: s.desc, meta: s.level })) },
-      { title: 'Outils', items: SKILLS_DATA.tools.map((s) => ({ name: s.name, desc: s.desc, meta: '' })) },
-      { title: 'Méthodes', items: SKILLS_DATA.methodologies.map((s) => ({ name: s.title, desc: s.desc, meta: '' })) }
-    ];
-    groups.innerHTML = defs.map((g, i) => `
-      <div class="skill-group">
-        <h3 class="skill-group-title mono">(${pad(i + 1)}) ${esc(g.title)}</h3>
-        <ul>
-          ${g.items.map((it) => `
-            <li class="skill-row">
-              <span class="skill-name">${esc(it.name)}</span>
-              <span class="skill-desc">${esc(it.desc)}</span>
-              <span class="skill-level mono">${esc(it.meta)}</span>
-            </li>`).join('')}
-        </ul>
-      </div>`).join('');
-  }
-
-  function renderTimeline() {
-    const item = ({ period, title, org, desc, tag }) => `
-      <li class="tl-item">
-        <p class="tl-period mono">${esc(period)}</p>
-        <h4 class="tl-title">${esc(title)}</h4>
-        <p class="tl-org">${esc(org)}</p>
-        ${desc ? `<p class="tl-desc">${esc(desc)}</p>` : ''}
-        ${tag ? `<span class="tag">${esc(tag)}</span>` : ''}
-      </li>`;
-
-    const exp = $('#experiences-list');
-    if (exp) {
-      exp.innerHTML = EXPERIENCES_DATA.map((e) => item({
-        period: e.period, title: e.role, org: e.company, desc: e.desc, tag: e.type
-      })).join('');
-    }
-    const form = $('#formation-list');
-    if (form) {
-      form.innerHTML = TIMELINE_DATA.map((t) => item({
-        period: t.period, title: t.title, org: [t.institution, t.subtitle].filter(Boolean).join(' — '), desc: t.desc, tag: t.badge
-      })).join('');
-    }
   }
 
   /* ==========================================================================
@@ -332,6 +269,7 @@
   function initNav() {
     const menu = $('#mobile-menu');
     const toggle = $('#menu-toggle');
+    menu?.setAttribute('aria-hidden', 'true');
 
     const setMenu = (open) => {
       if (!menu || !toggle) return;
@@ -351,7 +289,7 @@
     $$('a[href^="#"]').forEach((a) => {
       a.addEventListener('click', (e) => {
         const id = a.getAttribute('href');
-        if (!id || id.length < 2) return;
+        if (!id || id.length < 2 || id.startsWith('#projet-')) return;
         const target = document.getElementById(id.slice(1));
         if (!target) return;
         e.preventDefault();
@@ -362,19 +300,37 @@
   }
 
   /* ==========================================================================
-     PANNEAU DE DÉTAIL PROJET
+     PANNEAU DE DÉTAIL PROJET & LIENS DIRECTS (#projet-<id>)
      ========================================================================== */
-  const drawer = { el: null, project: null, index: 0, lastFocus: null };
+  const drawer = { el: null, project: null, index: 0, lastFocus: null, pushedHistory: false };
+
+  function getProjectSlugFromHash() {
+    const h = window.location.hash || '';
+    return h.startsWith('#projet-') ? h.slice('#projet-'.length) : null;
+  }
+
+  function findCardTrigger(id) {
+    if (!id) return null;
+    const card = document.getElementById(`projet-${id}`);
+    return card?.querySelector('a[data-project]') || null;
+  }
+
+  function cleanProjectHash() {
+    if (window.location.hash.startsWith('#projet-')) {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  }
 
   function initDrawer() {
     drawer.el = $('#project-drawer');
     if (!drawer.el) return;
 
     document.addEventListener('click', (e) => {
-      const opener = e.target.closest('[data-open]');
+      const opener = e.target.closest('a[data-project]');
       if (opener) {
+        if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
-        openDrawer(opener.dataset.open, opener);
+        openDrawer(opener.dataset.project, { trigger: opener, pushHistory: true });
         return;
       }
       if (e.target.closest('[data-close]')) closeDrawer();
@@ -387,23 +343,64 @@
       const b = e.target.closest('button[data-i]');
       if (b) setGallery(Number(b.dataset.i));
     });
+
+    window.addEventListener('popstate', () => {
+      const slug = getProjectSlugFromHash();
+      if (slug) {
+        const found = hasData && PROJECTS_DATA.some((x) => x.id === slug);
+        if (found) {
+          drawer.pushedHistory = Boolean(window.history.state?.projectId);
+          openDrawer(slug, { pushHistory: false });
+        } else {
+          closeDrawerInternal();
+          cleanProjectHash();
+        }
+      } else {
+        drawer.pushedHistory = false;
+        closeDrawerInternal();
+      }
+    });
   }
 
-  function openDrawer(id, trigger) {
-    const i = PROJECTS_DATA.findIndex((x) => x.id === id);
-    if (i < 0) return;
-    const p = PROJECTS_DATA[i];
-    drawer.project = p;
-    drawer.lastFocus = trigger || document.activeElement;
+  function initProjectHash() {
+    const slug = getProjectSlugFromHash();
+    if (!slug) return;
+    const exists = hasData && PROJECTS_DATA.some((x) => x.id === slug);
+    if (!exists) {
+      cleanProjectHash();
+      return;
+    }
+    const openNow = () => openDrawer(slug, { trigger: findCardTrigger(slug), pushHistory: false });
+    if (window.__appReadyFired) openNow();
+    else window.addEventListener('app:ready', openNow, { once: true });
+  }
 
-    $('#drawer-index').textContent = `(${pad(i + 1)} / ${pad(PROJECTS_DATA.length)})`;
+  function openDrawer(id, { trigger = null, pushHistory = false } = {}) {
+    if (!hasData || !drawer.el) return false;
+    const i = PROJECTS_DATA.findIndex((x) => x.id === id);
+    if (i < 0) return false;
+    const p = PROJECTS_DATA[i];
+    const wasOpen = drawer.el.classList.contains('is-open');
+    drawer.project = p;
+    if (!wasOpen) {
+      drawer.lastFocus = trigger || findCardTrigger(id) || document.activeElement;
+    } else if (trigger) {
+      drawer.lastFocus = trigger;
+    }
+
+    const cards = $$('.project-card[data-project]');
+    const cardPos = cards.findIndex((c) => c.dataset.project === id);
+    const displayIndex = cardPos >= 0 ? cardPos + 1 : i + 1;
+    const displayTotal = cards.length > 0 ? cards.length : PROJECTS_DATA.length;
+
+    $('#drawer-index').textContent = `(${pad(displayIndex)} / ${pad(displayTotal)})`;
     $('#drawer-category').textContent = p.categoryLabel || '';
     $('#drawer-title').textContent = p.title;
     $('#drawer-subtitle').textContent = p.subtitle || '';
 
     const meta = [['Année', p.year], ['Contexte', p.badge], ['Catégorie', p.categoryLabel]].filter((m) => m[1]);
     $('#drawer-meta').innerHTML = meta.map(([k, v]) => `<div><dt class="mono">${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
-    $('#drawer-desc').textContent = p.description || p.summary || '';
+    $('#drawer-desc').textContent = p.description || '';
     $('#drawer-features').innerHTML = (p.features || []).map((f) => `<li>${esc(f)}</li>`).join('');
     $('#drawer-challenges').innerHTML = (p.technicalChallenges || []).map((f) => `<li>${esc(f)}</li>`).join('');
     $('#drawer-tags').innerHTML = (p.tags || []).map((t) => `<li class="tag">${esc(t)}</li>`).join('');
@@ -432,11 +429,24 @@
       : '';
     setGallery(0);
 
+    document.title = `${p.title} — ${ORIGINAL_TITLE}`;
+
+    if (pushHistory) {
+      const nextHash = `#projet-${id}`;
+      if (window.location.hash !== nextHash) {
+        history.pushState({ projectId: id }, '', nextHash);
+        drawer.pushedHistory = true;
+      }
+    }
+
     $('.drawer-scroll', drawer.el).scrollTop = 0;
-    drawer.el.classList.add('is-open');
-    drawer.el.setAttribute('aria-hidden', 'false');
-    lockScroll(true);
+    if (!wasOpen) {
+      drawer.el.classList.add('is-open');
+      drawer.el.setAttribute('aria-hidden', 'false');
+      lockScroll(true);
+    }
     setTimeout(() => $('.drawer-close', drawer.el).focus({ preventScroll: true }), 60);
+    return true;
   }
 
   function setGallery(k) {
@@ -456,12 +466,29 @@
     $$('#gallery-thumbs button').forEach((b, j) => b.classList.toggle('is-active', j === drawer.index));
   }
 
-  function closeDrawer() {
+  function closeDrawerInternal() {
     if (!drawer.el?.classList.contains('is-open')) return;
+    const prevId = drawer.project?.id;
     drawer.el.classList.remove('is-open');
     drawer.el.setAttribute('aria-hidden', 'true');
+    document.title = ORIGINAL_TITLE;
     lockScroll(false);
-    drawer.lastFocus?.focus?.({ preventScroll: true });
+    const focusTarget = (drawer.lastFocus && document.contains(drawer.lastFocus))
+      ? drawer.lastFocus
+      : findCardTrigger(prevId);
+    focusTarget?.focus?.({ preventScroll: true });
+    drawer.lastFocus = null;
+  }
+
+  function closeDrawer() {
+    if (!drawer.el?.classList.contains('is-open')) return;
+    if (drawer.pushedHistory && window.location.hash.startsWith('#projet-')) {
+      drawer.pushedHistory = false;
+      history.back();
+      return;
+    }
+    cleanProjectHash();
+    closeDrawerInternal();
   }
 
   /* ==========================================================================
@@ -854,6 +881,7 @@
 
   function unlockScroll() {
     document.body.classList.remove('is-loading');
+    if (lenis && locks === 0) lenis.start();
     if (hasGSAP) {
       requestAnimationFrame(() => ScrollTrigger.refresh());
     }
@@ -866,7 +894,8 @@
 
   function runPreloader() {
     const pre = $('#preloader');
-    if (!pre || reduceMotion || !hasGSAP) {
+    const alreadyRevealed = document.documentElement.classList.contains('reveal-all');
+    if (!pre || reduceMotion || !hasGSAP || alreadyRevealed) {
       pre?.remove();
       announceReady();
       return;
@@ -951,30 +980,39 @@
      INITIALISATION
      ========================================================================== */
   function init() {
-    initImageFallbacks();
-    initCvLinks();
-    if (hasData) {
-      renderStats();
-      renderProjects();
+    try {
+      initImageFallbacks();
+      initCvLinks();
+      hydrateContent();
       initProjectFilters();
-      renderSkills();
-      renderTimeline();
-    }
-    initLenis();
-    initNav();
-    initDrawer();
-    initLightbox();
-    initKeyboard();
-    initContact();
-    initMagnetic();
-    initAnimations();
-    runPreloader();
-    window.__appReady = true;
+      initLenis();
+      initNav();
+      initDrawer();
+      initLightbox();
+      initKeyboard();
+      initContact();
+      initMagnetic();
+      try {
+        initAnimations();
+      } catch (err) {
+        document.documentElement.classList.add('reveal-all');
+        document.body.classList.remove('is-loading');
+        console.warn('[Portfolio] Erreur lors des animations :', err);
+      }
+      initProjectHash();
+      runPreloader();
+      window.__appReady = true;
+      document.documentElement.classList.add('app-ready');
 
-    if (hasGSAP) {
-      const refresh = () => ScrollTrigger.refresh();
-      document.fonts?.ready.then(refresh);
-      window.addEventListener('load', refresh, { once: true });
+      if (hasGSAP) {
+        const refresh = () => ScrollTrigger.refresh();
+        document.fonts?.ready.then(refresh);
+        window.addEventListener('load', refresh, { once: true });
+      }
+    } catch (err) {
+      document.documentElement.classList.add('reveal-all');
+      document.body.classList.remove('is-loading');
+      console.warn('[Portfolio] Erreur lors de l\'initialisation :', err);
     }
   }
 

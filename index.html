@@ -4,27 +4,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Noah B.</title>
+  <title>Noah Bertrand — Portfolio · BUT Informatique</title>
   <meta name="description"
-    content="Noah Bertrand, étudiant en BUT Informatique à l'IUT de Nantes. Logiciels desktop, IA générative et infrastructure auto-hébergée. Ouvert aux stages et alternances.">
+    content="Noah Bertrand, étudiant en BUT Informatique à l'IUT de Nantes : logiciels desktop, IA générative et homelab Linux. Ouvert aux stages et alternances.">
   <meta name="theme-color" content="#f7f9fc">
   <link rel="canonical" href="https://www.noahbertrand.fr/">
 
+  <script>
+    document.documentElement.classList.add('js');
+    setTimeout(function () {
+      if (!document.documentElement.classList.contains('app-ready')) {
+        document.documentElement.classList.add('reveal-all');
+        if (document.body) document.body.classList.remove('is-loading');
+      }
+    }, 5000);
+  </script>
+
   <!-- OpenGraph / Réseaux sociaux -->
-  <meta property="og:title" content="Noah Bertrand — Développeur logiciel & systèmes">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Noah Bertrand">
+  <meta property="og:title" content="Noah Bertrand — Portfolio · BUT Informatique">
   <meta property="og:description"
-    content="Logiciels desktop, IA générative et infrastructure auto-hébergée. Étudiant en BUT Informatique à Nantes.">
+    content="Noah Bertrand, étudiant en BUT Informatique à l'IUT de Nantes : logiciels desktop, IA générative et homelab Linux. Ouvert aux stages et alternances.">
   <meta property="og:image" content="https://www.noahbertrand.fr/assets/img/og-home.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt"
     content="Portfolio de Noah Bertrand — Développeur logiciel et systèmes, étudiant en BUT Informatique à Nantes">
-  <meta property="og:url" content="https://www.noahbertrand.fr">
+  <meta property="og:url" content="https://www.noahbertrand.fr/">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Noah Bertrand — Développeur logiciel & systèmes">
+  <meta name="twitter:title" content="Noah Bertrand — Portfolio · BUT Informatique">
   <meta name="twitter:description"
-    content="Logiciels desktop, IA générative et infrastructure auto-hébergée. Étudiant en BUT Informatique à Nantes.">
+    content="Noah Bertrand, étudiant en BUT Informatique à l'IUT de Nantes : logiciels desktop, IA générative et homelab Linux. Ouvert aux stages et alternances.">
   <meta name="twitter:image" content="https://www.noahbertrand.fr/assets/img/og-home.png">
   <meta name="twitter:image:alt"
     content="Portfolio de Noah Bertrand — Développeur logiciel et systèmes, étudiant en BUT Informatique à Nantes">
@@ -37,22 +49,47 @@
         "@type": "Person",
         "@id": "https://www.noahbertrand.fr/#person",
         "name": "Noah Bertrand",
-        "jobTitle": "Développeur logiciel & systèmes",
-        "url": "https://www.noahbertrand.fr",
+        "jobTitle": "Étudiant en BUT Informatique — Développeur logiciel & systèmes",
+        "url": "https://www.noahbertrand.fr/",
         "sameAs": [
           "https://github.com/Ytixo",
           "https://www.linkedin.com/in/noah-bertrand-42a3a7375/"
         ],
-        "alumniOf": {
+        "affiliation": {
           "@type": "EducationalOrganization",
-          "name": "IUT de Nantes - Université de Nantes"
-        }
+          "name": "IUT de Nantes — Nantes Université"
+        },
+        "knowsAbout": [
+          "Kotlin Multiplatform",
+          "Compose Desktop",
+          "Node.js",
+          "PostgreSQL",
+          "OpenAI API",
+          "ComfyUI",
+          "SAM 2",
+          "FFmpeg",
+          "RunPod",
+          "Raspberry Pi 5",
+          "Caddy",
+          "FastAPI",
+          "Docker",
+          "Portainer",
+          "WoWLAN",
+          "noVNC",
+          "Linux",
+          "Go",
+          "Kotlin",
+          "Git",
+          "Python",
+          "Sockets TCP/IP",
+          "Pygame"
+        ]
       },
       {
         "@type": "WebSite",
         "@id": "https://www.noahbertrand.fr/#website",
-        "url": "https://www.noahbertrand.fr",
-        "name": "Noah Bertrand — Développeur logiciel & systèmes",
+        "url": "https://www.noahbertrand.fr/",
+        "name": "Noah Bertrand — Portfolio · BUT Informatique",
         "publisher": { "@id": "https://www.noahbertrand.fr/#person" }
       }
     ]
@@ -147,7 +184,7 @@
       aria-controls="mobile-menu" data-magnetic>Menu</button>
   </header>
 
-  <nav class="mobile-menu" id="mobile-menu" aria-label="Navigation principale" aria-hidden="true">
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Navigation principale">
     <a href="#projets">Projets</a>
     <a href="#competences">Compétences</a>
     <a href="#parcours">Parcours</a>
@@ -204,7 +241,20 @@
             pipelines
             d'IA générative et serveurs auto-hébergés. J'aime comprendre chaque couche, de l'interface jusqu'au réseau.
           </p>
-          <div class="stats" id="stats"></div>
+          <div class="stats" id="stats">
+            <div class="stat">
+              <span class="stat-value" data-count="6">06</span>
+              <span class="stat-label mono">Projets sélectionnés</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value" data-count="14">14</span>
+              <span class="stat-label mono">Langages &amp; outils</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value" data-count="4">04</span>
+              <span class="stat-label mono">Expériences terrain</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -224,21 +274,384 @@
               aria-label="Filtrer les projets par catégorie"></div>
           </div>
         </div>
-        <div class="projects-grid" id="projects-grid"></div>
+        <!-- Synchroniser les id (data-project) avec assets/js/projects-data.js -->
+        <div class="projects-grid" id="projects-grid">
+          <article class="project-card project-card--featured" id="projet-mocapia" data-project="mocapia"
+            data-index="0" data-category="logiciel" data-featured="1">
+            <a class="project-stage" href="#projet-mocapia" data-project="mocapia" data-tone="sky"
+              aria-label="Voir le projet Mocapia">
+              <span class="project-window" data-theme="light">
+                <span class="project-window-bar" aria-hidden="true">
+                  <span class="window-dots"><i></i><i></i><i></i></span>
+                  <span class="window-title mono">Mocapia — Desktop Studio</span>
+                </span>
+                <span class="project-window-screen">
+                  <img src="assets/img/Mocapia1.png" alt="Aperçu du projet Mocapia" width="2521" height="1348"
+                    data-fallback-title="Mocapia" loading="lazy" decoding="async">
+                </span>
+              </span>
+              <span class="project-badge mono">Stage en entreprise</span>
+              <span class="project-count mono">6 captures</span>
+            </a>
+            <div class="project-body">
+              <div class="project-meta mono">
+                <span class="project-num">01</span>
+                <span>Logiciel desktop &amp; IA</span>
+                <span>2026</span>
+              </div>
+              <h3 class="project-title">Mocapia</h3>
+              <p class="project-sub mono">Idia Tech — Stage développeur logiciel</p>
+              <p class="project-summary">Suite desktop de post-production vidéo assistée par IA : rotoscopie, détourage
+                SAM 2, LipSync, agent conversationnel et dashboard métier.</p>
+              <ul class="tags">
+                <li class="tag">Kotlin Multiplatform</li>
+                <li class="tag">Compose Desktop</li>
+                <li class="tag">Node.js</li>
+                <li class="tag">PostgreSQL</li>
+              </ul>
+              <a class="project-cta" href="#projet-mocapia" data-project="mocapia">Ouvrir la fiche <span
+                  aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="project-card project-card--featured" id="projet-homelab" data-project="homelab"
+            data-index="1" data-category="systeme" data-featured="1">
+            <a class="project-stage" href="#projet-homelab" data-project="homelab" data-tone="horizon"
+              aria-label="Voir le projet Homelab auto-hébergé">
+              <span class="project-window" data-theme="dark">
+                <span class="project-window-bar" aria-hidden="true">
+                  <span class="window-dots"><i></i><i></i><i></i></span>
+                  <span class="window-title mono">Homelab — Raspberry Pi 5</span>
+                </span>
+                <span class="project-window-screen">
+                  <img src="assets/img/homelab.webp" alt="Aperçu du projet Homelab auto-hébergé" width="1536"
+                    height="1024" data-fallback-title="Homelab auto-hébergé" loading="lazy" decoding="async">
+                </span>
+              </span>
+              <span class="project-badge mono">En production</span>
+              <span class="project-count mono">2 captures</span>
+            </a>
+            <div class="project-body">
+              <div class="project-meta mono">
+                <span class="project-num">02</span>
+                <span>Système &amp; réseau</span>
+                <span>2025 — 2026</span>
+              </div>
+              <h3 class="project-title">Homelab auto-hébergé</h3>
+              <p class="project-sub mono">Raspberry Pi 5 — Caddy — FastAPI — WoWLAN</p>
+              <p class="project-summary">Un Raspberry Pi 5 auto-hébergé : reverse proxy Caddy (HTTPS), authentification
+                centralisée, conteneurs Docker et réveil à distance de mon PC.</p>
+              <ul class="tags">
+                <li class="tag">Raspberry Pi 5</li>
+                <li class="tag">Caddy</li>
+                <li class="tag">FastAPI</li>
+                <li class="tag">Docker</li>
+              </ul>
+              <a class="project-cta" href="#projet-homelab" data-project="homelab">Ouvrir la fiche <span
+                  aria-hidden="true">↗</span></a>
+              <noscript><a class="project-cta project-cta--noscript" href="systeme.html">Page dédiée Homelab →</a></noscript>
+            </div>
+          </article>
+
+          <article class="project-card" id="projet-go-particles" data-project="go-particles" data-index="2"
+            data-category="academique" data-featured="1">
+            <a class="project-stage" href="#projet-go-particles" data-project="go-particles" data-tone="mist"
+              aria-label="Voir le projet Go-Particles">
+              <span class="project-window" data-theme="dark">
+                <span class="project-window-bar" aria-hidden="true">
+                  <span class="window-dots"><i></i><i></i><i></i></span>
+                  <span class="window-title mono">Go-Particles — Simulation 2D</span>
+                </span>
+                <span class="project-window-screen">
+                  <img src="assets/img/particule_1.png" alt="Aperçu du projet Go-Particles" width="798" height="596"
+                    data-fallback-title="Go-Particles" loading="lazy" decoding="async">
+                </span>
+              </span>
+              <span class="project-badge mono">Simulation temps réel</span>
+              <span class="project-count mono">3 captures</span>
+            </a>
+            <div class="project-body">
+              <div class="project-meta mono">
+                <span class="project-num">03</span>
+                <span>Projet académique</span>
+                <span>2025</span>
+              </div>
+              <h3 class="project-title">Go-Particles</h3>
+              <p class="project-sub mono">IUT de Nantes — SAÉ algorithmique</p>
+              <p class="project-summary">Moteur de particules 2D en Go : des milliers de particules animées en temps
+                réel, gravité, rebonds et interaction à la souris.</p>
+              <ul class="tags">
+                <li class="tag">Go</li>
+                <li class="tag">Simulation 2D</li>
+                <li class="tag">Algorithmique</li>
+                <li class="tag">Physique</li>
+              </ul>
+              <a class="project-cta" href="#projet-go-particles" data-project="go-particles">Ouvrir la fiche <span
+                  aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="project-card" id="projet-flip7" data-project="flip7" data-index="3"
+            data-category="academique" data-featured="1">
+            <a class="project-stage" href="#projet-flip7" data-project="flip7" data-tone="cloud-pink"
+              aria-label="Voir le projet Flip7">
+              <span class="project-window" data-theme="dark">
+                <span class="project-window-bar" aria-hidden="true">
+                  <span class="window-dots"><i></i><i></i><i></i></span>
+                  <span class="window-title mono">Flip7 — Kotlin Desktop</span>
+                </span>
+                <span class="project-window-screen">
+                  <img src="assets/img/f7_1.png" alt="Aperçu du projet Flip7" width="1178" height="960"
+                    data-fallback-title="Flip7" loading="lazy" decoding="async">
+                </span>
+              </span>
+              <span class="project-badge mono">Travail en équipe</span>
+              <span class="project-count mono">4 captures</span>
+            </a>
+            <div class="project-body">
+              <div class="project-meta mono">
+                <span class="project-num">04</span>
+                <span>Projet académique</span>
+                <span>2026</span>
+              </div>
+              <h3 class="project-title">Flip7</h3>
+              <p class="project-sub mono">IUT de Nantes — Projet en équipe</p>
+              <p class="project-summary">Le jeu de cartes Flip7 en Kotlin : règles complètes, interface graphique, IA
+                adverse et tests unitaires.</p>
+              <ul class="tags">
+                <li class="tag">Kotlin</li>
+                <li class="tag">POO</li>
+                <li class="tag">Tests unitaires</li>
+                <li class="tag">Git</li>
+              </ul>
+              <a class="project-cta" href="#projet-flip7" data-project="flip7">Ouvrir la fiche <span
+                  aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <!-- À CONFIRMER (Lot 7) -->
+          <article class="project-card" id="projet-echecs-reseau" data-project="echecs-reseau" data-index="4"
+            data-category="reseau" data-featured="0">
+            <a class="project-stage" href="#projet-echecs-reseau" data-project="echecs-reseau" data-tone="dawn"
+              aria-label="Voir le projet Échecs en réseau">
+              <span class="project-window" data-theme="light">
+                <span class="project-window-bar" aria-hidden="true">
+                  <span class="window-dots"><i></i><i></i><i></i></span>
+                  <span class="window-title mono">Échecs TCP — Client Pygame</span>
+                </span>
+                <span class="project-window-screen">
+                  <img src="assets/img/chess_1.png" alt="Aperçu du projet Échecs en réseau" width="1277" height="1012"
+                    data-fallback-title="Échecs en réseau" loading="lazy" decoding="async">
+                </span>
+              </span>
+              <span class="project-badge mono">Client / serveur</span>
+              <span class="project-count mono">2 captures</span>
+            </a>
+            <div class="project-body">
+              <div class="project-meta mono">
+                <span class="project-num">05</span>
+                <span>Réseau &amp; client-serveur</span>
+                <span>2026</span>
+              </div>
+              <h3 class="project-title">Échecs en réseau</h3>
+              <p class="project-sub mono">Polytech Nantes — Projet en équipe</p>
+              <p class="project-summary">Échecs multijoueur en Python : un serveur arbitre, deux clients distants, une
+                communication par sockets TCP.</p>
+              <ul class="tags">
+                <li class="tag">Python</li>
+                <li class="tag">Sockets TCP/IP</li>
+                <li class="tag">Client / serveur</li>
+                <li class="tag">Pygame</li>
+              </ul>
+              <a class="project-cta" href="#projet-echecs-reseau" data-project="echecs-reseau">Ouvrir la fiche <span
+                  aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="project-card" id="projet-facturation" data-project="facturation" data-index="5"
+            data-category="logiciel" data-featured="0">
+            <a class="project-stage" href="#projet-facturation" data-project="facturation" data-tone="glacier"
+              aria-label="Voir le projet Facturation sur-mesure">
+              <span class="project-window" data-theme="dark">
+                <span class="project-window-bar" aria-hidden="true">
+                  <span class="window-dots"><i></i><i></i><i></i></span>
+                  <span class="window-title mono">Facturation — Boulangerie</span>
+                </span>
+                <span class="project-window-screen">
+                  <img src="assets/img/facturation_1.png" alt="Aperçu du projet Facturation sur-mesure" width="1918"
+                    height="1078" data-fallback-title="Facturation sur-mesure" loading="lazy" decoding="async">
+                </span>
+              </span>
+              <span class="project-badge mono">Outil métier</span>
+            </a>
+            <div class="project-body">
+              <div class="project-meta mono">
+                <span class="project-num">06</span>
+                <span>Logiciel métier</span>
+                <span>2025</span>
+              </div>
+              <h3 class="project-title">Facturation sur-mesure</h3>
+              <p class="project-sub mono">Projet client — Boulangerie artisanale</p>
+              <p class="project-summary">Logiciel Python pour une boulangerie : commandes, clients professionnels et
+                factures PDF en un clic.</p>
+              <ul class="tags">
+                <li class="tag">Python</li>
+                <li class="tag">Interface graphique</li>
+                <li class="tag">Génération PDF</li>
+              </ul>
+              <a class="project-cta" href="#projet-facturation" data-project="facturation">Ouvrir la fiche <span
+                  aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
     <!-- COMPÉTENCES -->
     <section class="skills" id="competences">
       <div class="marquee" aria-hidden="true">
-        <div class="marquee-track" id="marquee-track"></div>
+        <div class="marquee-track" id="marquee-track">
+          <span>Kotlin / Java</span><span class="sep">✶</span>
+          <span>Python</span><span class="sep">✶</span>
+          <span>SQL</span><span class="sep">✶</span>
+          <span>HTML / CSS</span><span class="sep">✶</span>
+          <span>JavaScript / Node.js</span><span class="sep">✶</span>
+          <span>Go</span><span class="sep">✶</span>
+          <span>IA générative</span><span class="sep">✶</span>
+          <span>LLM &amp; agents</span><span class="sep">✶</span>
+          <span>GPU cloud</span><span class="sep">✶</span>
+          <span>Linux &amp; Bash</span><span class="sep">✶</span>
+          <span>Docker</span><span class="sep">✶</span>
+          <span>Git &amp; GitHub</span><span class="sep">✶</span>
+          <span>JetBrains &amp; VS Code</span><span class="sep">✶</span>
+          <span>Figma</span><span class="sep">✶</span>
+        </div>
       </div>
       <div class="container">
         <div class="section-head">
           <p class="label mono">(Compétences)</p>
           <h2 class="section-title" data-split>Une stack <em>du front au back</em></h2>
         </div>
-        <div id="skills-groups"></div>
+        <div id="skills-groups">
+          <!-- À CONFIRMER (Lot 7) -->
+          <div class="skill-group">
+            <h3 class="skill-group-title mono">(01) Langages</h3>
+            <ul>
+              <li class="skill-row">
+                <span class="skill-name">Kotlin / Java</span>
+                <span class="skill-desc">Compose Desktop (KMP), coroutines</span>
+                <span class="skill-level mono">Avancé</span>
+              </li>
+              <li class="skill-row">
+                <span class="skill-name">Python</span>
+                <span class="skill-desc">FastAPI, sockets, automatisation</span>
+                <span class="skill-level mono">Avancé</span>
+              </li>
+              <li class="skill-row">
+                <span class="skill-name">SQL</span>
+                <span class="skill-desc">PostgreSQL, MySQL, agrégations</span>
+                <span class="skill-level mono">Avancé</span>
+              </li>
+              <li class="skill-row">
+                <span class="skill-name">HTML / CSS</span>
+                <span class="skill-desc">Grid, animations, responsive</span>
+                <span class="skill-level mono">Avancé</span>
+              </li>
+              <li class="skill-row">
+                <span class="skill-name">JavaScript / Node.js</span>
+                <span class="skill-desc">Express, API REST, WebSockets</span>
+                <span class="skill-level mono">Intermédiaire</span>
+              </li>
+              <li class="skill-row">
+                <span class="skill-name">Go</span>
+                <span class="skill-desc">Concurrence, simulation</span>
+                <span class="skill-level mono">Intermédiaire</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-group-title mono">(02) Outils</h3>
+            <ul>
+              <li class="skill-row">
+                <span class="skill-name">IA générative</span>
+                <span class="skill-desc">ComfyUI, Wan 2.2, SAM 2</span>
+                <span class="skill-level mono"></span>
+              </li>
+              <li class="skill-row">
+                <span class="skill-name">LLM &amp; agents</span>
+                <span class="skill-desc">OpenAI API, Function Calling</span>
+                <span class="skill-level mono"></span>
+              </li>
+              <li class="skill-row">
+                <span class="skill-name">GPU cloud</span>
+                <span class="skill-desc">RunPod, RTX 4090 / A100</span>
+                <span class="skill-level mono"></span>
+              </li>
+              <li class="skill-row">
+                <span class="skill-name">Linux &amp; Bash</span>
+                <span class="skill-desc">Arch, Debian, administration</span>
+                <span class="skill-level mono"></span>
+              </li>
+              <li class="skill-row">
+                <span class="skill-name">Docker</span>
+                <span class="skill-desc">Conteneurs, Portainer</span>
+                <span class="skill-level mono"></span>
+              </li>
+              <li class="skill-row">
+                <span class="skill-name">Git &amp; GitHub</span>
+                <span class="skill-desc">Branches, PR, revues de code</span>
+                <span class="skill-level mono"></span>
+              </li>
+              <li class="skill-row">
+                <span class="skill-name">JetBrains &amp; VS Code</span>
+                <span class="skill-desc">IntelliJ IDEA, PyCharm</span>
+                <span class="skill-level mono"></span>
+              </li>
+              <li class="skill-row">
+                <span class="skill-name">Figma</span>
+                <span class="skill-desc">Maquettes et prototypes UI</span>
+                <span class="skill-level mono"></span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-group-title mono">(03) Méthodes</h3>
+            <ul>
+              <li class="skill-row">
+                <span class="skill-name">Architecture desktop</span>
+                <span class="skill-desc">KMP, Compose, séparation des couches</span>
+                <span class="skill-level mono"></span>
+              </li>
+              <li class="skill-row">
+                <span class="skill-name">Data viz &amp; dashboards</span>
+                <span class="skill-desc">Graphiques Canvas sur-mesure, RBAC</span>
+                <span class="skill-level mono"></span>
+              </li>
+              <li class="skill-row">
+                <span class="skill-name">Agents IA</span>
+                <span class="skill-desc">Function Calling, SQL en langage naturel</span>
+                <span class="skill-level mono"></span>
+              </li>
+              <li class="skill-row">
+                <span class="skill-name">Pipelines vidéo IA</span>
+                <span class="skill-desc">Rotoscopie, SAM 2, FFmpeg</span>
+                <span class="skill-level mono"></span>
+              </li>
+              <li class="skill-row">
+                <span class="skill-name">Réseau &amp; client-serveur</span>
+                <span class="skill-desc">Sockets TCP/IP, API REST</span>
+                <span class="skill-level mono"></span>
+              </li>
+              <li class="skill-row">
+                <span class="skill-name">Agile &amp; équipe</span>
+                <span class="skill-desc">Sprints, revues de code, Git</span>
+                <span class="skill-level mono"></span>
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -254,14 +667,64 @@
             <h3 class="col-title mono">Expériences</h3>
             <div class="timeline-wrap">
               <span class="timeline-progress" aria-hidden="true"></span>
-              <ol class="timeline" id="experiences-list"></ol>
+              <ol class="timeline" id="experiences-list">
+                <li class="tl-item">
+                  <p class="tl-period mono">2026</p>
+                  <h4 class="tl-title">Développeur logiciel &amp; IA générative</h4>
+                  <p class="tl-org">Idia Tech, Nantes</p>
+                  <p class="tl-desc">Modules de la suite Mocapia : interface Compose Desktop, agent OpenAI connecté à
+                    PostgreSQL, outils IA vidéo (SAM 2, Wan VACE, LipSync) et backend GPU cloud.</p>
+                  <span class="tag">Stage</span>
+                </li>
+                <li class="tl-item">
+                  <p class="tl-period mono">Depuis 2025</p>
+                  <h4 class="tl-title">Moniteur CDI</h4>
+                  <p class="tl-org">IUT de Nantes</p>
+                  <p class="tl-desc">Accueil et orientation des étudiants, gestion des ressources sur le logiciel
+                    documentaire Folio.</p>
+                  <span class="tag">Emploi étudiant</span>
+                </li>
+                <li class="tl-item">
+                  <p class="tl-period mono">Depuis 2022</p>
+                  <h4 class="tl-title">Aide polyvalente &amp; support informatique</h4>
+                  <p class="tl-org">Le Fournil du Bousquet, Targon</p>
+                  <p class="tl-desc">Site vitrine et logiciel de facturation sur-mesure, en plus de la logistique et de
+                    la relation client.</p>
+                  <span class="tag">Mission</span>
+                </li>
+                <li class="tl-item">
+                  <p class="tl-period mono">2022</p>
+                  <h4 class="tl-title">Stage d'immersion</h4>
+                  <p class="tl-org">SkillTech, Marmande</p>
+                  <p class="tl-desc">Une semaine en maintenance : diagnostic matériel, réinstallation de systèmes,
+                    assistance utilisateurs.</p>
+                  <span class="tag">Découverte</span>
+                </li>
+              </ol>
             </div>
           </div>
           <div>
             <h3 class="col-title mono">Formation</h3>
             <div class="timeline-wrap">
               <span class="timeline-progress" aria-hidden="true"></span>
-              <ol class="timeline" id="formation-list"></ol>
+              <!-- À CONFIRMER (Lot 7) -->
+              <ol class="timeline" id="formation-list">
+                <li class="tl-item">
+                  <p class="tl-period mono">2025 — 2027</p>
+                  <h4 class="tl-title">BUT Informatique — 2ᵉ année</h4>
+                  <p class="tl-org">IUT de Nantes — Parcours PeiP D — concours Geipi Polytech</p>
+                  <p class="tl-desc">Génie logiciel, algorithmique, bases de données, systèmes Linux et projets en
+                    équipe (SAÉ).</p>
+                  <span class="tag">En cours</span>
+                </li>
+                <li class="tl-item">
+                  <p class="tl-period mono">2024 — 2025</p>
+                  <h4 class="tl-title">Bac STI2D — spécialité SIN</h4>
+                  <p class="tl-org">Lycée Val de Garonne, Marmande — Mention Très Bien</p>
+                  <p class="tl-desc">Électronique, objets connectés, réseaux et programmation de systèmes.</p>
+                  <span class="tag">Mention TB</span>
+                </li>
+              </ol>
             </div>
           </div>
         </div>

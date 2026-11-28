@@ -6,9 +6,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mentions légales — Noah Bertrand</title>
   <meta name="description"
-    content="Mentions légales, hébergement GitHub Pages, politique de confidentialité et crédits techniques du portfolio de Noah Bertrand.">
+    content="Mentions légales, hébergement GitHub Pages, politique de confidentialité sans cookie et crédits techniques du portfolio de Noah Bertrand.">
   <meta name="theme-color" content="#f7f9fc">
   <link rel="canonical" href="https://www.noahbertrand.fr/mentions-legales.html">
+
+  <script>
+    document.documentElement.classList.add('js');
+    setTimeout(function () {
+      if (!document.documentElement.classList.contains('app-ready')) {
+        document.documentElement.classList.add('reveal-all');
+      }
+    }, 5000);
+  </script>
+
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Noah Bertrand">
+  <meta property="og:title" content="Mentions légales — Noah Bertrand">
+  <meta property="og:description"
+    content="Mentions légales, hébergement GitHub Pages, politique de confidentialité sans cookie et crédits techniques du portfolio de Noah Bertrand.">
+  <meta property="og:image" content="https://www.noahbertrand.fr/assets/img/og-home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt"
+    content="Portfolio de Noah Bertrand — Développeur logiciel et systèmes, étudiant en BUT Informatique à Nantes">
+  <meta property="og:url" content="https://www.noahbertrand.fr/mentions-legales.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mentions légales — Noah Bertrand">
+  <meta name="twitter:description"
+    content="Mentions légales, hébergement GitHub Pages, politique de confidentialité sans cookie et crédits techniques du portfolio de Noah Bertrand.">
+  <meta name="twitter:image" content="https://www.noahbertrand.fr/assets/img/og-home.png">
+  <meta name="twitter:image:alt"
+    content="Portfolio de Noah Bertrand — Développeur logiciel et systèmes, étudiant en BUT Informatique à Nantes">
 
   <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
@@ -21,7 +50,7 @@
   <a class="skip-link" href="#main">Aller au contenu</a>
 
   <header class="site-header" id="site-header">
-    <a href="index.html#accueil" class="brand" aria-label="Noah Bertrand — accueil">
+    <a href="/#accueil" class="brand" aria-label="Noah Bertrand — accueil">
       <img class="brand-logo" src="assets/img/logo.svg" alt="" width="36" height="36" decoding="async">
     </a>
 
@@ -29,18 +58,18 @@
       aria-controls="mobile-menu">Menu</button>
   </header>
 
-  <nav class="mobile-menu" id="mobile-menu" aria-label="Navigation principale" aria-hidden="true">
-    <a href="index.html#projets">Projets</a>
-    <a href="index.html#competences">Compétences</a>
-    <a href="index.html#parcours">Parcours</a>
-    <a href="index.html#contact">Contact</a>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Navigation principale">
+    <a href="/#projets">Projets</a>
+    <a href="/#competences">Compétences</a>
+    <a href="/#parcours">Parcours</a>
+    <a href="/#contact">Contact</a>
     <a href="assets/docs/BERTRAND_Noah_CV.pdf" download="Noah_BERTRAND_CV.pdf" data-cv-link><em>CV ↓</em></a>
   </nav>
 
   <main id="main" class="legal-main">
     <section class="legal-section">
       <div class="container">
-        <a href="index.html" class="legal-back mono">← Retour au portfolio</a>
+        <a href="/" class="legal-back mono">← Retour au portfolio</a>
         <p class="label mono">(Informations légales)</p>
         <h1 class="section-title legal-title">Mentions <em>légales</em></h1>
 
@@ -50,7 +79,7 @@
             <p>Ce site personnel est édité à titre non professionnel par un particulier : <strong>Noah Bertrand</strong>.</p>
             <p><strong>Responsable de la publication :</strong> Noah Bertrand.</p>
             <p><strong>Contact :</strong>
-              <a href="index.html#contact" class="legal-link" data-email-link data-email-display>luzrobertrand [at] gmail.com</a>
+              <a href="/#contact" class="legal-link" data-email-link data-email-display>luzrobertrand [at] gmail.com</a>
             </p>
           </article>
 
@@ -94,7 +123,7 @@
           <span>© 2026 Noah Bertrand</span>
           <span>Nantes, France</span>
           <a href="mentions-legales.html" aria-current="page">Mentions légales</a>
-          <a href="index.html">Accueil ↑</a>
+          <a href="/">Accueil ↑</a>
         </div>
         <div class="footer-big" aria-hidden="true"><span>Noah Bertrand</span></div>
       </footer>
@@ -118,6 +147,7 @@
       }
       const menu = document.getElementById('mobile-menu');
       const toggle = document.getElementById('menu-toggle');
+      menu?.setAttribute('aria-hidden', 'true');
       const setMenu = (open) => {
         if (!menu || !toggle) return;
         menu.classList.toggle('is-open', open);
@@ -130,6 +160,7 @@
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && menu?.classList.contains('is-open')) setMenu(false);
       });
+      document.documentElement.classList.add('app-ready');
     });
   </script>
 </body>

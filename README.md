@@ -28,35 +28,21 @@ Portfolio/
 
 ---
 
-## Ajouter un projet
+## Ajouter ou modifier un projet
 
-Aucune modification HTML/CSS nécessaire :
+Ce site applique la règle **une seule source par information** :
+
+- **`index.html`** contient uniquement le contenu visible directement sur la page : statistiques, cartes projets (titre, sous-titre, résumé, tags courts, image principale), compétences, expériences et formation.
+- **`assets/js/projects-data.js`** contient uniquement le détail des fiches ouvertes dans le panneau latéral (`PROJECTS_DATA` : description longue, fonctionnalités, défis techniques, galerie complète, liens) et les informations techniques du profil (`PROFILE_DATA` : `emailParts`, `cvPath`).
+
+Le lien entre une carte HTML et sa fiche est l'attribut `data-project="<id>"` (en minuscules, sans accents), associé à `id="projet-<id>"` et aux liens `href="#projet-<id>"`. Au chargement, `app.js` compare les identifiants et émet un `console.warn` si une carte n'a pas de fiche ou si une fiche n'a pas de carte.
+
+Pour ajouter un projet :
 
 1. Déposez les captures dans `assets/img/`.
-2. Ajoutez un objet dans `PROJECTS_DATA` dans `assets/js/projects-data.js` :
-
-```javascript
-{
-  id: "mon-projet",
-  title: "Titre du projet",
-  subtitle: "Contexte (ex. IUT de Nantes — SAÉ)",
-  category: "academique", // "logiciel" | "systeme" | "academique" | "reseau"
-  categoryLabel: "Projet académique",
-  badge: "Nouveau",
-  year: "2026",
-  featured: true,
-  summary: "Résumé court affiché dans la galerie horizontale.",
-  description: "Présentation détaillée affichée dans le panneau latéral.",
-  features: ["Fonctionnalité 1", "Fonctionnalité 2"],
-  technicalChallenges: ["Défi technique 1", "Défi technique 2"],
-  tags: ["Langage", "Outil"],
-  github: "https://github.com/Ytixo/mon-depot", // ou null
-  demo: null,                                   // ou URL / page dédiée
-  images: ["assets/img/capture_1.png"]
-}
-```
-
-Le projet, son index, le compteur de statistiques, le panneau de détail et la visionneuse plein écran sont générés automatiquement.
+2. Ajoutez la carte correspondante (`<article class="project-card" id="projet-mon-projet" data-project="mon-projet" data-category="..." ...>`) dans `index.html`. Valeurs possibles de `data-category` : `logiciel`, `systeme`, `academique`, `reseau`. L'image de couverture de la carte (`<img>`) doit correspondre à `images[0]` de la fiche.
+3. Ajoutez sa fiche détaillée (`id: "mon-projet"`) dans `PROJECTS_DATA` dans `assets/js/projects-data.js`.
+4. **Sitemap** : mettre à jour `lastmod` dans `sitemap.xml` quand le contenu d'une page change.
 
 ---
 

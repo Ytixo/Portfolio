@@ -1,39 +1,30 @@
 /**
  * ==============================================================================
- * DONNÉES DU PORTFOLIO — NOAH BERTRAND
+ * DONNÉES DES FICHES PROJETS & PROFIL — NOAH BERTRAND
  * ==============================================================================
- * Toutes les données affichées dynamiquement sur le site.
+ * Source unique pour :
+ * - le détail des fiches projets ouvertes dans le panneau latéral (PROJECTS_DATA)
+ * - le chemin du CV et l'adresse email assemblée en JS (PROFILE_DATA)
  *
- * 👉 AJOUTER UN PROJET :
- * 1. Déposez les images dans assets/img/
- * 2. Copiez un objet de PROJECTS_DATA et adaptez les champs.
- *    Le projet apparaît automatiquement (panneau, détail, galerie).
+ * Les résumés affichés directement sur la page (stats, cartes projets,
+ * compétences, expériences, formation) vivent uniquement dans index.html.
+ * Le lien entre une carte HTML et sa fiche est l'attribut data-project="<id>".
  * ==============================================================================
  */
 
 const PROFILE_DATA = {
-  name: "Noah Bertrand",
-  title: "Développeur logiciel & systèmes",
-  status: "Ouvert aux stages & alternances",
-  location: "Nantes, France",
   emailParts: ["luzrobertrand", "gmail.com"],
-  github: "https://github.com/Ytixo",
-  linkedin: "https://www.linkedin.com/in/noah-bertrand-42a3a7375/",
-  cvPath: "assets/docs/BERTRAND_Noah_CV.pdf",
-  bioShort: "Étudiant en 2ᵉ année de BUT Informatique à l'IUT de Nantes (PeiP — Geipi Polytech). Je construis des logiciels desktop, des outils d'IA générative et l'infrastructure qui les héberge."
+  cvPath: "assets/docs/BERTRAND_Noah_CV.pdf"
 };
 
 const PROJECTS_DATA = [
   {
-    id: "mocapia-idia-tech",
+    id: "mocapia",
     title: "Mocapia",
     subtitle: "Idia Tech — Stage développeur logiciel",
-    category: "logiciel",
     categoryLabel: "Logiciel desktop & IA",
     badge: "Stage en entreprise",
     year: "2026",
-    featured: true,
-    summary: "Suite desktop de post-production vidéo assistée par IA : rotoscopie, détourage SAM 2, LipSync, agent conversationnel et dashboard métier.",
     description: "Pendant mon stage chez Idia Tech, j'ai développé des modules complets de Mocapia, un logiciel desktop destiné aux équipes de post-production cinéma — de l'interface Compose jusqu'aux modèles génératifs sur GPU cloud, en passant par le backend Node.js / PostgreSQL.",
     features: [
       "Application desktop Kotlin Multiplatform (Compose Desktop, Material 3)",
@@ -63,15 +54,12 @@ const PROJECTS_DATA = [
     ]
   },
   {
-    id: "homelab-system",
+    id: "homelab",
     title: "Homelab auto-hébergé",
     subtitle: "Raspberry Pi 5 — Caddy — FastAPI — WoWLAN",
-    category: "systeme",
     categoryLabel: "Système & réseau",
     badge: "En production",
     year: "2025 — 2026",
-    featured: true,
-    summary: "Un Raspberry Pi 5 auto-hébergé : reverse proxy Caddy (HTTPS), authentification centralisée, conteneurs Docker et réveil à distance de mon PC.",
     description: "Infrastructure personnelle sur Raspberry Pi 5 (8 Go, Debian Bookworm). Caddy gère le HTTPS automatique et le reverse proxy vers les services applicatifs, une brique FastAPI centralise l'authentification, et un magic packet WoWLAN réveille mon PC portable Arch Linux pour un pilotage à distance via noVNC.",
     features: [
       "Reverse proxy Caddy : HTTP/3 et certificats TLS automatiques",
@@ -95,15 +83,12 @@ const PROJECTS_DATA = [
     ]
   },
   {
-    id: "particles",
+    id: "go-particles",
     title: "Go-Particles",
     subtitle: "IUT de Nantes — SAÉ algorithmique",
-    category: "academique",
     categoryLabel: "Projet académique",
     badge: "Simulation temps réel",
     year: "2025",
-    featured: true,
-    summary: "Moteur de particules 2D en Go : des milliers de particules animées en temps réel, gravité, rebonds et interaction à la souris.",
     description: "SAÉ réalisée en Go : un moteur de simulation physique 2D qui génère et anime des milliers de particules en temps réel — gravité, frictions, rebonds et turbulences.",
     features: [
       "Spawn de particules à la souris et paramètres modifiables à la volée",
@@ -124,15 +109,12 @@ const PROJECTS_DATA = [
     ]
   },
   {
-    id: "f7",
+    id: "flip7",
     title: "Flip7",
     subtitle: "IUT de Nantes — Projet en équipe",
-    category: "academique",
     categoryLabel: "Projet académique",
     badge: "Travail en équipe",
     year: "2026",
-    featured: true,
-    summary: "Le jeu de cartes Flip7 en Kotlin : règles complètes, interface graphique, IA adverse et tests unitaires.",
     description: "Réalisé en équipe en BUT Informatique : un moteur fidèle aux règles, une IA qui décide selon l'état de la partie, une interface graphique et une suite de tests qui verrouille la logique métier.",
     features: [
       "Moteur de jeu respectant toutes les mécaniques de Flip7",
@@ -155,15 +137,12 @@ const PROJECTS_DATA = [
     ]
   },
   {
-    id: "chess",
+    id: "echecs-reseau",
     title: "Échecs en réseau",
     subtitle: "Polytech Nantes — Projet en équipe",
-    category: "reseau",
     categoryLabel: "Réseau & client-serveur",
     badge: "Client / serveur",
     year: "2026",
-    featured: false,
-    summary: "Échecs multijoueur en Python : un serveur arbitre, deux clients distants, une communication par sockets TCP.",
     description: "Deux joueurs s'affrontent à distance, en local ou sur Internet. Le serveur centralise l'état de la partie et valide chaque coup ; les clients Pygame affichent l'échiquier et communiquent via sockets TCP/IP.",
     features: [
       "Serveur central : état de la partie, tours de jeu, déconnexions",
@@ -188,12 +167,9 @@ const PROJECTS_DATA = [
     id: "facturation",
     title: "Facturation sur-mesure",
     subtitle: "Projet client — Boulangerie artisanale",
-    category: "logiciel",
     categoryLabel: "Logiciel métier",
     badge: "Outil métier",
     year: "2025",
-    featured: false,
-    summary: "Logiciel Python pour une boulangerie : commandes, clients professionnels et factures PDF en un clic.",
     description: "Outil conçu pour les besoins réels d'une boulangerie : saisie des commandes, suivi des encours clients et génération instantanée de factures PDF. Projet archivé depuis la généralisation de la facturation électronique obligatoire via plateformes agréées (PDP).",
     features: [
       "Fichier clients professionnels et historique de facturation",
@@ -210,86 +186,5 @@ const PROJECTS_DATA = [
     images: [
       "assets/img/facturation_1.png"
     ]
-  }
-];
-
-const SKILLS_DATA = {
-  languages: [
-    { name: "Kotlin / Java", level: "Avancé", desc: "Compose Desktop (KMP), coroutines" },
-    { name: "Python", level: "Avancé", desc: "FastAPI, sockets, automatisation" },
-    { name: "SQL", level: "Avancé", desc: "PostgreSQL, MySQL, agrégations" },
-    { name: "HTML / CSS", level: "Avancé", desc: "Grid, animations, responsive" },
-    { name: "JavaScript / Node.js", level: "Intermédiaire", desc: "Express, API REST, WebSockets" },
-    { name: "Go", level: "Intermédiaire", desc: "Concurrence, simulation" }
-  ],
-  tools: [
-    { name: "IA générative", desc: "ComfyUI, Wan 2.2, SAM 2" },
-    { name: "LLM & agents", desc: "OpenAI API, Function Calling" },
-    { name: "GPU cloud", desc: "RunPod, RTX 4090 / A100" },
-    { name: "Linux & Bash", desc: "Arch, Debian, administration" },
-    { name: "Docker", desc: "Conteneurs, Portainer" },
-    { name: "Git & GitHub", desc: "Branches, PR, revues de code" },
-    { name: "JetBrains & VS Code", desc: "IntelliJ IDEA, PyCharm" },
-    { name: "Figma", desc: "Maquettes et prototypes UI" }
-  ],
-  methodologies: [
-    { title: "Architecture desktop", desc: "KMP, Compose, séparation des couches" },
-    { title: "Data viz & dashboards", desc: "Graphiques Canvas sur-mesure, RBAC" },
-    { title: "Agents IA", desc: "Function Calling, SQL en langage naturel" },
-    { title: "Pipelines vidéo IA", desc: "Rotoscopie, SAM 2, FFmpeg" },
-    { title: "Réseau & client-serveur", desc: "Sockets TCP/IP, API REST" },
-    { title: "Agile & équipe", desc: "Sprints, revues de code, Git" }
-  ]
-};
-
-const TIMELINE_DATA = [
-  {
-    period: "2025 — 2027",
-    title: "BUT Informatique — 2ᵉ année",
-    institution: "IUT de Nantes",
-    subtitle: "Parcours PeiP D — concours Geipi Polytech",
-    badge: "En cours",
-    desc: "Génie logiciel, algorithmique, bases de données, systèmes Linux et projets en équipe (SAÉ).",
-    skillsLearned: ["Algorithmique", "POO", "SQL", "Réseaux & Linux"]
-  },
-  {
-    period: "2024 — 2025",
-    title: "Bac STI2D — spécialité SIN",
-    institution: "Lycée Val de Garonne, Marmande",
-    subtitle: "Mention Très Bien",
-    badge: "Mention TB",
-    desc: "Électronique, objets connectés, réseaux et programmation de systèmes.",
-    skillsLearned: ["Programmation embarquée", "Logique combinatoire", "Gestion de projet"]
-  }
-];
-
-const EXPERIENCES_DATA = [
-  {
-    period: "2026",
-    role: "Développeur logiciel & IA générative",
-    company: "Idia Tech, Nantes",
-    desc: "Modules de la suite Mocapia : interface Compose Desktop, agent OpenAI connecté à PostgreSQL, outils IA vidéo (SAM 2, Wan VACE, LipSync) et backend GPU cloud.",
-    type: "Stage"
-  },
-  {
-    period: "Depuis 2025",
-    role: "Moniteur CDI",
-    company: "IUT de Nantes",
-    desc: "Accueil et orientation des étudiants, gestion des ressources sur le logiciel documentaire Folio.",
-    type: "Emploi étudiant"
-  },
-  {
-    period: "Depuis 2022",
-    role: "Aide polyvalente & support informatique",
-    company: "Le Fournil du Bousquet, Targon",
-    desc: "Site vitrine et logiciel de facturation sur-mesure, en plus de la logistique et de la relation client.",
-    type: "Mission"
-  },
-  {
-    period: "2022",
-    role: "Stage d'immersion",
-    company: "SkillTech, Marmande",
-    desc: "Une semaine en maintenance : diagnostic matériel, réinstallation de systèmes, assistance utilisateurs.",
-    type: "Découverte"
   }
 ];

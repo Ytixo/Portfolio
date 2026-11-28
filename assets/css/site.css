@@ -129,8 +129,93 @@ body {
   overflow-x: clip;
 }
 
-body.is-loading {
+.js body.is-loading {
   overflow: hidden;
+}
+
+/* ---------- Dégradation gracieuse sans JS & filet de sécurité (.reveal-all) ---------- */
+html:not(.js) body.is-loading,
+html.reveal-all body.is-loading {
+  overflow: auto !important;
+}
+
+html:not(.js) .preloader,
+html.reveal-all .preloader {
+  display: none !important;
+}
+
+html:not(.js) .menu-toggle,
+html:not(.js) .projects-filters,
+html:not(.js) .drawer,
+html:not(.js) .lightbox,
+html:not(.js) .project-cta:not(.project-cta--noscript) {
+  display: none !important;
+}
+
+html:not(.js) .hero [data-fade],
+html:not(.js) .hero-title .char,
+html:not(.js) [data-split] .w > span,
+html:not(.js) [data-words] .w > span,
+html:not(.js) .project-card,
+html:not(.js) .stat,
+html:not(.js) .skill-row,
+html:not(.js) .tl-item,
+html:not(.js) .contact-links li,
+html:not(.js) .email-btn,
+html.reveal-all .hero [data-fade],
+html.reveal-all .hero-title .char,
+html.reveal-all [data-split] .w > span,
+html.reveal-all [data-words] .w > span,
+html.reveal-all .project-card,
+html.reveal-all .stat,
+html.reveal-all .skill-row,
+html.reveal-all .tl-item,
+html.reveal-all .contact-links li,
+html.reveal-all .email-btn {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+
+html:not(.js) .site-header {
+  position: static;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  pointer-events: auto;
+}
+
+html:not(.js) .mobile-menu {
+  position: static;
+  inset: auto;
+  z-index: auto;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.75rem 1.5rem;
+  padding: 0.75rem var(--pad);
+  background: var(--surface);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  clip-path: none;
+  visibility: visible;
+}
+
+html:not(.js) .mobile-menu a {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+html:not(.js) .mobile-menu a em {
+  color: var(--sky-deep);
+}
+
+html:not(.js) .marquee-track {
+  animation: none;
+  flex-wrap: wrap;
 }
 
 img,
@@ -277,7 +362,7 @@ em {
 }
 
 /* ---------- Préchargement : traversée des nuages ---------- */
-.preloader {
+.js .preloader {
   position: fixed;
   inset: 0;
   z-index: 100;
@@ -2167,6 +2252,31 @@ main > section[id] {
   }
 }
 
+/* ---------- Page 404 ---------- */
+.error-section {
+  min-height: calc(100svh - var(--header-h));
+  display: flex;
+  align-items: center;
+  padding: calc(var(--header-h) + 3rem) 0 4rem;
+}
+
+.error-title {
+  margin: 0.75rem 0 1.25rem;
+}
+
+.error-desc {
+  max-width: 52ch;
+  color: var(--ink-2);
+  font-size: 1.05rem;
+  margin-bottom: 2rem;
+}
+
+.error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
 /* ---------- Mouvement réduit ---------- */
 @media (prefers-reduced-motion: reduce) {
   .grain,
@@ -2180,6 +2290,12 @@ main > section[id] {
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+
+  .drawer.is-open,
+  .drawer.is-open * {
+    transition: none !important;
   }
 
   .marquee-track {

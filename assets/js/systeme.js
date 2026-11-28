@@ -127,6 +127,7 @@ Station cible   : <span class="c-val">PC Arch Linux (LAN)</span>`
 
     const menu = $('#mobile-menu');
     const toggle = $('#menu-toggle');
+    menu?.setAttribute('aria-hidden', 'true');
     const setMenu = (open) => {
       if (!menu || !toggle) return;
       menu.classList.toggle('is-open', open);
@@ -160,5 +161,6 @@ Station cible   : <span class="c-val">PC Arch Linux (LAN)</span>`
   document.addEventListener('DOMContentLoaded', () => {
     initInspector();
     initChrome();
+    document.documentElement.classList.add('app-ready');
   });
 })();

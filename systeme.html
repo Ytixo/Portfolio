@@ -4,15 +4,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Homelab — Noah B.</title>
+  <title>Homelab Raspberry Pi 5 — Noah Bertrand</title>
   <meta name="description"
-    content="Architecture de mon homelab : Raspberry Pi 5, reverse proxy Caddy, authentification centralisée FastAPI, Docker et réveil WoWLAN / noVNC.">
+    content="Architecture de mon homelab : Raspberry Pi 5, reverse proxy Caddy HTTPS, Forward Auth FastAPI, Docker et réveil à distance WoWLAN / noVNC.">
   <meta name="theme-color" content="#f7f9fc">
   <link rel="canonical" href="https://www.noahbertrand.fr/systeme.html">
 
-  <meta property="og:title" content="Homelab auto-hébergé — Noah Bertrand">
+  <script>
+    document.documentElement.classList.add('js');
+    setTimeout(function () {
+      if (!document.documentElement.classList.contains('app-ready')) {
+        document.documentElement.classList.add('reveal-all');
+      }
+    }, 5000);
+  </script>
+
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Noah Bertrand">
+  <meta property="og:title" content="Homelab Raspberry Pi 5 — Noah Bertrand">
   <meta property="og:description"
-    content="Raspberry Pi 5, reverse proxy Caddy, Forward Auth FastAPI, Docker et réveil à distance WoWLAN / noVNC.">
+    content="Architecture de mon homelab : Raspberry Pi 5, reverse proxy Caddy HTTPS, Forward Auth FastAPI, Docker et réveil à distance WoWLAN / noVNC.">
   <meta property="og:image" content="https://www.noahbertrand.fr/assets/img/og-homelab.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -21,9 +32,9 @@
   <meta property="og:url" content="https://www.noahbertrand.fr/systeme.html">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Homelab auto-hébergé — Noah Bertrand">
+  <meta name="twitter:title" content="Homelab Raspberry Pi 5 — Noah Bertrand">
   <meta name="twitter:description"
-    content="Raspberry Pi 5, reverse proxy Caddy, Forward Auth FastAPI, Docker et réveil à distance WoWLAN / noVNC.">
+    content="Architecture de mon homelab : Raspberry Pi 5, reverse proxy Caddy HTTPS, Forward Auth FastAPI, Docker et réveil à distance WoWLAN / noVNC.">
   <meta name="twitter:image" content="https://www.noahbertrand.fr/assets/img/og-homelab.png">
   <meta name="twitter:image:alt"
     content="Homelab auto-hébergé de Noah Bertrand — Raspberry Pi 5, reverse proxy Caddy HTTPS, Forward Auth FastAPI, Docker et WoWLAN">
@@ -42,7 +53,7 @@
   <a class="skip-link" href="#main">Aller au contenu</a>
 
   <header class="site-header" id="site-header">
-    <a href="index.html#accueil" class="brand" aria-label="Noah Bertrand — accueil">
+    <a href="/#accueil" class="brand" aria-label="Noah Bertrand — accueil">
       <img class="brand-logo" src="assets/img/logo.svg" alt="" width="36" height="36" decoding="async">
     </a>
 
@@ -50,11 +61,11 @@
       aria-controls="mobile-menu">Menu</button>
   </header>
 
-  <nav class="mobile-menu" id="mobile-menu" aria-label="Navigation principale" aria-hidden="true">
-    <a href="index.html#projets">Projets</a>
-    <a href="index.html#competences">Compétences</a>
-    <a href="index.html#parcours">Parcours</a>
-    <a href="index.html#contact">Contact</a>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Navigation principale">
+    <a href="/#projets">Projets</a>
+    <a href="/#competences">Compétences</a>
+    <a href="/#parcours">Parcours</a>
+    <a href="/#contact">Contact</a>
     <a href="assets/docs/BERTRAND_Noah_CV.pdf" download="Noah_BERTRAND_CV.pdf"><em>CV ↓</em></a>
   </nav>
 
@@ -63,7 +74,7 @@
     <!-- EN-TÊTE DU PROJET -->
     <section class="sys-hero" id="accueil-infra">
       <div class="container">
-        <a href="index.html#projets" class="sys-back mono">← Retour aux projets</a>
+        <a href="/#projets" class="sys-back mono">← Retour aux projets</a>
 
         <div class="sys-hero-grid">
           <div>
@@ -352,8 +363,8 @@
         <p class="label mono">(Suite)</p>
         <h2 class="contact-title">Explorer le reste <em>du portfolio</em></h2>
         <ul class="contact-links">
-          <li><a href="index.html#projets">Tous les projets ←</a></li>
-          <li><a href="index.html#contact">Me contacter ↗</a></li>
+          <li><a href="/#projets">Tous les projets ←</a></li>
+          <li><a href="/#contact">Me contacter ↗</a></li>
           <li><a href="assets/docs/BERTRAND_Noah_CV.pdf" download="Noah_BERTRAND_CV.pdf">CV (PDF) ↓</a></li>
         </ul>
       </div>
