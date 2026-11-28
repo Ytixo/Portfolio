@@ -13,7 +13,7 @@
  */
 
 const PROFILE_DATA = {
-  emailParts: ["luzrobertrand", "gmail.com"],
+  emailParts: ["contact", "noahbertrand.fr"],
   cvPath: "assets/docs/BERTRAND_Noah_CV.pdf"
 };
 
