@@ -58,14 +58,14 @@
   <!-- Titre et statut supérieur -->
   <g transform="translate(30, 40)">
     <circle cx="10" cy="10" r="5" class="pulse-dot" />
-    <text x="25" y="14" fill="#10b981" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="600">INFRASTRUCTURE OPÉRATIONNELLE • 24/7 UP</text>
-    <text x="25" y="34" fill="#f8fafc" font-family="'Space Grotesk', sans-serif" font-size="18" font-weight="700">Raspberry Pi 5 (8 Go) • Caddy • astroytixo.info</text>
+    <text x="25" y="14" fill="#10b981" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="600">ARCHITECTURE HOMELAB • AUTO-HÉBERGÉ</text>
+    <text x="25" y="34" fill="#f8fafc" font-family="'Space Grotesk', sans-serif" font-size="18" font-weight="700">Raspberry Pi 5 (8 Go) • Reverse Proxy Caddy • Services web</text>
   </g>
 
   <!-- LIGNES DE CONNEXION RÉSEAU -->
-  <!-- WAN -> Box SFR -->
+  <!-- WAN -> Box FAI -->
   <path d="M 170 225 L 260 225" class="conn-line" />
-  <!-- Box SFR -> Raspberry Pi 5 -->
+  <!-- Box FAI -> Raspberry Pi 5 -->
   <path d="M 390 225 L 460 225" class="conn-line" />
   <!-- Raspberry Pi 5 -> PC Cible (WoWLAN Wi-Fi Magic Packet) -->
   <path d="M 600 225 C 625 225, 625 320, 640 320" class="wol-line" />
@@ -79,19 +79,19 @@
     <path d="M 20 30 A 5 5 0 0 0 30 30 A 5 5 0 0 0 20 30 M 17 30 L 33 30 M 25 22 L 25 38" stroke="#38bdf8" stroke-width="1.2" fill="none" />
     <text x="48" y="34" class="node-title">Client WAN</text>
     <text x="18" y="65" class="node-sub">Nomade / IUT</text>
-    <text x="18" y="83" class="node-tag">HTTP/3 / SSH / VNC</text>
+    <text x="18" y="83" class="node-tag">HTTPS / TLS 1.3</text>
   </g>
 
-  <!-- NŒUD 2 : BOX SFR (NAT/PAT) -->
+  <!-- NŒUD 2 : BOX FAI -->
   <g transform="translate(260, 175)">
     <rect width="130" height="100" class="node-box" />
     <circle cx="25" cy="30" r="14" fill="rgba(245, 158, 11, 0.15)" stroke="#f59e0b" stroke-width="1.5" />
     <rect x="18" y="26" width="14" height="8" rx="2" stroke="#f59e0b" stroke-width="1.2" fill="none" />
     <line x1="21" y1="23" x2="21" y2="26" stroke="#f59e0b" stroke-width="1.2" />
     <line x1="29" y1="23" x2="29" y2="26" stroke="#f59e0b" stroke-width="1.2" />
-    <text x="48" y="34" class="node-title">Box SFR</text>
-    <text x="18" y="65" class="node-sub">192.168.0.1</text>
-    <text x="18" y="83" class="node-tag">NAT : 80, 443, 22</text>
+    <text x="48" y="34" class="node-title">Box FAI</text>
+    <text x="18" y="65" class="node-sub">Passerelle LAN</text>
+    <text x="18" y="83" class="node-tag">Routage WAN/LAN</text>
   </g>
 
   <!-- NŒUD 3 : RASPBERRY PI 5 (8 GO) -->
@@ -103,22 +103,22 @@
     <circle cx="27" cy="30" r="1.5" fill="#818cf8" />
     <circle cx="33" cy="30" r="1.5" fill="#10b981" />
     <text x="54" y="35" class="node-title">RPi 5 (8 Go)</text>
-    <text x="16" y="66" class="node-sub">192.168.0.50 (Fixe)</text>
+    <text x="16" y="66" class="node-sub">IP fixe LAN</text>
     <text x="16" y="84" class="node-tag">Caddy HTTP/3</text>
-    <text x="16" y="100" class="node-tag">FastAPI (auth_gate)</text>
-    <text x="16" y="116" class="node-tag">Portainer / Docker</text>
+    <text x="16" y="100" class="node-tag">Forward Auth</text>
+    <text x="16" y="116" class="node-tag">Conteneurs Docker</text>
     <text x="16" y="132" style="fill:#10b981; font-family:'JetBrains Mono', monospace; font-size:10px; font-weight:600;">Déclencheur WoWLAN</text>
   </g>
 
-  <!-- NŒUD 4A : SERVICES CADDY & SOUS-DOMAINES (HAUT DROITE) -->
+  <!-- NŒUD 4A : SERVICES APPLICATIFS (HAUT DROITE) -->
   <g transform="translate(640, 75)">
     <rect width="135" height="105" class="node-box" />
     <circle cx="22" cy="24" r="12" fill="rgba(56, 189, 248, 0.15)" stroke="#38bdf8" stroke-width="1.2" />
-    <text x="42" y="28" class="node-title">astroytixo.info</text>
-    <text x="16" y="54" class="node-sub">Caddy Forward Auth</text>
-    <text x="16" y="70" class="node-tag">ssh / portainer / code</text>
+    <text x="42" y="28" class="node-title">Services</text>
+    <text x="16" y="54" class="node-sub">Routés par Caddy</text>
+    <text x="16" y="70" class="node-tag">Dashboard FastAPI</text>
     <text x="16" y="86" class="node-tag">TLS Automatique</text>
-    <text x="16" y="100" style="fill:#94a3b8; font-family:'JetBrains Mono', monospace; font-size:9px;">API FastAPI :8000</text>
+    <text x="16" y="100" style="fill:#94a3b8; font-family:'JetBrains Mono', monospace; font-size:9px;">Forward Auth</text>
   </g>
 
   <!-- NŒUD 4B : PC LINUX RÉVEILLÉ VIA WOWLAN & NOVNC (BAS DROITE) -->
@@ -126,20 +126,20 @@
     <rect width="135" height="110" class="node-box" />
     <circle cx="22" cy="24" r="12" fill="rgba(16, 185, 129, 0.15)" stroke="#10b981" stroke-width="1.2" />
     <text x="42" y="28" class="node-title">PC Arch Linux</text>
-    <text x="16" y="54" class="node-sub">192.168.0.11 (Wi-Fi)</text>
+    <text x="16" y="54" class="node-sub">Portable (LAN)</text>
     <text x="16" y="72" style="fill:#10b981; font-family:'JetBrains Mono', monospace; font-size:10px; font-weight:600;">WoWLAN Suspend</text>
-    <text x="16" y="88" class="node-tag">noVNC :6080</text>
-    <text x="16" y="102" style="fill:#38bdf8; font-family:'JetBrains Mono', monospace; font-size:9px;">pc.noahbertrand.fr</text>
+    <text x="16" y="88" class="node-tag">Bureau distant</text>
+    <text x="16" y="102" style="fill:#38bdf8; font-family:'JetBrains Mono', monospace; font-size:9px;">Via reverse proxy</text>
   </g>
 
   <!-- BADGES & DETAILS INFERIEURS -->
   <g transform="translate(40, 395)">
     <rect width="720" height="40" rx="8" fill="rgba(255, 255, 255, 0.03)" stroke="rgba(255, 255, 255, 0.06)" />
     <text x="20" y="24" fill="#94a3b8" font-family="'JetBrains Mono', monospace" font-size="11">
-      <tspan fill="#818cf8">RPi 5 (8 Go):</tspan> Debian Bookworm (64-bit)  |  
-      <tspan fill="#38bdf8">Reverse Proxy:</tspan> Caddy Server (HTTP/3)  |  
-      <tspan fill="#10b981">WoWLAN:</tspan> Wi-Fi Broadcast 192.168.0.255  |  
-      <tspan fill="#f59e0b">Passerelle:</tspan> Box SFR (192.168.0.1)
+      <tspan fill="#818cf8">Serveur:</tspan> RPi 5 · Debian Bookworm  |  
+      <tspan fill="#38bdf8">Proxy:</tspan> Caddy (HTTPS / HTTP/3)  |  
+      <tspan fill="#10b981">Réveil:</tspan> WoWLAN (LAN)  |  
+      <tspan fill="#f59e0b">Passerelle:</tspan> Box FAI
     </text>
   </g>
 </svg>

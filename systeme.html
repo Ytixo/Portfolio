@@ -69,8 +69,8 @@
             <p class="label mono">(Système &amp; réseau — 2025 / 2026)</p>
             <h1 class="sys-title">Homelab <em>auto-hébergé</em></h1>
             <p class="sys-lead">
-              Un Raspberry Pi 5 (8 Go) branché sur ma Box SFR qui sert mes domaines 24/7.
-              Caddy gère le reverse proxy et le HTTPS, un dashboard FastAPI centralise la connexion,
+              Un Raspberry Pi 5 (8 Go) branché sur ma box FAI héberge mes services personnels.
+              Caddy gère le reverse proxy et le HTTPS automatique, une brique FastAPI centralise l'authentification,
               et un magic packet WoWLAN réveille mon PC Arch Linux pour le piloter dans le navigateur via noVNC.
             </p>
             <div class="sys-hero-actions">
@@ -83,7 +83,7 @@
           <aside class="sys-specs" aria-label="Fiche technique">
             <div class="sys-specs-head">
               <span class="mono">Fiche matériel</span>
-              <span class="sys-live mono"><span class="dot"></span> En ligne 24/7</span>
+              <span class="sys-live mono"><span class="dot"></span> Auto-hébergé</span>
             </div>
             <dl class="sys-specs-grid">
               <div>
@@ -91,24 +91,24 @@
                 <dd>Raspberry Pi 5 — 8 Go</dd>
               </div>
               <div>
-                <dt class="mono">IP locale fixe</dt>
-                <dd>192.168.0.50</dd>
+                <dt class="mono">Adressage serveur</dt>
+                <dd>Serveur — IP fixe LAN</dd>
               </div>
               <div>
                 <dt class="mono">Passerelle</dt>
-                <dd>Box SFR (192.168.0.1)</dd>
+                <dd>Box FAI</dd>
               </div>
               <div>
                 <dt class="mono">Reverse proxy</dt>
                 <dd>Caddy (HTTP/3, TLS auto)</dd>
               </div>
               <div>
-                <dt class="mono">Domaines</dt>
-                <dd>astroytixo.info · noahbertrand.fr</dd>
+                <dt class="mono">Exposition</dt>
+                <dd>Reverse proxy Caddy (HTTPS)</dd>
               </div>
               <div>
                 <dt class="mono">Poste cible</dt>
-                <dd>Arch Linux (192.168.0.11)</dd>
+                <dd>PC portable (Arch Linux)</dd>
               </div>
             </dl>
           </aside>
@@ -123,8 +123,8 @@
           <p class="label mono">(01) Architecture</p>
           <div>
             <h2 class="section-title">Quatre maillons, <em>de l'extérieur au PC</em></h2>
-            <p class="sys-section-desc">Sélectionnez un équipement pour afficher son rôle, ses ports et un extrait de
-              sa configuration réelle.</p>
+            <p class="sys-section-desc">Sélectionnez un équipement pour afficher son rôle, son flux réseau et un
+              exemple simplifié de configuration.</p>
           </div>
         </div>
 
@@ -134,25 +134,25 @@
             <h3 class="net-node-name">Poste nomade</h3>
             <p class="net-node-ip mono">IUT / 4G</p>
             <div class="tags">
-              <span class="tag">astroytixo.info</span>
-              <span class="tag">pc.noahbertrand.fr</span>
+              <span class="tag">HTTPS / TLS 1.3</span>
+              <span class="tag">Accès distant</span>
             </div>
           </button>
 
           <button class="net-node" type="button" data-node="router" role="tab" aria-selected="false">
             <div class="net-node-top mono"><span>02</span><span>Passerelle</span></div>
-            <h3 class="net-node-name">Box SFR</h3>
-            <p class="net-node-ip mono">192.168.0.1</p>
+            <h3 class="net-node-name">Box FAI</h3>
+            <p class="net-node-ip mono">Passerelle LAN</p>
             <div class="tags">
-              <span class="tag">NAT 80 / 443 / 22</span>
-              <span class="tag">LAN /24</span>
+              <span class="tag">Routage WAN/LAN</span>
+              <span class="tag">DHCP</span>
             </div>
           </button>
 
           <button class="net-node is-active" type="button" data-node="pi" role="tab" aria-selected="true">
             <div class="net-node-top mono"><span>03</span><span>Serveur</span></div>
             <h3 class="net-node-name">Raspberry Pi 5</h3>
-            <p class="net-node-ip mono">192.168.0.50</p>
+            <p class="net-node-ip mono">IP fixe LAN</p>
             <div class="tags">
               <span class="tag">Caddy</span>
               <span class="tag">FastAPI</span>
@@ -163,7 +163,7 @@
           <button class="net-node" type="button" data-node="pc" role="tab" aria-selected="false">
             <div class="net-node-top mono"><span>04</span><span>Station</span></div>
             <h3 class="net-node-name">PC Arch Linux</h3>
-            <p class="net-node-ip mono">192.168.0.11</p>
+            <p class="net-node-ip mono">Portable · LAN</p>
             <div class="tags">
               <span class="tag">Suspend</span>
               <span class="tag">WoWLAN</span>
@@ -184,14 +184,14 @@
               <p class="net-inspector-desc" id="insp-desc"></p>
               <dl class="net-inspector-meta">
                 <div><dt class="mono">Rôle</dt><dd id="insp-role"></dd></div>
-                <div><dt class="mono">Adresse IP</dt><dd class="mono-val" id="insp-ip"></dd></div>
-                <div><dt class="mono">Ports</dt><dd class="mono-val" id="insp-ports"></dd></div>
+                <div><dt class="mono">Position réseau</dt><dd class="mono-val" id="insp-ip"></dd></div>
+                <div><dt class="mono">Flux</dt><dd class="mono-val" id="insp-ports"></dd></div>
                 <div><dt class="mono">Protocoles</dt><dd id="insp-proto"></dd></div>
               </dl>
             </div>
 
             <div>
-              <p class="mono net-code-label" id="insp-code-title">Configuration</p>
+              <p class="mono net-code-label" id="insp-code-title">Exemple simplifié</p>
               <pre class="code-box"><code id="insp-code"></code></pre>
             </div>
           </div>
@@ -201,7 +201,7 @@
         <figure class="sys-schema">
           <figcaption class="sys-schema-head mono">
             <span>Schéma d'architecture réseau</span>
-            <span>LAN 192.168.0.0/24</span>
+            <span>Reverse proxy Caddy &amp; LAN</span>
           </figcaption>
           <div class="sys-schema-frame">
             <img src="assets/img/infra_schema.svg" alt="Schéma d'architecture du homelab" loading="lazy">
@@ -216,9 +216,9 @@
         <div class="section-head">
           <p class="label mono">(02) Services &amp; Caddy</p>
           <div>
-            <h2 class="section-title">Un reverse proxy, <em>six services</em></h2>
-            <p class="sys-section-desc">Caddy gère le HTTPS et le routage par sous-domaine sans configuration manuelle
-              des certificats.</p>
+            <h2 class="section-title">Un reverse proxy, <em>plusieurs services</em></h2>
+            <p class="sys-section-desc">Internet → reverse proxy Caddy (HTTPS) → services applicatifs. Caddy
+              gère automatiquement les certificats TLS et le routage vers les services hébergés sur le Raspberry Pi.</p>
           </div>
         </div>
 
@@ -227,56 +227,56 @@
             <table class="sys-table">
               <thead>
                 <tr>
-                  <th class="mono">Sous-domaine</th>
                   <th class="mono">Service</th>
+                  <th class="mono">Rôle</th>
                   <th class="mono">Accès</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td class="mono-val">astroytixo.info</td>
-                  <td>Dashboard FastAPI &amp; déclencheur WoWLAN</td>
-                  <td><span class="tag tag--ok">Public HTTPS</span></td>
+                  <td class="mono-val">Dashboard FastAPI</td>
+                  <td>Portail d'authentification et déclencheur WoWLAN</td>
+                  <td><span class="tag tag--ok">HTTPS auto</span></td>
                 </tr>
                 <tr>
-                  <td class="mono-val">ssh.astroytixo.info</td>
-                  <td>Terminal SSH dans le navigateur (ttyd)</td>
+                  <td class="mono-val">Terminal web (ttyd)</td>
+                  <td>Console d'administration dans le navigateur</td>
                   <td><span class="tag">Forward Auth</span></td>
                 </tr>
                 <tr>
-                  <td class="mono-val">portainer.astroytixo.info</td>
-                  <td>Supervision des conteneurs Docker</td>
+                  <td class="mono-val">Supervision Docker</td>
+                  <td>Gestion des conteneurs (Portainer)</td>
                   <td><span class="tag">Forward Auth</span></td>
                 </tr>
                 <tr>
-                  <td class="mono-val">codejelly.astroytixo.info</td>
-                  <td>Environnement de développement web</td>
+                  <td class="mono-val">IDE web</td>
+                  <td>Environnement de développement distant</td>
                   <td><span class="tag">Forward Auth</span></td>
                 </tr>
                 <tr>
-                  <td class="mono-val">pc.noahbertrand.fr</td>
-                  <td>Bureau distant du PC Arch Linux (noVNC)</td>
-                  <td><span class="tag tag--accent">BasicAuth</span></td>
+                  <td class="mono-val">Bureau distant (noVNC)</td>
+                  <td>Accès graphique au PC Arch Linux dans le navigateur</td>
+                  <td><span class="tag tag--accent">Authentifié</span></td>
                 </tr>
                 <tr>
-                  <td class="mono-val">job.astroytixo.info</td>
-                  <td>Gestion des tâches et scripts en fond</td>
-                  <td><span class="tag tag--ok">Actif</span></td>
+                  <td class="mono-val">Tâches de fond</td>
+                  <td>Exécution et suivi de scripts automatisés</td>
+                  <td><span class="tag">Via Caddy</span></td>
                 </tr>
               </tbody>
             </table>
           </div>
 
           <aside class="sys-aside">
-            <p class="label mono">Authentification</p>
-            <h3 class="sys-aside-title">Une seule connexion</h3>
-            <p>Pour éviter un mot de passe différent sur chaque service, Caddy interroge le dashboard avant d'ouvrir la
-              route :</p>
+            <p class="label mono">Authentification &amp; TLS</p>
+            <h3 class="sys-aside-title">Point d'entrée centralisé</h3>
+            <p>Caddy centralise le chiffrement et délègue la vérification de session au portail FastAPI :</p>
             <ol class="sys-aside-list">
-              <li>Je m'identifie une fois sur <strong>astroytixo.info</strong>.</li>
-              <li>À chaque accès à <code>ssh</code>, <code>portainer</code> ou <code>codejelly</code>, Caddy vérifie la
-                session auprès de FastAPI.</li>
-              <li>Session valide → accès immédiat. Sinon → redirection vers la page de connexion.</li>
+              <li><strong>HTTPS automatique</strong> : certificats TLS gérés et renouvelés par Caddy (HTTP/3).</li>
+              <li><strong>Authentification centralisée</strong> : vérification de session via Forward Auth avant
+                l'ouverture des routes protégées.</li>
+              <li><strong>Conteneurisation</strong> : services applicatifs déployés dans des conteneurs Docker sur le
+                Raspberry Pi 5.</li>
             </ol>
           </aside>
         </div>
@@ -307,8 +307,8 @@
           <article class="sys-block">
             <p class="label mono">Navigateur</p>
             <h3>Bureau distant noVNC</h3>
-            <p>Deux à trois secondes après le réveil, <strong>pc.noahbertrand.fr</strong> affiche le bureau complet dans
-              un simple onglet, sans client lourd à installer sur la machine distante.</p>
+            <p>Deux à trois secondes après le réveil, l'interface web affiche le bureau complet dans un simple
+              onglet, sans client lourd à installer sur la machine distante.</p>
           </article>
         </div>
 
@@ -317,7 +317,7 @@
             <span class="wol-num">01</span>
             <div>
               <h4>Déclenchement</h4>
-              <p>Depuis l'extérieur, j'ouvre <code>astroytixo.info</code> et clique sur le bouton de réveil.</p>
+              <p>Depuis l'extérieur, je m'authentifie sur le portail web et déclenche le réveil à distance.</p>
             </div>
           </li>
           <li>
@@ -338,7 +338,7 @@
             <span class="wol-num">04</span>
             <div>
               <h4>Prise en main</h4>
-              <p>J'ouvre <code>pc.noahbertrand.fr</code> et je travaille directement sur mon bureau Linux.</p>
+              <p>J'ouvre la session bureau distant via le navigateur et travaille directement sur mon environnement Linux.</p>
             </div>
           </li>
         </ol>
@@ -360,7 +360,7 @@
       <footer class="footer">
         <div class="footer-row mono">
           <span>© 2026 Noah Bertrand</span>
-          <span>astroytixo.info · noahbertrand.fr</span>
+          <span>www.noahbertrand.fr</span>
           <a href="#accueil-infra">Haut de page ↑</a>
         </div>
         <div class="footer-big" aria-hidden="true"><span>Noah Bertrand</span></div>

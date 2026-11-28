@@ -71,19 +71,19 @@ const PROJECTS_DATA = [
     badge: "En production",
     year: "2025 — 2026",
     featured: true,
-    summary: "Un Raspberry Pi 5 qui sert mes domaines 24/7 : reverse proxy Caddy, authentification centralisée, Docker et réveil à distance de mon PC.",
-    description: "Infrastructure personnelle sur Raspberry Pi 5 (8 Go, Debian Bookworm) qui héberge astroytixo.info et noahbertrand.fr. Caddy gère le HTTPS et le reverse proxy, un dashboard FastAPI centralise l'authentification, et un magic packet WoWLAN réveille mon PC Arch Linux, que je pilote ensuite depuis n'importe quel navigateur via noVNC.",
+    summary: "Un Raspberry Pi 5 auto-hébergé : reverse proxy Caddy (HTTPS), authentification centralisée, conteneurs Docker et réveil à distance de mon PC.",
+    description: "Infrastructure personnelle sur Raspberry Pi 5 (8 Go, Debian Bookworm). Caddy gère le HTTPS automatique et le reverse proxy vers les services applicatifs, une brique FastAPI centralise l'authentification, et un magic packet WoWLAN réveille mon PC portable Arch Linux pour un pilotage à distance via noVNC.",
     features: [
       "Reverse proxy Caddy : HTTP/3 et certificats TLS automatiques",
-      "Forward Auth : une seule session FastAPI protège tous les sous-domaines",
-      "Réveil WoWLAN du PC Linux, puis contrôle à distance via noVNC",
-      "Conteneurs Docker supervisés avec Portainer, terminal SSH web (ttyd)",
-      "Réseau maîtrisé : DNS, baux DHCP, redirections NAT/PAT (80, 443, 22)"
+      "Forward Auth : authentification centralisée devant les routes applicatives protégées",
+      "Réveil WoWLAN du PC Linux, puis contrôle à distance dans le navigateur via noVNC",
+      "Conteneurs Docker supervisés avec Portainer et terminal web (ttyd)",
+      "Architecture réseau domestique : DNS, reverse proxy HTTPS et routage LAN"
     ],
     technicalChallenges: [
-      "Brique Forward Auth maison sécurisant SSH, Portainer et CodeJelly",
+      "Brique Forward Auth maison devant les services routés par Caddy",
       "WoWLAN en Wi-Fi sous Arch Linux, avec gestion de l'état de veille",
-      "Tunnel noVNC via WebSockets derrière authentification"
+      "Accès bureau distant noVNC via WebSockets derrière Caddy"
     ],
     tags: ["Raspberry Pi 5", "Caddy", "FastAPI", "Docker", "Portainer", "WoWLAN", "noVNC", "Linux"],
     github: null,
