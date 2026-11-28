@@ -57,16 +57,24 @@
       <img class="brand-logo" src="assets/img/logo.svg" alt="" width="36" height="36" decoding="async">
     </a>
 
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a href="/#projets">Projets</a>
+      <a href="/#competences">Compétences</a>
+      <a href="/#parcours">Parcours</a>
+      <a href="/#contact">Contact</a>
+      <a class="site-nav-cv" href="assets/docs/BERTRAND_Noah_CV.pdf" download="Noah_BERTRAND_CV.pdf">CV <span aria-hidden="true">↓</span></a>
+    </nav>
+
     <button class="menu-toggle mono" id="menu-toggle" type="button" aria-expanded="false"
       aria-controls="mobile-menu">Menu</button>
   </header>
 
-  <nav class="mobile-menu" id="mobile-menu" aria-label="Navigation principale">
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Menu mobile" inert>
     <a href="/#projets">Projets</a>
     <a href="/#competences">Compétences</a>
     <a href="/#parcours">Parcours</a>
     <a href="/#contact">Contact</a>
-    <a href="assets/docs/BERTRAND_Noah_CV.pdf" download="Noah_BERTRAND_CV.pdf"><em>CV ↓</em></a>
+    <a href="assets/docs/BERTRAND_Noah_CV.pdf" download="Noah_BERTRAND_CV.pdf"><em>CV <span aria-hidden="true">↓</span></em></a>
   </nav>
 
   <main id="main">
@@ -74,7 +82,7 @@
     <!-- EN-TÊTE DU PROJET -->
     <section class="sys-hero" id="accueil-infra">
       <div class="container">
-        <a href="/#projets" class="sys-back mono">← Retour aux projets</a>
+        <a href="/#projets" class="sys-back mono"><span aria-hidden="true">←</span> Retour aux projets</a>
 
         <div class="sys-hero-grid">
           <div>
@@ -86,7 +94,7 @@
               et un magic packet WoWLAN réveille mon PC Arch Linux pour le piloter dans le navigateur via noVNC.
             </p>
             <div class="sys-hero-actions">
-              <a href="#architecture" class="btn btn--fill">Architecture ↓</a>
+              <a href="#architecture" class="btn btn--fill">Architecture <span aria-hidden="true">↓</span></a>
               <a href="#domaines" class="btn">Services &amp; Caddy</a>
               <a href="#wowlan" class="btn">WoWLAN &amp; noVNC</a>
             </div>
@@ -95,7 +103,7 @@
           <aside class="sys-specs" aria-label="Fiche technique">
             <div class="sys-specs-head">
               <span class="mono">Fiche matériel</span>
-              <span class="sys-live mono"><span class="dot"></span> Auto-hébergé</span>
+              <span class="sys-live mono"><span class="dot" aria-hidden="true"></span> Auto-hébergé</span>
             </div>
             <dl class="sys-specs-grid">
               <div>
@@ -140,52 +148,54 @@
           </div>
         </div>
 
-        <div class="net-nodes" role="tablist" aria-label="Équipements du réseau">
-          <button class="net-node" type="button" data-node="wan" role="tab" aria-selected="false">
-            <div class="net-node-top mono"><span>01</span><span>Extérieur</span></div>
-            <h3 class="net-node-name">Poste nomade</h3>
-            <p class="net-node-ip mono">IUT / 4G</p>
-            <div class="tags">
+        <div class="net-nodes" role="group" aria-label="Équipements du réseau">
+          <button class="net-node" type="button" data-node="wan" aria-pressed="false">
+            <span class="net-node-top mono"><span>01</span><span>Extérieur</span></span>
+            <span class="net-node-name">Poste nomade</span>
+            <span class="net-node-ip mono">IUT / 4G</span>
+            <span class="tags">
               <span class="tag">HTTPS / TLS 1.3</span>
               <span class="tag">Accès distant</span>
-            </div>
+            </span>
           </button>
 
-          <button class="net-node" type="button" data-node="router" role="tab" aria-selected="false">
-            <div class="net-node-top mono"><span>02</span><span>Passerelle</span></div>
-            <h3 class="net-node-name">Box FAI</h3>
-            <p class="net-node-ip mono">Passerelle LAN</p>
-            <div class="tags">
+          <button class="net-node" type="button" data-node="router" aria-pressed="false">
+            <span class="net-node-top mono"><span>02</span><span>Passerelle</span></span>
+            <span class="net-node-name">Box FAI</span>
+            <span class="net-node-ip mono">Passerelle LAN</span>
+            <span class="tags">
               <span class="tag">Routage WAN/LAN</span>
               <span class="tag">DHCP</span>
-            </div>
+            </span>
           </button>
 
-          <button class="net-node is-active" type="button" data-node="pi" role="tab" aria-selected="true">
-            <div class="net-node-top mono"><span>03</span><span>Serveur</span></div>
-            <h3 class="net-node-name">Raspberry Pi 5</h3>
-            <p class="net-node-ip mono">IP fixe LAN</p>
-            <div class="tags">
+          <button class="net-node is-active" type="button" data-node="pi" aria-pressed="true">
+            <span class="net-node-top mono"><span>03</span><span>Serveur</span></span>
+            <span class="net-node-name">Raspberry Pi 5</span>
+            <span class="net-node-ip mono">IP fixe LAN</span>
+            <span class="tags">
               <span class="tag">Caddy</span>
               <span class="tag">FastAPI</span>
               <span class="tag">Docker</span>
-            </div>
+            </span>
           </button>
 
-          <button class="net-node" type="button" data-node="pc" role="tab" aria-selected="false">
-            <div class="net-node-top mono"><span>04</span><span>Station</span></div>
-            <h3 class="net-node-name">PC Arch Linux</h3>
-            <p class="net-node-ip mono">Portable · LAN</p>
-            <div class="tags">
+          <button class="net-node" type="button" data-node="pc" aria-pressed="false">
+            <span class="net-node-top mono"><span>04</span><span>Station</span></span>
+            <span class="net-node-name">PC Arch Linux</span>
+            <span class="net-node-ip mono">Portable · LAN</span>
+            <span class="tags">
               <span class="tag">Suspend</span>
               <span class="tag">WoWLAN</span>
               <span class="tag">noVNC</span>
-            </div>
+            </span>
           </button>
         </div>
 
+        <p class="sr-only" id="net-status" role="status" aria-live="polite"></p>
+
         <!-- Inspecteur de nœud -->
-        <div class="net-inspector" id="network-inspector" role="tabpanel" aria-live="polite">
+        <div class="net-inspector" id="network-inspector">
           <div class="net-inspector-head">
             <h3 class="net-inspector-title" id="insp-title">Raspberry Pi 5 (8 Go)</h3>
             <span class="tag" id="insp-badge">Serveur &amp; reverse proxy</span>
@@ -363,24 +373,24 @@
         <p class="label mono">(Suite)</p>
         <h2 class="contact-title">Explorer le reste <em>du portfolio</em></h2>
         <ul class="contact-links">
-          <li><a href="/#projets">Tous les projets ←</a></li>
-          <li><a href="/#contact">Me contacter ↗</a></li>
-          <li><a href="assets/docs/BERTRAND_Noah_CV.pdf" download="Noah_BERTRAND_CV.pdf">CV (PDF) ↓</a></li>
+          <li><a href="/#projets">Tous les projets <span aria-hidden="true">←</span></a></li>
+          <li><a href="/#contact">Me contacter <span aria-hidden="true">↗</span></a></li>
+          <li><a href="assets/docs/BERTRAND_Noah_CV.pdf" download="Noah_BERTRAND_CV.pdf">CV (PDF) <span aria-hidden="true">↓</span></a></li>
         </ul>
       </div>
-
-      <footer class="footer">
-        <div class="footer-row mono">
-          <span>© 2026 Noah Bertrand</span>
-          <span>www.noahbertrand.fr</span>
-          <a href="mentions-legales.html">Mentions légales</a>
-          <a href="#accueil-infra">Haut de page ↑</a>
-        </div>
-        <div class="footer-big" aria-hidden="true"><span>Noah Bertrand</span></div>
-      </footer>
     </section>
 
   </main>
+
+  <footer class="footer" id="site-footer">
+    <div class="footer-row mono">
+      <span>© 2026 Noah Bertrand</span>
+      <span>www.noahbertrand.fr</span>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="#accueil-infra">Haut de page <span aria-hidden="true">↑</span></a>
+    </div>
+    <div class="footer-big" aria-hidden="true"><span>Noah Bertrand</span></div>
+  </footer>
 
   <script defer src="assets/vendor/lenis/lenis.min.js"></script>
   <script defer src="assets/js/systeme.js"></script>

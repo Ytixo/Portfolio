@@ -54,22 +54,30 @@
       <img class="brand-logo" src="assets/img/logo.svg" alt="" width="36" height="36" decoding="async">
     </a>
 
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a href="/#projets">Projets</a>
+      <a href="/#competences">Compétences</a>
+      <a href="/#parcours">Parcours</a>
+      <a href="/#contact">Contact</a>
+      <a class="site-nav-cv" href="assets/docs/BERTRAND_Noah_CV.pdf" download="Noah_BERTRAND_CV.pdf" data-cv-link>CV <span aria-hidden="true">↓</span></a>
+    </nav>
+
     <button class="menu-toggle mono" id="menu-toggle" type="button" aria-expanded="false"
       aria-controls="mobile-menu">Menu</button>
   </header>
 
-  <nav class="mobile-menu" id="mobile-menu" aria-label="Navigation principale">
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Menu mobile" inert>
     <a href="/#projets">Projets</a>
     <a href="/#competences">Compétences</a>
     <a href="/#parcours">Parcours</a>
     <a href="/#contact">Contact</a>
-    <a href="assets/docs/BERTRAND_Noah_CV.pdf" download="Noah_BERTRAND_CV.pdf" data-cv-link><em>CV ↓</em></a>
+    <a href="assets/docs/BERTRAND_Noah_CV.pdf" download="Noah_BERTRAND_CV.pdf" data-cv-link><em>CV <span aria-hidden="true">↓</span></em></a>
   </nav>
 
   <main id="main" class="legal-main">
     <section class="legal-section">
       <div class="container">
-        <a href="/" class="legal-back mono">← Retour au portfolio</a>
+        <a href="/" class="legal-back mono"><span aria-hidden="true">←</span> Retour au portfolio</a>
         <p class="label mono">(Informations légales)</p>
         <h1 class="section-title legal-title">Mentions <em>légales</em></h1>
 
@@ -90,7 +98,7 @@
               <strong>GitHub, Inc.</strong><br>
               88 Colin P. Kelly Jr. Street<br>
               San Francisco, CA 94107, États-Unis<br>
-              <a href="https://github.com" class="legal-link" target="_blank" rel="noopener noreferrer">https://github.com ↗</a>
+              <a href="https://github.com" class="legal-link" target="_blank" rel="noopener noreferrer">https://github.com <span aria-hidden="true">↗</span></a>
             </p>
           </article>
 
@@ -98,9 +106,9 @@
             <h2 class="legal-heading">Données personnelles et cookies</h2>
             <p>Ce site n'utilise <strong>aucun cookie</strong>, aucun outil de mesure d'audience et n'effectue aucune requête vers des serveurs tiers : les polices et bibliothèques sont hébergées localement sur ce domaine.</p>
             <p>En tant qu'hébergeur, GitHub peut enregistrer l'adresse IP des visiteurs dans ses journaux techniques à des fins de sécurité et de fonctionnement du service. Pour en savoir plus, consultez la
-              <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" class="legal-link" target="_blank" rel="noopener noreferrer">politique de confidentialité de GitHub ↗</a>.
+              <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" class="legal-link" target="_blank" rel="noopener noreferrer">politique de confidentialité de GitHub <span aria-hidden="true">↗</span></a>.
             </p>
-            <p>Si vous me contactez par email, votre adresse et votre message servent uniquement à vous répondre et ne sont transmis à personne. Vous pouvez demander leur suppression à tout moment à la même adresse. Vous pouvez aussi adresser une réclamation à la CNIL (<a href="https://www.cnil.fr" class="legal-link" target="_blank" rel="noopener noreferrer">cnil.fr ↗</a>).</p>
+            <p>Si vous me contactez par email, votre adresse et votre message servent uniquement à vous répondre et ne sont transmis à personne. Vous pouvez demander leur suppression à tout moment à la même adresse. Vous pouvez aussi adresser une réclamation à la CNIL (<a href="https://www.cnil.fr" class="legal-link" target="_blank" rel="noopener noreferrer">cnil.fr <span aria-hidden="true">↗</span></a>).</p>
           </article>
 
           <article class="legal-card">
@@ -116,19 +124,17 @@
         </div>
       </div>
     </section>
-
-    <section class="contact legal-footer-section">
-      <footer class="footer">
-        <div class="footer-row mono">
-          <span>© 2026 Noah Bertrand</span>
-          <span>Nantes, France</span>
-          <a href="mentions-legales.html" aria-current="page">Mentions légales</a>
-          <a href="/">Accueil ↑</a>
-        </div>
-        <div class="footer-big" aria-hidden="true"><span>Noah Bertrand</span></div>
-      </footer>
-    </section>
   </main>
+
+  <footer class="footer" id="site-footer">
+    <div class="footer-row mono">
+      <span>© 2026 Noah Bertrand</span>
+      <span>Nantes, France</span>
+      <a href="mentions-legales.html" aria-current="page">Mentions légales</a>
+      <a href="/">Accueil <span aria-hidden="true">↑</span></a>
+    </div>
+    <div class="footer-big" aria-hidden="true"><span>Noah Bertrand</span></div>
+  </footer>
 
   <script defer src="assets/js/projects-data.js"></script>
   <script>
@@ -145,20 +151,57 @@
           document.querySelectorAll('[data-cv-link]').forEach((a) => a.setAttribute('href', PROFILE_DATA.cvPath));
         }
       }
+      const syncHeaderHeightVar = () => {
+        const h = Math.round(document.getElementById('site-header')?.getBoundingClientRect().height || 76);
+        document.documentElement.style.setProperty('--header-h', `${h}px`);
+      };
+      syncHeaderHeightVar();
+      window.addEventListener('resize', syncHeaderHeightVar, { passive: true });
+
       const menu = document.getElementById('mobile-menu');
       const toggle = document.getElementById('menu-toggle');
-      menu?.setAttribute('aria-hidden', 'true');
-      const setMenu = (open) => {
+      const mainEl = document.getElementById('main');
+      const footerEl = document.getElementById('site-footer');
+      if (menu) menu.inert = true;
+
+      const setMenu = (open, { restoreFocus = false } = {}) => {
         if (!menu || !toggle) return;
+        const isOpen = menu.classList.contains('is-open');
+        if (isOpen === open) return;
         menu.classList.toggle('is-open', open);
-        menu.setAttribute('aria-hidden', String(!open));
+        menu.inert = !open;
         toggle.setAttribute('aria-expanded', String(open));
         toggle.textContent = open ? 'Fermer' : 'Menu';
         document.documentElement.classList.toggle('is-locked', open);
+        if (mainEl) mainEl.inert = open;
+        if (footerEl) footerEl.inert = open;
+        if (open) {
+          menu.querySelector('a')?.focus({ preventScroll: true });
+        } else if (restoreFocus) {
+          toggle.focus({ preventScroll: true });
+        }
       };
-      toggle?.addEventListener('click', () => setMenu(!menu.classList.contains('is-open')));
+
+      toggle?.addEventListener('click', () => {
+        const willOpen = !menu.classList.contains('is-open');
+        setMenu(willOpen, { restoreFocus: !willOpen });
+      });
+      menu?.querySelectorAll('a').forEach((a) => {
+        a.addEventListener('click', () => setMenu(false));
+      });
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && menu?.classList.contains('is-open')) setMenu(false);
+        if (!menu?.classList.contains('is-open')) return;
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          setMenu(false, { restoreFocus: true });
+        } else if (e.key === 'Tab') {
+          const focusables = [toggle, ...Array.from(menu.querySelectorAll('a[href]'))].filter((el) => el && el.offsetParent !== null);
+          if (!focusables.length) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
       });
       document.documentElement.classList.add('app-ready');
     });

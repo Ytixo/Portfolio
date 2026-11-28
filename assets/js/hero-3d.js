@@ -390,10 +390,12 @@ function init() {
   window.addEventListener('resize', resize);
 
   const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
-  window.addEventListener('pointermove', (e) => {
-    mouse.tx = (e.clientX / window.innerWidth) * 2 - 1;
-    mouse.ty = -((e.clientY / window.innerHeight) * 2 - 1);
-  }, { passive: true });
+  if (!reduceMotion) {
+    window.addEventListener('pointermove', (e) => {
+      mouse.tx = (e.clientX / window.innerWidth) * 2 - 1;
+      mouse.ty = -((e.clientY / window.innerHeight) * 2 - 1);
+    }, { passive: true });
+  }
 
   const intro = { v: reduceMotion ? 1 : 0, target: reduceMotion ? 1 : 0 };
   const startIntro = () => { intro.target = 1; };
@@ -415,7 +417,7 @@ function init() {
     intro.v += (intro.target - intro.v) * 0.055;
 
     const ease = 1 - Math.pow(1 - intro.v, 3);
-    const scroll = Math.min(1, window.scrollY / Math.max(1, window.innerHeight));
+    const scroll = reduceMotion ? 0 : Math.min(1, window.scrollY / Math.max(1, window.innerHeight));
 
     camera.position.x = mouse.x * PARALLAX.x;
     camera.position.y = 0.05 + mouse.y * PARALLAX.y - scroll * 0.75;
@@ -437,7 +439,7 @@ function init() {
     }
 
     renderer.render(scene, camera);
-    if (visible && !document.hidden) {
+    if (!reduceMotion && visible && !document.hidden) {
       rafId = requestAnimationFrame(renderFrame);
     } else {
       rafId = 0;
@@ -445,6 +447,10 @@ function init() {
   }
 
   function startLoop() {
+    if (reduceMotion) {
+      renderFrame();
+      return;
+    }
     if (!rafId && visible && !document.hidden) {
       clock.getDelta();
       rafId = requestAnimationFrame(renderFrame);
@@ -456,6 +462,12 @@ function init() {
       cancelAnimationFrame(rafId);
       rafId = 0;
     }
+  }
+
+  if (reduceMotion) {
+    renderFrame();
+    window.addEventListener('resize', renderFrame);
+    return;
   }
 
   new IntersectionObserver(([entry]) => {

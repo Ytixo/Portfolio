@@ -659,11 +659,17 @@ function init() {
       renderer.render(scene, camera);
     }
 
-    if (visible && !document.hidden) {
+    if (!reduceMotion && visible && !document.hidden) {
       rafId = requestAnimationFrame(renderFrame);
     } else {
       rafId = 0;
     }
+  }
+
+  if (reduceMotion) {
+    renderFrame();
+    window.addEventListener('resize', renderFrame);
+    return;
   }
 
   window.addEventListener('anchor:done', () => {

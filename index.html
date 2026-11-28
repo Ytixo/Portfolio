@@ -180,16 +180,24 @@
       <img class="brand-logo" src="assets/img/logo.svg" alt="" width="36" height="36" decoding="async">
     </a>
 
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a href="#projets">Projets</a>
+      <a href="#competences">Compétences</a>
+      <a href="#parcours">Parcours</a>
+      <a href="#contact">Contact</a>
+      <a class="site-nav-cv" href="assets/docs/BERTRAND_Noah_CV.pdf" download="Noah_BERTRAND_CV.pdf" data-cv-link>CV <span aria-hidden="true">↓</span></a>
+    </nav>
+
     <button class="menu-toggle mono" id="menu-toggle" type="button" aria-expanded="false"
       aria-controls="mobile-menu" data-magnetic>Menu</button>
   </header>
 
-  <nav class="mobile-menu" id="mobile-menu" aria-label="Navigation principale">
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Menu mobile" inert>
     <a href="#projets">Projets</a>
     <a href="#competences">Compétences</a>
     <a href="#parcours">Parcours</a>
     <a href="#contact">Contact</a>
-    <a href="assets/docs/BERTRAND_Noah_CV.pdf" download="Noah_BERTRAND_CV.pdf" data-cv-link><em>CV ↓</em></a>
+    <a href="assets/docs/BERTRAND_Noah_CV.pdf" download="Noah_BERTRAND_CV.pdf" data-cv-link><em>CV <span aria-hidden="true">↓</span></em></a>
   </nav>
 
   <main id="main">
@@ -202,11 +210,11 @@
         <div class="hero-fallback" aria-hidden="true"></div>
 
         <div class="hero-inner">
-          <p class="hero-eyebrow mono" data-fade><span class="dot"></span> Ouvert aux stages &amp; alternances</p>
+          <p class="hero-eyebrow mono" data-fade><span class="dot" aria-hidden="true"></span> Ouvert aux stages &amp; alternances</p>
 
-          <h1 class="hero-title" aria-label="Noah Bertrand">
-            <span class="line" aria-hidden="true"><span class="line-inner" data-chars>Noah</span></span>
-            <span class="line line--indent" aria-hidden="true"><span class="line-inner"
+          <h1 class="hero-title">
+            <span class="line"><span class="line-inner" data-chars>Noah</span></span>
+            <span class="line line--indent"><span class="line-inner"
                 data-chars><em>Bertrand</em></span></span>
           </h1>
 
@@ -270,8 +278,9 @@
           <div class="projects-head-right">
             <p class="intro-text">Stage en entreprise, projet client, SAÉ et homelab. Ouvrez une fiche pour le détail
               technique et les captures.</p>
-            <div class="projects-filters" id="projects-filters" role="tablist"
-              aria-label="Filtrer les projets par catégorie"></div>
+            <div class="projects-filters" id="projects-filters" role="group"
+              aria-label="Filtrer les projets"></div>
+            <p class="sr-only" id="projects-filter-status" role="status" aria-live="polite"></p>
           </div>
         </div>
         <!-- Synchroniser les id (data-project) avec assets/js/projects-data.js -->
@@ -279,7 +288,7 @@
           <article class="project-card project-card--featured" id="projet-mocapia" data-project="mocapia"
             data-index="0" data-category="logiciel" data-featured="1">
             <a class="project-stage" href="#projet-mocapia" data-project="mocapia" data-tone="sky"
-              aria-label="Voir le projet Mocapia">
+              tabindex="-1" aria-hidden="true">
               <span class="project-window" data-theme="light">
                 <span class="project-window-bar" aria-hidden="true">
                   <span class="window-dots"><i></i><i></i><i></i></span>
@@ -309,15 +318,15 @@
                 <li class="tag">Node.js</li>
                 <li class="tag">PostgreSQL</li>
               </ul>
-              <a class="project-cta" href="#projet-mocapia" data-project="mocapia">Ouvrir la fiche <span
-                  aria-hidden="true">↗</span></a>
+              <a class="project-cta" href="#projet-mocapia" data-project="mocapia">Ouvrir la fiche<span
+                  class="sr-only"> Mocapia</span> <span aria-hidden="true">↗</span></a>
             </div>
           </article>
 
           <article class="project-card project-card--featured" id="projet-homelab" data-project="homelab"
             data-index="1" data-category="systeme" data-featured="1">
             <a class="project-stage" href="#projet-homelab" data-project="homelab" data-tone="horizon"
-              aria-label="Voir le projet Homelab auto-hébergé">
+              tabindex="-1" aria-hidden="true">
               <span class="project-window" data-theme="dark">
                 <span class="project-window-bar" aria-hidden="true">
                   <span class="window-dots"><i></i><i></i><i></i></span>
@@ -347,16 +356,17 @@
                 <li class="tag">FastAPI</li>
                 <li class="tag">Docker</li>
               </ul>
-              <a class="project-cta" href="#projet-homelab" data-project="homelab">Ouvrir la fiche <span
-                  aria-hidden="true">↗</span></a>
-              <noscript><a class="project-cta project-cta--noscript" href="systeme.html">Page dédiée Homelab →</a></noscript>
+              <a class="project-cta" href="#projet-homelab" data-project="homelab">Ouvrir la fiche<span
+                  class="sr-only"> Homelab auto-hébergé</span> <span aria-hidden="true">↗</span></a>
+              <noscript><a class="project-cta project-cta--noscript" href="systeme.html">Page dédiée Homelab <span
+                    aria-hidden="true">→</span></a></noscript>
             </div>
           </article>
 
           <article class="project-card" id="projet-go-particles" data-project="go-particles" data-index="2"
             data-category="academique" data-featured="1">
             <a class="project-stage" href="#projet-go-particles" data-project="go-particles" data-tone="mist"
-              aria-label="Voir le projet Go-Particles">
+              tabindex="-1" aria-hidden="true">
               <span class="project-window" data-theme="dark">
                 <span class="project-window-bar" aria-hidden="true">
                   <span class="window-dots"><i></i><i></i><i></i></span>
@@ -386,15 +396,15 @@
                 <li class="tag">Algorithmique</li>
                 <li class="tag">Physique</li>
               </ul>
-              <a class="project-cta" href="#projet-go-particles" data-project="go-particles">Ouvrir la fiche <span
-                  aria-hidden="true">↗</span></a>
+              <a class="project-cta" href="#projet-go-particles" data-project="go-particles">Ouvrir la fiche<span
+                  class="sr-only"> Go-Particles</span> <span aria-hidden="true">↗</span></a>
             </div>
           </article>
 
           <article class="project-card" id="projet-flip7" data-project="flip7" data-index="3"
             data-category="academique" data-featured="1">
             <a class="project-stage" href="#projet-flip7" data-project="flip7" data-tone="cloud-pink"
-              aria-label="Voir le projet Flip7">
+              tabindex="-1" aria-hidden="true">
               <span class="project-window" data-theme="dark">
                 <span class="project-window-bar" aria-hidden="true">
                   <span class="window-dots"><i></i><i></i><i></i></span>
@@ -424,8 +434,8 @@
                 <li class="tag">Tests unitaires</li>
                 <li class="tag">Git</li>
               </ul>
-              <a class="project-cta" href="#projet-flip7" data-project="flip7">Ouvrir la fiche <span
-                  aria-hidden="true">↗</span></a>
+              <a class="project-cta" href="#projet-flip7" data-project="flip7">Ouvrir la fiche<span
+                  class="sr-only"> Flip7</span> <span aria-hidden="true">↗</span></a>
             </div>
           </article>
 
@@ -433,7 +443,7 @@
           <article class="project-card" id="projet-echecs-reseau" data-project="echecs-reseau" data-index="4"
             data-category="reseau" data-featured="0">
             <a class="project-stage" href="#projet-echecs-reseau" data-project="echecs-reseau" data-tone="dawn"
-              aria-label="Voir le projet Échecs en réseau">
+              tabindex="-1" aria-hidden="true">
               <span class="project-window" data-theme="light">
                 <span class="project-window-bar" aria-hidden="true">
                   <span class="window-dots"><i></i><i></i><i></i></span>
@@ -463,15 +473,15 @@
                 <li class="tag">Client / serveur</li>
                 <li class="tag">Pygame</li>
               </ul>
-              <a class="project-cta" href="#projet-echecs-reseau" data-project="echecs-reseau">Ouvrir la fiche <span
-                  aria-hidden="true">↗</span></a>
+              <a class="project-cta" href="#projet-echecs-reseau" data-project="echecs-reseau">Ouvrir la fiche<span
+                  class="sr-only"> Échecs en réseau</span> <span aria-hidden="true">↗</span></a>
             </div>
           </article>
 
           <article class="project-card" id="projet-facturation" data-project="facturation" data-index="5"
             data-category="logiciel" data-featured="0">
             <a class="project-stage" href="#projet-facturation" data-project="facturation" data-tone="glacier"
-              aria-label="Voir le projet Facturation sur-mesure">
+              tabindex="-1" aria-hidden="true">
               <span class="project-window" data-theme="dark">
                 <span class="project-window-bar" aria-hidden="true">
                   <span class="window-dots"><i></i><i></i><i></i></span>
@@ -499,8 +509,8 @@
                 <li class="tag">Interface graphique</li>
                 <li class="tag">Génération PDF</li>
               </ul>
-              <a class="project-cta" href="#projet-facturation" data-project="facturation">Ouvrir la fiche <span
-                  aria-hidden="true">↗</span></a>
+              <a class="project-cta" href="#projet-facturation" data-project="facturation">Ouvrir la fiche<span
+                  class="sr-only"> Facturation sur-mesure</span> <span aria-hidden="true">↗</span></a>
             </div>
           </article>
         </div>
@@ -737,8 +747,7 @@
         <p class="label mono">(Contact)</p>
         <h2 class="contact-title" data-split>Un stage, une alternance, <em>un projet&nbsp;?</em></h2>
 
-        <button class="email-btn" id="copy-email" type="button" data-magnetic
-          aria-label="Copier l'adresse email">
+        <button class="email-btn" id="copy-email" type="button" data-magnetic>
           <span data-email-text>luzrobertrand [at] gmail.com</span>
           <small class="mono">Cliquer pour copier</small>
         </button>
@@ -750,33 +759,33 @@
 
         <ul class="contact-links">
           <li><a href="https://www.linkedin.com/in/noah-bertrand-42a3a7375/" target="_blank"
-              rel="noopener noreferrer">LinkedIn ↗</a></li>
-          <li><a href="https://github.com/Ytixo" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
-          <li><a href="#contact" data-email-link>Email ↗</a></li>
+              rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/Ytixo" target="_blank" rel="noopener noreferrer">GitHub <span
+                aria-hidden="true">↗</span></a></li>
+          <li><a href="#contact" data-email-link>Email <span aria-hidden="true">↗</span></a></li>
         </ul>
       </div>
-
-      <footer class="footer">
-        <div class="footer-row mono">
-          <span>© 2026 Noah Bertrand</span>
-          <span>Nantes, France</span>
-          <a href="mentions-legales.html">Mentions légales</a>
-          <a href="#accueil">Haut de page ↑</a>
-        </div>
-        <div class="footer-big" aria-hidden="true"><span>Noah Bertrand</span></div>
-      </footer>
     </section>
   </main>
 
+  <footer class="footer" id="site-footer">
+    <div class="footer-row mono">
+      <span>© 2026 Noah Bertrand</span>
+      <span>Nantes, France</span>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="#accueil">Haut de page <span aria-hidden="true">↑</span></a>
+    </div>
+    <div class="footer-big" aria-hidden="true"><span>Noah Bertrand</span></div>
+  </footer>
+
   <!-- Détail d'un projet (panneau latéral) -->
-  <div class="drawer" id="project-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title"
-    aria-hidden="true">
+  <div class="drawer" id="project-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" inert>
     <div class="drawer-overlay" data-close></div>
     <div class="drawer-panel">
       <div class="drawer-head mono">
         <span id="drawer-index">(01)</span>
         <span id="drawer-category"></span>
-        <button class="drawer-close mono" type="button" data-close>Fermer ✕</button>
+        <button class="drawer-close mono" type="button" data-close>Fermer <span aria-hidden="true">✕</span></button>
       </div>
       <div class="drawer-scroll" data-lenis-prevent>
         <div>
@@ -786,10 +795,10 @@
         <dl class="drawer-meta" id="drawer-meta"></dl>
 
         <div class="gallery">
-          <button class="gallery-main" id="gallery-main" type="button" aria-label="Agrandir la capture">
+          <button class="gallery-main" id="gallery-main" type="button">
             <img id="gallery-img" src="data:," alt="" width="1600" height="1000" decoding="async">
             <span class="gallery-count mono" id="gallery-count"></span>
-            <span class="gallery-zoom mono">Agrandir ⤢</span>
+            <span class="gallery-zoom mono">Agrandir <span aria-hidden="true">⤢</span></span>
           </button>
           <div class="gallery-thumbs" id="gallery-thumbs"></div>
         </div>
@@ -819,20 +828,19 @@
   </div>
 
   <!-- Visionneuse plein écran -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true"
-    aria-label="Visionneuse de captures">
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" inert>
     <div class="lightbox-head mono">
       <span id="lightbox-title"></span>
       <span id="lightbox-counter"></span>
       <div class="lightbox-tools">
-        <button type="button" id="lightbox-fs" aria-label="Plein écran (F)">⤢</button>
-        <button type="button" id="lightbox-close" aria-label="Fermer (Échap)">✕</button>
+        <button type="button" id="lightbox-fs" aria-label="Plein écran (F)"><span aria-hidden="true">⤢</span></button>
+        <button type="button" id="lightbox-close" aria-label="Fermer (Échap)"><span aria-hidden="true">✕</span></button>
       </div>
     </div>
     <div class="lightbox-stage" id="lightbox-stage">
-      <button class="lb-nav lb-prev" type="button" id="lightbox-prev" aria-label="Image précédente">←</button>
+      <button class="lb-nav lb-prev" type="button" id="lightbox-prev" aria-label="Image précédente"><span aria-hidden="true">←</span></button>
       <img id="lightbox-img" src="data:," alt="" width="1600" height="1000" decoding="async">
-      <button class="lb-nav lb-next" type="button" id="lightbox-next" aria-label="Image suivante">→</button>
+      <button class="lb-nav lb-next" type="button" id="lightbox-next" aria-label="Image suivante"><span aria-hidden="true">→</span></button>
     </div>
     <div class="lightbox-thumbs" id="lightbox-thumbs"></div>
   </div>

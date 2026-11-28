@@ -103,21 +103,34 @@ Station cible   : <span class="c-val">PC Arch Linux (LAN)</span>`
 
   function initInspector() {
     const nodes = $$('.net-node');
+    const statusEl = $('#net-status');
     if (!nodes.length) return;
     nodes.forEach((btn) => {
       btn.addEventListener('click', () => {
         nodes.forEach((n) => {
           const active = n === btn;
           n.classList.toggle('is-active', active);
-          n.setAttribute('aria-selected', String(active));
+          n.setAttribute('aria-pressed', String(active));
         });
-        renderNode(btn.dataset.node);
+        const id = btn.dataset.node;
+        renderNode(id);
+        const data = NETWORK_NODES_DATA[id];
+        if (statusEl && data) {
+          statusEl.textContent = `Équipement sélectionné : ${data.title}`;
+        }
       });
     });
     renderNode('pi');
   }
 
   function initChrome() {
+    const getHeaderHeight = () => Math.round($('#site-header')?.getBoundingClientRect().height || 76);
+    const syncHeaderHeightVar = () => {
+      document.documentElement.style.setProperty('--header-h', `${getHeaderHeight()}px`);
+    };
+    syncHeaderHeightVar();
+    window.addEventListener('resize', syncHeaderHeightVar, { passive: true });
+
     let lenis = null;
     if (!reduceMotion && typeof window.Lenis !== 'undefined') {
       lenis = new window.Lenis({ duration: 1.1, smoothWheel: true });
@@ -127,23 +140,48 @@ Station cible   : <span class="c-val">PC Arch Linux (LAN)</span>`
 
     const menu = $('#mobile-menu');
     const toggle = $('#menu-toggle');
-    menu?.setAttribute('aria-hidden', 'true');
-    const setMenu = (open) => {
+    const mainEl = $('#main');
+    const footerEl = $('#site-footer');
+    if (menu) menu.inert = true;
+
+    const setMenu = (open, { restoreFocus = false } = {}) => {
       if (!menu || !toggle) return;
+      if (menu.classList.contains('is-open') === open) return;
       menu.classList.toggle('is-open', open);
-      menu.setAttribute('aria-hidden', String(!open));
+      menu.inert = !open;
       toggle.setAttribute('aria-expanded', String(open));
       toggle.textContent = open ? 'Fermer' : 'Menu';
       document.documentElement.classList.toggle('is-locked', open);
+      if (mainEl) mainEl.inert = open;
+      if (footerEl) footerEl.inert = open;
       if (lenis) { if (open) lenis.stop(); else lenis.start(); }
+      if (open) {
+        menu.querySelector('a')?.focus({ preventScroll: true });
+      } else if (restoreFocus) {
+        toggle.focus({ preventScroll: true });
+      }
     };
 
-    toggle?.addEventListener('click', () => setMenu(!menu.classList.contains('is-open')));
+    toggle?.addEventListener('click', () => {
+      const willOpen = !menu.classList.contains('is-open');
+      setMenu(willOpen, { restoreFocus: !willOpen });
+    });
     menu?.querySelectorAll('a:not([href^="#"])').forEach((a) => {
       a.addEventListener('click', () => setMenu(false));
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && menu?.classList.contains('is-open')) setMenu(false);
+      if (!menu?.classList.contains('is-open')) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setMenu(false, { restoreFocus: true });
+      } else if (e.key === 'Tab') {
+        const focusables = [toggle, ...$$('a[href]', menu)].filter((el) => el && el.offsetParent !== null);
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
     });
 
     $$('a[href^="#"]').forEach((a) => {
@@ -152,8 +190,16 @@ Station cible   : <span class="c-val">PC Arch Linux (LAN)</span>`
         if (!target) return;
         e.preventDefault();
         setMenu(false);
-        if (lenis) lenis.scrollTo(target, { duration: 1.2 });
-        else target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+        const anchor = target.id === 'accueil-infra'
+          ? target
+          : (target.querySelector('.section-head, .container') || target);
+        const offsetPx = target.id === 'accueil-infra' ? 0 : getHeaderHeight() + 16;
+        if (lenis) {
+          lenis.scrollTo(anchor, { offset: -offsetPx, duration: 1.2 });
+        } else {
+          const top = Math.max(0, anchor.getBoundingClientRect().top + window.scrollY - offsetPx);
+          window.scrollTo({ top, behavior: reduceMotion ? 'auto' : 'smooth' });
+        }
       });
     });
   }

@@ -13,6 +13,7 @@ import * as THREE from 'three';
 
 const pre = document.getElementById('preloader');
 const canvas = document.getElementById('preloader-canvas');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function signal(ok) {
   window.__preloader3dReady = ok;
@@ -477,13 +478,17 @@ function init() {
 }
 
 if (pre && canvas) {
-  try {
-    const ok = !!(document.createElement('canvas').getContext('webgl2') || document.createElement('canvas').getContext('webgl'));
-    if (!ok) throw new Error('WebGL absent');
-    init();
-  } catch (err) {
-    console.warn('[preloader-3d] repli SVG.', err);
-    pre.classList.add('preloader--fallback');
+  if (reduceMotion) {
     signal(false);
+  } else {
+    try {
+      const ok = !!(document.createElement('canvas').getContext('webgl2') || document.createElement('canvas').getContext('webgl'));
+      if (!ok) throw new Error('WebGL absent');
+      init();
+    } catch (err) {
+      console.warn('[preloader-3d] repli SVG.', err);
+      pre.classList.add('preloader--fallback');
+      signal(false);
+    }
   }
 }
