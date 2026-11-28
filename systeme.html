@@ -92,7 +92,7 @@
             <p class="sys-lead">
               Un Raspberry Pi 5 (8 Go) branché sur ma box FAI héberge mes services personnels.
               Caddy gère le reverse proxy et le HTTPS automatique, une brique FastAPI centralise l'authentification,
-              et un magic packet WoWLAN réveille mon PC Arch Linux pour le piloter dans le navigateur via noVNC.
+              et un magic packet WoWLAN envoyé depuis le Raspberry Pi 5 réveille mon PC portable sous Arch Linux pour le piloter dans le navigateur via noVNC.
             </p>
             <div class="sys-hero-actions">
               <a href="#architecture" class="btn btn--fill">Architecture <span aria-hidden="true">↓</span></a>
@@ -313,8 +313,8 @@
           <p class="label mono">(03) Accès distant</p>
           <div>
             <h2 class="section-title">Allumer mon PC <em>depuis l'IUT</em></h2>
-            <p class="sys-section-desc">Mon poste Arch Linux reste en veille légère et répond en quelques secondes depuis
-              un téléphone ou un ordinateur portable.</p>
+            <p class="sys-section-desc">Mon PC portable sous Arch Linux reste en veille légère et répond en quelques secondes depuis
+              un téléphone ou un autre ordinateur.</p>
           </div>
         </div>
 
@@ -322,9 +322,9 @@
           <article class="sys-block">
             <p class="label mono">Veille suspend</p>
             <h3>Réveil en Wi-Fi (WoWLAN)</h3>
-            <p>Connecté en Wi-Fi plutôt qu'en Ethernet, le PC couperait sa carte réseau s'il était éteint. En veille
-              légère (<em>suspend</em>), sa consommation reste minime mais la carte Wi-Fi écoute toujours les magic
-              packets.</p>
+            <p>Connecté uniquement en Wi-Fi (sans Ethernet), mon PC portable sous Arch Linux couperait sa carte réseau s'il était éteint. Maintenu en veille
+              légère (<em>suspend</em>), sa consommation reste minime tandis que la carte Wi-Fi reste à l'écoute du magic
+              packet envoyé depuis le Raspberry Pi 5.</p>
           </article>
 
           <article class="sys-block">
@@ -354,7 +354,7 @@
             <span class="wol-num">03</span>
             <div>
               <h4>Sortie de veille</h4>
-              <p>Le PC Arch Linux se réveille en 2 à 3 secondes et relance ses services.</p>
+              <p>Le PC portable sous Arch Linux se réveille en 2 à 3 secondes et relance ses services.</p>
             </div>
           </li>
           <li>

@@ -100,8 +100,7 @@
     'assets/img/f7_3.png': [1182, 965],
     'assets/img/f7_4.png': [1172, 965],
     'assets/img/chess_1.png': [1277, 1012],
-    'assets/img/chess_2.png': [1282, 1032],
-    'assets/img/facturation_1.png': [1918, 1078]
+    'assets/img/chess_2.png': [1282, 1032]
   };
 
   function imgDimsAttrs(src) {

@@ -38,7 +38,7 @@ const PROJECTS_DATA = [
       "Extraction FFmpeg à seek rapide et cache mémoire : 80+ frames manipulées sans gel de l'interface",
       "Graphiques Canvas Compose dessinés à la main (courbes, barres, axes), sans librairie externe",
       "Traduction fiable du langage naturel en requêtes SQL sécurisées via Function Calling",
-      "Modèles de 50+ Go en VRAM : migration RunPod Serverless → Pods dédiés (RTX 4090 / A100) pour supprimer les files d'attente"
+      "Déploiement de modèles vidéo sur Pods dédiés RunPod (RTX 4090 24 Go) pour supprimer les files d'attente du Serverless"
     ],
     tags: ["Kotlin Multiplatform", "Compose Desktop", "Node.js", "PostgreSQL", "OpenAI API", "ComfyUI", "SAM 2", "FFmpeg", "RunPod"],
     github: null,
@@ -73,7 +73,7 @@ const PROJECTS_DATA = [
       "WoWLAN en Wi-Fi sous Arch Linux, avec gestion de l'état de veille",
       "Accès bureau distant noVNC via WebSockets derrière Caddy"
     ],
-    tags: ["Raspberry Pi 5", "Caddy", "FastAPI", "Docker", "Portainer", "WoWLAN", "noVNC", "Linux"],
+    tags: ["Raspberry Pi 5", "Python", "Caddy", "FastAPI", "Docker", "Portainer", "WoWLAN", "noVNC", "Linux"],
     github: null,
     demo: "systeme.html",
     dedicatedPage: "systeme.html",
@@ -139,7 +139,7 @@ const PROJECTS_DATA = [
   {
     id: "echecs-reseau",
     title: "Échecs en réseau",
-    subtitle: "Polytech Nantes — Projet en équipe",
+    subtitle: "Polytech Nantes (PeiP D) — Projet en équipe",
     categoryLabel: "Réseau & client-serveur",
     badge: "Client / serveur",
     year: "2026",
@@ -161,30 +161,6 @@ const PROJECTS_DATA = [
     images: [
       "assets/img/chess_1.png",
       "assets/img/chess_2.png"
-    ]
-  },
-  {
-    id: "facturation",
-    title: "Facturation sur-mesure",
-    subtitle: "Projet client — Boulangerie artisanale",
-    categoryLabel: "Logiciel métier",
-    badge: "Outil métier",
-    year: "2025",
-    description: "Outil conçu pour les besoins réels d'une boulangerie : saisie des commandes, suivi des encours clients et génération instantanée de factures PDF. Projet archivé depuis la généralisation de la facturation électronique obligatoire via plateformes agréées (PDP).",
-    features: [
-      "Fichier clients professionnels et historique de facturation",
-      "Saisie rapide des commandes, totaux et TVA automatiques",
-      "Factures PDF conformes générées instantanément"
-    ],
-    technicalChallenges: [
-      "Interface pensée pour des utilisateurs non techniques",
-      "Mise en page PDF dynamique et alignement des montants"
-    ],
-    tags: ["Python", "Interface graphique", "Génération PDF"],
-    github: "https://github.com/Ytixo/facturation-boulangerie",
-    demo: null,
-    images: [
-      "assets/img/facturation_1.png"
     ]
   }
 ];
