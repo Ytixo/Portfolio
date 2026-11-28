@@ -14,14 +14,20 @@
   <meta property="og:title" content="Noah Bertrand — Développeur logiciel & systèmes">
   <meta property="og:description"
     content="Logiciels desktop, IA générative et infrastructure auto-hébergée. Étudiant en BUT Informatique à Nantes.">
-  <meta property="og:image" content="https://www.noahbertrand.fr/assets/img/index.png">
+  <meta property="og:image" content="https://www.noahbertrand.fr/assets/img/og-home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt"
+    content="Portfolio de Noah Bertrand — Développeur logiciel et systèmes, étudiant en BUT Informatique à Nantes">
   <meta property="og:url" content="https://www.noahbertrand.fr">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Noah Bertrand — Développeur logiciel & systèmes">
   <meta name="twitter:description"
     content="Logiciels desktop, IA générative et infrastructure auto-hébergée. Étudiant en BUT Informatique à Nantes.">
-  <meta name="twitter:image" content="https://www.noahbertrand.fr/assets/img/index.png">
+  <meta name="twitter:image" content="https://www.noahbertrand.fr/assets/img/og-home.png">
+  <meta name="twitter:image:alt"
+    content="Portfolio de Noah Bertrand — Développeur logiciel et systèmes, étudiant en BUT Informatique à Nantes">
 
   <script type="application/ld+json">
   {
@@ -55,6 +61,7 @@
   </script>
 
   <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -124,7 +131,7 @@
         d="M-40,360 L-40,180 C40,110 170,110 245,165 C315,85 465,70 560,135 C655,65 820,65 915,140 C1005,80 1155,90 1230,160 C1315,105 1420,120 1480,185 L1480,360 Z" />
     </svg>
     <div class="preloader-center">
-      <img class="preloader-logo" src="assets/img/logo.svg" alt="" width="68" height="68">
+      <img class="preloader-logo" src="assets/img/logo.svg" alt="" width="68" height="68" decoding="async">
       <div class="preloader-bar"><span id="preloader-bar"></span></div>
       <div class="preloader-meta mono">
         <span>Nantes — Portfolio</span>
@@ -140,7 +147,7 @@
   <!-- En-tête -->
   <header class="site-header" id="site-header">
     <a href="#accueil" class="brand" aria-label="Noah Bertrand — retour en haut">
-      <img class="brand-logo" src="assets/img/logo.svg" alt="" width="36" height="36">
+      <img class="brand-logo" src="assets/img/logo.svg" alt="" width="36" height="36" decoding="async">
     </a>
 
     <button class="menu-toggle mono" id="menu-toggle" type="button" aria-expanded="false"
@@ -152,7 +159,7 @@
     <a href="#competences">Compétences</a>
     <a href="#parcours">Parcours</a>
     <a href="#contact">Contact</a>
-    <a href="assets/docs/BERTRAND_Noah_CV.pdf" download="Noah_BERTRAND_CV.pdf"><em>CV ↓</em></a>
+    <a href="assets/docs/BERTRAND_Noah_CV.pdf" download="Noah_BERTRAND_CV.pdf" data-cv-link><em>CV ↓</em></a>
   </nav>
 
   <main id="main">
@@ -176,8 +183,13 @@
           <div class="hero-bottom">
             <p class="hero-role" data-fade>Développeur logiciel <em>&amp;</em> systèmes.<br>BUT Informatique — IUT de
               Nantes.</p>
-            <a href="#projets" class="hero-cta mono" data-fade>Explorer les projets <span
-                aria-hidden="true">↓</span></a>
+            <div class="hero-actions" data-fade>
+              <a href="assets/docs/BERTRAND_Noah_CV.pdf" class="hero-cta hero-cta--secondary mono"
+                download="Noah_BERTRAND_CV.pdf" data-cv-link>Télécharger mon CV (PDF) <span
+                  aria-hidden="true">↓</span></a>
+              <a href="#projets" class="hero-cta mono">Explorer les projets <span
+                  aria-hidden="true">↓</span></a>
+            </div>
           </div>
         </div>
       </div>
@@ -275,12 +287,16 @@
           <small class="mono">Cliquer pour copier</small>
         </button>
 
+        <div class="contact-cta-row">
+          <a href="assets/docs/BERTRAND_Noah_CV.pdf" class="contact-cv-btn mono" download="Noah_BERTRAND_CV.pdf"
+            data-cv-link>Télécharger mon CV (PDF) <span aria-hidden="true">↓</span></a>
+        </div>
+
         <ul class="contact-links">
           <li><a href="https://www.linkedin.com/in/noah-bertrand-42a3a7375/" target="_blank"
               rel="noopener noreferrer">LinkedIn ↗</a></li>
           <li><a href="https://github.com/Ytixo" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
           <li><a href="mailto:luzrobertrand@gmail.com">Email ↗</a></li>
-          <li><a href="assets/docs/BERTRAND_Noah_CV.pdf" download="Noah_BERTRAND_CV.pdf">CV (PDF) ↓</a></li>
         </ul>
       </div>
 
@@ -314,7 +330,7 @@
 
         <div class="gallery">
           <button class="gallery-main" id="gallery-main" type="button" aria-label="Agrandir la capture">
-            <img id="gallery-img" src="data:," alt="">
+            <img id="gallery-img" src="data:," alt="" width="1600" height="1000" decoding="async">
             <span class="gallery-count mono" id="gallery-count"></span>
             <span class="gallery-zoom mono">Agrandir ⤢</span>
           </button>
@@ -358,7 +374,7 @@
     </div>
     <div class="lightbox-stage" id="lightbox-stage">
       <button class="lb-nav lb-prev" type="button" id="lightbox-prev" aria-label="Image précédente">←</button>
-      <img id="lightbox-img" src="data:," alt="">
+      <img id="lightbox-img" src="data:," alt="" width="1600" height="1000" decoding="async">
       <button class="lb-nav lb-next" type="button" id="lightbox-next" aria-label="Image suivante">→</button>
     </div>
     <div class="lightbox-thumbs" id="lightbox-thumbs"></div>

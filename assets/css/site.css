@@ -83,6 +83,54 @@ canvas {
   max-width: 100%;
 }
 
+img {
+  height: auto;
+}
+
+img.is-broken {
+  display: none !important;
+}
+
+.img-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  width: 100%;
+  height: 100%;
+  min-height: 160px;
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--ink);
+  border-radius: 10px;
+  background: linear-gradient(135deg, #c8e7fb 0%, #eef5fc 48%, #f8d4e6 100%);
+}
+
+.img-fallback-title {
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 2.4vw, 2.1rem);
+  line-height: 1.1;
+}
+
+.img-fallback-sub {
+  color: var(--muted);
+}
+
+.img-fallback--compact {
+  min-height: 0;
+  padding: 0.35rem;
+  border-radius: 0;
+}
+
+.img-fallback--compact .img-fallback-title {
+  font-size: 0.62rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -606,6 +654,14 @@ em {
   color: var(--sky-deep);
 }
 
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.65rem;
+}
+
 .hero-cta {
   display: inline-flex;
   align-items: center;
@@ -616,12 +672,24 @@ em {
   border-radius: 99px;
   padding: 0.85rem 1.4rem;
   white-space: nowrap;
-  transition: background-color 0.3s, transform 0.4s var(--ease);
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s, transform 0.4s var(--ease);
 }
 
 .hero-cta:hover {
   background: var(--sky);
   transform: translateY(-2px);
+}
+
+.hero-cta--secondary {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid rgba(17, 22, 34, 0.28);
+}
+
+.hero-cta--secondary:hover {
+  background: var(--ink);
+  color: var(--surface);
+  border-color: var(--ink);
 }
 
 .hero-cta span {
@@ -638,6 +706,10 @@ em {
     grid-template-columns: 1fr;
     gap: 1rem;
     align-items: start;
+  }
+
+  .hero-actions {
+    justify-content: flex-start;
   }
 
   .hero-cta {
@@ -1493,6 +1565,27 @@ em {
   color: var(--cream-50);
 }
 
+.contact-cta-row {
+  margin-top: 2.25rem;
+}
+
+.contact-cv-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.9rem 1.55rem;
+  border-radius: 99px;
+  background: var(--bg);
+  color: var(--ink);
+  transition: background-color 0.3s, color 0.3s, transform 0.4s var(--ease);
+}
+
+.contact-cv-btn:hover {
+  background: var(--pink-soft);
+  color: var(--ink);
+  transform: translateY(-2px);
+}
+
 .contact-links {
   display: flex;
   flex-wrap: wrap;
@@ -1857,6 +1950,8 @@ em {
 }
 
 .lightbox-stage img {
+  width: auto;
+  height: auto;
   max-width: 100%;
   max-height: calc(100svh - 200px);
   object-fit: contain;

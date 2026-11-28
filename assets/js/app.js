@@ -40,6 +40,83 @@
       </div>`).join('');
   }
 
+  const IMAGE_DIMENSIONS = {
+    'assets/img/Mocapia1.png': [2521, 1348],
+    'assets/img/Mocapia2.png': [2519, 1350],
+    'assets/img/Mocapia3.png': [2510, 1332],
+    'assets/img/Mocapia4.png': [2501, 1334],
+    'assets/img/Mocapia5.png': [2504, 1330],
+    'assets/img/idia_tech.webp': [224, 224],
+    'assets/img/homelab.webp': [1536, 1024],
+    'assets/img/infra_schema.svg': [800, 450],
+    'assets/img/particule_1.png': [798, 596],
+    'assets/img/particule_2.png': [792, 602],
+    'assets/img/particule_3.png': [797, 601],
+    'assets/img/f7_1.png': [1178, 960],
+    'assets/img/f7_2.png': [1182, 970],
+    'assets/img/f7_3.png': [1182, 965],
+    'assets/img/f7_4.png': [1172, 965],
+    'assets/img/chess_1.png': [1277, 1012],
+    'assets/img/chess_2.png': [1282, 1032],
+    'assets/img/facturation_1.png': [1918, 1078]
+  };
+
+  function imgDimsAttrs(src) {
+    const d = IMAGE_DIMENSIONS[src];
+    return d ? ` width="${d[0]}" height="${d[1]}"` : '';
+  }
+
+  function applyImgDims(img, src) {
+    const d = IMAGE_DIMENSIONS[src];
+    if (d) {
+      img.setAttribute('width', String(d[0]));
+      img.setAttribute('height', String(d[1]));
+    } else {
+      img.removeAttribute('width');
+      img.removeAttribute('height');
+    }
+  }
+
+  function clearImgFallback(img) {
+    if (!img) return;
+    img.classList.remove('is-broken');
+    const fb = img.parentElement?.querySelector('.img-fallback');
+    if (fb) fb.remove();
+  }
+
+  function initImageFallbacks() {
+    document.addEventListener('error', (e) => {
+      const img = e.target;
+      if (!(img instanceof HTMLImageElement)) return;
+      const rawSrc = img.getAttribute('src') || '';
+      if (!rawSrc || rawSrc === 'data:,') return;
+
+      console.warn('[Portfolio] Image introuvable :', rawSrc);
+      img.classList.add('is-broken');
+
+      const host = img.parentElement;
+      if (!host || host.querySelector('.img-fallback')) return;
+
+      const title = img.dataset.fallbackTitle || img.alt || 'Aperçu indisponible';
+      const compact = Boolean(host.closest('.gallery-thumbs, .lightbox-thumbs'));
+      const fb = document.createElement('span');
+      fb.className = compact ? 'img-fallback img-fallback--compact' : 'img-fallback';
+      fb.setAttribute('role', 'img');
+      fb.setAttribute('aria-label', title);
+      fb.innerHTML = compact
+        ? `<span class="img-fallback-title mono">${esc(title)}</span>`
+        : `<span class="img-fallback-title">${esc(title)}</span><span class="img-fallback-sub mono">Aperçu indisponible</span>`;
+      host.appendChild(fb);
+    }, true);
+  }
+
+  function initCvLinks() {
+    if (typeof PROFILE_DATA === 'undefined' || !PROFILE_DATA.cvPath) return;
+    $$('[data-cv-link]').forEach((a) => {
+      a.setAttribute('href', PROFILE_DATA.cvPath);
+    });
+  }
+
   const PROJECT_PRESENTATION = {
     'mocapia-idia-tech': { tone: 'sky', theme: 'light', windowLabel: 'Mocapia — Desktop Studio' },
     'homelab-system': { tone: 'horizon', theme: 'dark', windowLabel: 'Homelab — Raspberry Pi 5' },
@@ -70,7 +147,7 @@
               <span class="window-title mono">${esc(pres.windowLabel)}</span>
             </span>
             <span class="project-window-screen">
-              <img src="${esc(cover)}" alt="Aperçu du projet ${esc(p.title)}" loading="lazy" decoding="async">
+              <img src="${esc(cover)}" alt="Aperçu du projet ${esc(p.title)}"${imgDimsAttrs(cover)} data-fallback-title="${esc(p.title)}" loading="lazy" decoding="async">
             </span>
           </span>
           ${p.badge ? `<span class="project-badge mono">${esc(p.badge)}</span>` : ''}
@@ -351,7 +428,7 @@
     const imgs = p.images || [];
     $('.gallery', drawer.el).hidden = imgs.length === 0;
     $('#gallery-thumbs').innerHTML = imgs.length > 1
-      ? imgs.map((src, k) => `<button type="button" data-i="${k}" aria-label="Capture ${k + 1}"><img src="${esc(src)}" alt="" loading="lazy"></button>`).join('')
+      ? imgs.map((src, k) => `<button type="button" data-i="${k}" aria-label="Capture ${k + 1}"><img src="${esc(src)}" alt=""${imgDimsAttrs(src)} data-fallback-title="${esc(p.title)}" loading="lazy" decoding="async"></button>`).join('')
       : '';
     setGallery(0);
 
@@ -367,9 +444,13 @@
     if (!imgs.length) return;
     drawer.index = (k + imgs.length) % imgs.length;
     const img = $('#gallery-img');
+    const src = imgs[drawer.index];
+    clearImgFallback(img);
+    img.dataset.fallbackTitle = drawer.project.title || '';
+    applyImgDims(img, src);
     img.style.opacity = '0';
     img.onload = () => { img.style.opacity = '1'; };
-    img.src = imgs[drawer.index];
+    img.src = src;
     img.alt = `${drawer.project.title} — capture ${drawer.index + 1}`;
     $('#gallery-count').textContent = `${pad(drawer.index + 1)} / ${pad(imgs.length)}`;
     $$('#gallery-thumbs button').forEach((b, j) => b.classList.toggle('is-active', j === drawer.index));
@@ -420,7 +501,7 @@
     lb.lastFocus = document.activeElement;
     $('#lightbox-title').textContent = title;
     $('#lightbox-thumbs').innerHTML = images.length > 1
-      ? images.map((src, k) => `<button type="button" data-i="${k}" aria-label="Capture ${k + 1}"><img src="${esc(src)}" alt=""></button>`).join('')
+      ? images.map((src, k) => `<button type="button" data-i="${k}" aria-label="Capture ${k + 1}"><img src="${esc(src)}" alt=""${imgDimsAttrs(src)} data-fallback-title="${esc(title)}" loading="lazy" decoding="async"></button>`).join('')
       : '';
     const single = images.length < 2;
     $('#lightbox-prev').hidden = single;
@@ -437,9 +518,13 @@
     if (!n) return;
     lb.index = (k + n) % n;
     const img = $('#lightbox-img');
+    const src = lb.images[lb.index];
+    clearImgFallback(img);
+    img.dataset.fallbackTitle = lb.title || '';
+    applyImgDims(img, src);
     img.style.opacity = '0';
     img.onload = () => { img.style.opacity = '1'; };
-    img.src = lb.images[lb.index];
+    img.src = src;
     img.alt = `${lb.title} — capture ${lb.index + 1}`;
     $('#lightbox-counter').textContent = `${pad(lb.index + 1)} / ${pad(n)}`;
     $$('#lightbox-thumbs button').forEach((b, j) => {
@@ -847,6 +932,8 @@
      INITIALISATION
      ========================================================================== */
   function init() {
+    initImageFallbacks();
+    initCvLinks();
     if (hasData) {
       renderStats();
       renderProjects();

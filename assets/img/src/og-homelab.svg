@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="darkBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120" />
+      <stop offset="55%" stop-color="#111a2e" />
+      <stop offset="100%" stop-color="#17223a" />
+    </linearGradient>
+    <radialGradient id="skyGlow" cx="78%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#389fe2" stop-opacity="0.30" />
+      <stop offset="100%" stop-color="#389fe2" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="pinkGlow" cx="20%" cy="88%" r="46%">
+      <stop offset="0%" stop-color="#f6b5d6" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#f6b5d6" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="badgeBg" x1="12%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#0e6bb8" />
+      <stop offset="52%" stop-color="#389fe2" />
+      <stop offset="100%" stop-color="#f6b5d6" />
+    </linearGradient>
+  </defs>
+
+  <!-- Fond sombre éditorial -->
+  <rect width="1200" height="630" fill="url(#darkBg)" />
+  <rect width="1200" height="630" fill="url(#skyGlow)" />
+  <rect width="1200" height="630" fill="url(#pinkGlow)" />
+
+  <!-- Grille discrète -->
+  <g stroke="#ffffff" stroke-opacity="0.04" stroke-width="1">
+    <line x1="150" y1="0" x2="150" y2="630" />
+    <line x1="350" y1="0" x2="350" y2="630" />
+    <line x1="550" y1="0" x2="550" y2="630" />
+    <line x1="750" y1="0" x2="750" y2="630" />
+    <line x1="950" y1="0" x2="950" y2="630" />
+    <line x1="0" y1="150" x2="1200" y2="150" />
+    <line x1="0" y1="315" x2="1200" y2="315" />
+    <line x1="0" y1="480" x2="1200" y2="480" />
+  </g>
+
+  <!-- Colonne gauche : identité et titre -->
+  <g transform="translate(80, 72)">
+    <rect x="0" y="0" width="58" height="58" rx="16" fill="url(#badgeBg)" stroke="#ffffff" stroke-opacity="0.4" stroke-width="1.5" />
+    <path d="M15 19 L27 29 L15 39" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="31" y="36" width="14" height="5" rx="2.5" fill="#ffe6f3" />
+    <text x="78" y="36" fill="#9ad4f5" font-family="JetBrainsMono NF, DejaVu Sans Mono, monospace" font-size="18" letter-spacing="2">(SYSTÈME &amp; RÉSEAU)</text>
+  </g>
+
+  <text x="80" y="255" fill="#ffffff" font-family="Liberation Serif, DejaVu Serif, serif" font-size="88">Homelab</text>
+  <text x="80" y="340" fill="#f9cbe2" font-family="Liberation Serif, DejaVu Serif, serif" font-size="88" font-style="italic">auto-hébergé</text>
+
+  <text x="80" y="408" fill="#cbd5e1" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="24">Raspberry Pi 5 · Reverse proxy Caddy HTTPS</text>
+  <text x="80" y="444" fill="#cbd5e1" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="24">Forward Auth FastAPI · Docker · WoWLAN</text>
+
+  <!-- Signature bas gauche -->
+  <text x="80" y="548" fill="#94a3b8" font-family="JetBrainsMono NF, DejaVu Sans Mono, monospace" font-size="18" letter-spacing="1.4">NOAH BERTRAND · ARCHITECTURE LINUX</text>
+
+  <!-- Colonne droite : schéma simplifié sans IP, ni port, ni domaine -->
+  <g transform="translate(690, 88)">
+    <rect x="0" y="0" width="430" height="454" rx="22" fill="#131e34" stroke="#389fe2" stroke-opacity="0.32" stroke-width="1.5" />
+    <text x="28" y="42" fill="#9ad4f5" font-family="JetBrainsMono NF, DejaVu Sans Mono, monospace" font-size="15" letter-spacing="1.5">TOPOLOGIE LOGIQUE</text>
+
+    <!-- Lignes verticales -->
+    <line x1="215" y1="120" x2="215" y2="152" stroke="#389fe2" stroke-width="2" stroke-dasharray="4 4" />
+    <line x1="215" y1="216" x2="215" y2="248" stroke="#389fe2" stroke-width="2" stroke-dasharray="4 4" />
+    <line x1="130" y1="322" x2="130" y2="352" stroke="#9ad4f5" stroke-width="2" stroke-dasharray="4 4" />
+    <line x1="300" y1="322" x2="300" y2="352" stroke="#f6b5d6" stroke-width="2" stroke-dasharray="4 4" />
+
+    <!-- Nœud 1 -->
+    <rect x="40" y="64" width="350" height="56" rx="12" fill="#1a2742" stroke="#ffffff" stroke-opacity="0.14" />
+    <text x="64" y="98" fill="#ffffff" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="20" font-weight="700">Client distant</text>
+    <text x="366" y="97" text-anchor="end" fill="#9ad4f5" font-family="JetBrainsMono NF, DejaVu Sans Mono, monospace" font-size="14">HTTPS · TLS 1.3</text>
+
+    <!-- Nœud 2 -->
+    <rect x="40" y="152" width="350" height="64" rx="12" fill="#1a2742" stroke="#ffffff" stroke-opacity="0.14" />
+    <text x="64" y="191" fill="#ffffff" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="20" font-weight="700">Box FAI</text>
+    <text x="366" y="190" text-anchor="end" fill="#cbd5e1" font-family="JetBrainsMono NF, DejaVu Sans Mono, monospace" font-size="14">Passerelle LAN</text>
+
+    <!-- Nœud 3 -->
+    <rect x="40" y="248" width="350" height="74" rx="14" fill="#1c2c4d" stroke="#389fe2" stroke-width="2" />
+    <text x="64" y="282" fill="#ffffff" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="21" font-weight="700">Raspberry Pi 5 (8 Go)</text>
+    <text x="64" y="308" fill="#9ad4f5" font-family="JetBrainsMono NF, DejaVu Sans Mono, monospace" font-size="14">Caddy · FastAPI · Docker</text>
+
+    <!-- Nœud 4A & 4B -->
+    <rect x="40" y="352" width="166" height="72" rx="12" fill="#1a2742" stroke="#9ad4f5" stroke-opacity="0.35" />
+    <text x="58" y="384" fill="#ffffff" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="18" font-weight="700">Services</text>
+    <text x="58" y="408" fill="#9ad4f5" font-family="JetBrainsMono NF, DejaVu Sans Mono, monospace" font-size="13">Forward Auth</text>
+
+    <rect x="224" y="352" width="166" height="72" rx="12" fill="#1a2742" stroke="#f6b5d6" stroke-opacity="0.45" />
+    <text x="242" y="384" fill="#ffffff" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="18" font-weight="700">PC Arch Linux</text>
+    <text x="242" y="408" fill="#f9cbe2" font-family="JetBrainsMono NF, DejaVu Sans Mono, monospace" font-size="13">WoWLAN · noVNC</text>
+  </g>
+</svg>

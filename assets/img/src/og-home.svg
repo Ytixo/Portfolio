@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="ogSky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d68b6" />
+      <stop offset="44%" stop-color="#2e94dc" />
+      <stop offset="78%" stop-color="#9ad5f5" />
+      <stop offset="100%" stop-color="#f9d1e4" />
+    </linearGradient>
+    <radialGradient id="ogSun" cx="82%" cy="16%" r="52%">
+      <stop offset="0%" stop-color="#fffef9" stop-opacity="0.58" />
+      <stop offset="60%" stop-color="#fff6fa" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#fffef9" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="pinkCloud" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff7fb" stop-opacity="0.96" />
+      <stop offset="55%" stop-color="#f9cde2" stop-opacity="0.94" />
+      <stop offset="100%" stop-color="#f0a8cb" stop-opacity="0.92" />
+    </linearGradient>
+    <linearGradient id="whiteCloud" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="#e3f1fc" stop-opacity="0.72" />
+    </linearGradient>
+    <linearGradient id="badgeBg" x1="12%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#0e6bb8" />
+      <stop offset="52%" stop-color="#389fe2" />
+      <stop offset="100%" stop-color="#f6b5d6" />
+    </linearGradient>
+    <filter id="softCloud" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="8" />
+    </filter>
+    <filter id="softMist" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="14" />
+    </filter>
+  </defs>
+
+  <!-- Ciel -->
+  <rect width="1200" height="630" fill="url(#ogSky)" />
+  <rect width="1200" height="630" fill="url(#ogSun)" />
+
+  <!-- Nuages lointains (formes unifiées sans coutures) -->
+  <g opacity="0.52" filter="url(#softCloud)">
+    <path d="M 790 235 C 790 198 818 170 854 170 C 864 134 898 108 938 108 C 962 84 996 72 1032 76 C 1076 80 1110 112 1118 154 C 1152 162 1176 190 1176 224 C 1176 254 1152 276 1120 276 L 832 276 C 806 276 790 258 790 235 Z" fill="#ffffff" />
+  </g>
+  <g opacity="0.28" filter="url(#softMist)">
+    <path d="M 650 282 C 650 258 672 240 698 240 C 712 216 742 204 772 212 C 798 202 830 214 842 238 C 866 244 880 264 880 284 C 880 304 862 316 838 316 L 682 316 C 662 316 650 302 650 282 Z" fill="#ffffff" />
+  </g>
+
+  <!-- Mer de nuages roses au bas (silhouette continue sans jointure) -->
+  <g filter="url(#softMist)" opacity="0.92">
+    <path d="M -40 630 L -40 505 C 20 455 110 460 165 495 C 225 430 340 425 410 482 C 475 438 585 435 655 485 C 735 415 865 410 950 472 C 1030 412 1145 418 1240 485 L 1240 630 Z" fill="url(#pinkCloud)" />
+  </g>
+
+  <!-- Voile subtil gauche pour contraste du texte -->
+  <rect x="0" y="0" width="1200" height="630" fill="#0c1220" fill-opacity="0.14" />
+
+  <!-- En-tête : logo >_ + eyebrow -->
+  <g transform="translate(84, 72)">
+    <rect x="0" y="0" width="64" height="64" rx="18" fill="url(#badgeBg)" stroke="#ffffff" stroke-opacity="0.5" stroke-width="2" />
+    <path d="M17 21 L30 31.5 L17 42" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="34" y="39.5" width="15" height="5.5" rx="2.75" fill="#ffe6f3" />
+    <text x="86" y="40" fill="#ffffff" font-family="JetBrainsMono NF, DejaVu Sans Mono, monospace" font-size="20" letter-spacing="2.2">PORTFOLIO · BUT INFORMATIQUE</text>
+  </g>
+
+  <!-- Titre principal -->
+  <text x="84" y="290" fill="#ffffff" font-family="Liberation Serif, DejaVu Serif, serif" font-size="118" font-weight="400" letter-spacing="-2">Noah</text>
+  <text x="200" y="395" fill="#fff4f9" font-family="Liberation Serif, DejaVu Serif, serif" font-size="118" font-style="italic" font-weight="400" letter-spacing="-2">Bertrand</text>
+
+  <!-- Carte inférieure lisible -->
+  <g transform="translate(84, 456)">
+    <rect x="0" y="0" width="1032" height="106" rx="22" fill="#ffffff" fill-opacity="0.92" />
+    <text x="36" y="47" fill="#0c1220" font-family="Liberation Serif, DejaVu Serif, serif" font-size="34">Développeur logiciel &amp; systèmes</text>
+    <text x="36" y="82" fill="#46566e" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="21">Applications desktop · IA générative · Infrastructure Linux — Nantes</text>
+
+    <!-- Pastille accent -->
+    <rect x="782" y="28" width="214" height="50" rx="25" fill="#0c1220" />
+    <text x="889" y="59" text-anchor="middle" fill="#ffffff" font-family="JetBrainsMono NF, DejaVu Sans Mono, monospace" font-size="16" letter-spacing="1.2">PROJETS &amp; CV</text>
+  </g>
+</svg>
