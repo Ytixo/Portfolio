@@ -134,14 +134,16 @@ body {
   overflow: hidden;
 }
 
-/* ---------- Dégradation gracieuse sans JS & filet de sécurité (.reveal-all) ---------- */
+/* ---------- Dégradation gracieuse sans JS & filet de sécurité (.reveal-all / .skip-preloader) ---------- */
 html:not(.js) body.is-loading,
-html.reveal-all body.is-loading {
+html.reveal-all body.is-loading,
+html.skip-preloader body.is-loading {
   overflow: auto !important;
 }
 
 html:not(.js) .preloader,
-html.reveal-all .preloader {
+html.reveal-all .preloader,
+html.skip-preloader .preloader {
   display: none !important;
 }
 
@@ -751,6 +753,12 @@ em {
   width: 100%;
   height: 100%;
   z-index: 1;
+  opacity: 0;
+  transition: opacity 0.55s ease;
+}
+
+.hero-canvas.is-ready {
+  opacity: 1;
 }
 
 .hero-fallback {
@@ -1022,11 +1030,16 @@ em {
   width: 100%;
   height: 100%;
   display: block;
-  opacity: 0.72;
-  transition: opacity 0.22s ease;
+  opacity: 0;
+  transition: opacity 0.55s ease;
 }
 
-.is-jumping .manifesto-lotus-canvas {
+.manifesto-lotus-canvas.is-ready {
+  opacity: 0.72;
+}
+
+.is-jumping .manifesto-lotus-canvas,
+.is-jumping .manifesto-lotus-canvas.is-ready {
   opacity: 0;
 }
 

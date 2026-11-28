@@ -45,11 +45,11 @@ const PROJECTS_DATA = [
     confidentialNote: "Projet propriétaire Idia Tech — code sous accord de confidentialité.",
     demo: null,
     images: [
-      "assets/img/Mocapia1.png",
-      "assets/img/Mocapia2.png",
-      "assets/img/Mocapia3.png",
-      "assets/img/Mocapia4.png",
-      "assets/img/Mocapia5.png",
+      "assets/img/Mocapia1.webp",
+      "assets/img/Mocapia2.webp",
+      "assets/img/Mocapia3.webp",
+      "assets/img/Mocapia4.webp",
+      "assets/img/Mocapia5.webp",
       "assets/img/idia_tech.webp"
     ]
   },

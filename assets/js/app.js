@@ -17,6 +17,7 @@
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const isTouchOnly = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
   const hasGSAP = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
   const hasData = typeof PROJECTS_DATA !== 'undefined' && Array.isArray(PROJECTS_DATA);
   const ORIGINAL_TITLE = document.title;
@@ -83,11 +84,11 @@
   }
 
   const IMAGE_DIMENSIONS = {
-    'assets/img/Mocapia1.png': [2521, 1348],
-    'assets/img/Mocapia2.png': [2519, 1350],
-    'assets/img/Mocapia3.png': [2510, 1332],
-    'assets/img/Mocapia4.png': [2501, 1334],
-    'assets/img/Mocapia5.png': [2504, 1330],
+    'assets/img/Mocapia1.webp': [2521, 1348],
+    'assets/img/Mocapia2.webp': [2519, 1350],
+    'assets/img/Mocapia3.webp': [2510, 1332],
+    'assets/img/Mocapia4.webp': [2501, 1334],
+    'assets/img/Mocapia5.webp': [2504, 1330],
     'assets/img/idia_tech.webp': [224, 224],
     'assets/img/homelab.webp': [1536, 1024],
     'assets/img/infra_schema.svg': [800, 450],
@@ -215,7 +216,7 @@
      DÉFILEMENT FLUIDE & VERROUILLAGE
      ========================================================================== */
   function initLenis() {
-    if (reduceMotion || typeof window.Lenis === 'undefined') return;
+    if (reduceMotion || isTouchOnly || typeof window.Lenis === 'undefined') return;
     lenis = new window.Lenis({
       duration: 1.15,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -337,7 +338,11 @@
 
   function initNav() {
     syncHeaderHeightVar();
-    window.addEventListener('resize', syncHeaderHeightVar, { passive: true });
+    if (typeof window.onViewportResize === 'function') {
+      window.onViewportResize(syncHeaderHeightVar);
+    } else {
+      window.addEventListener('resize', syncHeaderHeightVar, { passive: true });
+    }
     const menu = $('#mobile-menu');
     const toggle = $('#menu-toggle');
     if (menu) menu.inert = true;
@@ -848,6 +853,7 @@
 
     // --- Hero : apparition après le préchargement + sortie au scroll ---
     if (!reduceMotion) {
+      const skipIntro = shouldSkipPreloader() || !$('#preloader');
       const heroTitle = $('.hero-title');
       if (heroTitle && !heroTitle.dataset.charsPrepared) {
         const fullText = heroTitle.textContent.replace(/\s+/g, ' ').trim();
@@ -858,15 +864,32 @@
         heroTitle.prepend(sr);
         heroTitle.dataset.charsPrepared = '1';
       }
-      const chars = $$('[data-chars]').flatMap(splitChars);
-      const fades = $$('.hero [data-fade]');
-      gsap.set(chars, { yPercent: 115 });
-      gsap.set(fades, { autoAlpha: 0, y: 24 });
-      window.addEventListener('app:ready', () => {
-        gsap.timeline({ defaults: { ease: 'expo.out' } })
-          .to(chars, { yPercent: 0, duration: 1.5, stagger: 0.05 })
-          .to(fades, { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.08 }, 0.45);
-      }, { once: true });
+      if (!skipIntro) {
+        const chars = $$('[data-chars]').flatMap(splitChars);
+        const fades = $$('.hero [data-fade]');
+        let heroTl = null;
+        const snapHeroFinal = () => {
+          if (heroTl) {
+            heroTl.kill();
+            heroTl = null;
+          }
+          gsap.killTweensOf([chars, fades]);
+          gsap.set(chars, { yPercent: 0 });
+          gsap.set(fades, { autoAlpha: 1, y: 0 });
+        };
+        gsap.set(chars, { yPercent: 115 });
+        gsap.set(fades, { autoAlpha: 0, y: 24 });
+        window.addEventListener('app:ready', (ev) => {
+          if (ev.detail && ev.detail.instant) {
+            snapHeroFinal();
+            return;
+          }
+          heroTl = gsap.timeline({ defaults: { ease: 'expo.out' } })
+            .to(chars, { yPercent: 0, duration: 1.5, stagger: 0.05 })
+            .to(fades, { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.08 }, 0.45);
+        }, { once: true });
+        window.addEventListener('preloader:skip', snapHeroFinal, { once: true });
+      }
 
       gsap.to('.hero-title', {
         yPercent: -18,
@@ -997,12 +1020,42 @@
   }
 
   /* ==========================================================================
-     PRÉCHARGEMENT
+     PRÉCHARGEMENT & SCÈNES 3D DYNAMIQUES
      ========================================================================== */
-  function revealPage() {
+  const INTRO_SEEN_KEY = 'portfolio_intro_seen';
+
+  function hasSeenIntro() {
+    try {
+      return window.sessionStorage.getItem(INTRO_SEEN_KEY) === '1';
+    } catch {
+      return false;
+    }
+  }
+
+  function markIntroSeen() {
+    try {
+      window.sessionStorage.setItem(INTRO_SEEN_KEY, '1');
+    } catch {
+      /* sessionStorage indisponible */
+    }
+  }
+
+  function shouldSkipPreloader() {
+    const docEl = document.documentElement;
+    return Boolean(
+      docEl.classList.contains('skip-preloader') ||
+      docEl.classList.contains('reveal-all') ||
+      (window.location.hash && window.location.hash.length > 1) ||
+      hasSeenIntro() ||
+      reduceMotion ||
+      !hasGSAP
+    );
+  }
+
+  function revealPage(instant = false) {
     if (window.__appReadyFired) return;
     window.__appReadyFired = true;
-    window.dispatchEvent(new Event('app:ready'));
+    window.dispatchEvent(new CustomEvent('app:ready', { detail: { instant } }));
   }
 
   function unlockScroll() {
@@ -1013,17 +1066,23 @@
     }
   }
 
-  function announceReady() {
-    revealPage();
+  function notifyPreloaderDone(instant = false) {
+    if (window.__preloaderDone) return;
+    window.__preloaderDone = true;
+    window.dispatchEvent(new CustomEvent('preloader:done', { detail: { instant } }));
+  }
+
+  function announceReady(instant = false) {
+    revealPage(instant);
     unlockScroll();
+    notifyPreloaderDone(instant);
   }
 
   function runPreloader() {
     const pre = $('#preloader');
-    const alreadyRevealed = document.documentElement.classList.contains('reveal-all');
-    if (!pre || reduceMotion || !hasGSAP || alreadyRevealed) {
+    if (!pre || shouldSkipPreloader()) {
       pre?.remove();
-      announceReady();
+      announceReady(true);
       return;
     }
 
@@ -1037,17 +1096,22 @@
     // État partagé avec preloader-3d.js (traversée des nuages pilotée par GSAP)
     const flight = (window.__preloaderFlight = { v: 0, started: false });
     window.__preloaderProgress = 0;
-    const hasWebGL = (() => {
-      try {
-        const c = document.createElement('canvas');
-        return !!(c.getContext('webgl2') || c.getContext('webgl'));
-      } catch {
-        return false;
-      }
-    })();
-    if (!hasWebGL) pre.classList.add('preloader--fallback');
 
-    const glReady = !hasWebGL
+    const useWebGL = typeof window.hasWebGL === 'function' ? window.hasWebGL() : false;
+    const use3DPreloader = useWebGL;
+
+    if (!use3DPreloader) {
+      pre.classList.add('preloader--fallback');
+    } else {
+      import('./preloader-3d.js').catch((err) => {
+        console.error('[Portfolio] Échec du chargement de preloader-3d.js (Three.js / importmap) :', err);
+        pre.classList.add('preloader--fallback');
+        window.__preloader3dReady = false;
+        window.dispatchEvent(new Event('preloader:3d'));
+      });
+    }
+
+    const glReady = !use3DPreloader
       ? Promise.resolve()
       : new Promise((resolve) => {
           if (typeof window.__preloader3dReady === 'boolean') return resolve();
@@ -1055,7 +1119,66 @@
           setTimeout(resolve, 2400);
         });
 
-    gsap.to(counter, {
+    let finished = false;
+    let counterTween = null;
+    let exitTl = null;
+    let safetyTimer = null;
+    let swallowTimer = null;
+
+    const swallowNextClick = (ev) => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      ev.stopImmediatePropagation();
+      clearTimeout(swallowTimer);
+      window.removeEventListener('click', swallowNextClick, true);
+    };
+
+    const cleanupSkip = () => {
+      pre.removeEventListener('pointerdown', onPointerSkip);
+      document.removeEventListener('keydown', onKeySkip, true);
+      clearTimeout(safetyTimer);
+    };
+
+    const finishPreloader = ({ instant = false } = {}) => {
+      if (finished) return;
+      finished = true;
+      cleanupSkip();
+      markIntroSeen();
+      flight.started = true;
+      if (counterTween) { counterTween.kill(); counterTween = null; }
+      if (exitTl) { exitTl.kill(); exitTl = null; }
+      pre.remove();
+      window.dispatchEvent(new Event('preloader:stop'));
+      window.dispatchEvent(new Event('preloader:dispose'));
+      if (instant) window.dispatchEvent(new Event('preloader:skip'));
+      revealPage(instant);
+      unlockScroll();
+      notifyPreloaderDone(instant);
+    };
+
+    const onPointerSkip = (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      window.addEventListener('click', swallowNextClick, true);
+      swallowTimer = setTimeout(() => window.removeEventListener('click', swallowNextClick, true), 500);
+      finishPreloader({ instant: true });
+    };
+
+    const onKeySkip = (e) => {
+      if (e.key !== 'Escape' && e.key !== 'Enter') return;
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      finishPreloader({ instant: true });
+    };
+
+    pre.addEventListener('pointerdown', onPointerSkip);
+    document.addEventListener('keydown', onKeySkip, true);
+    safetyTimer = setTimeout(() => finishPreloader({ instant: true }), 7000);
+
+    counterTween = gsap.to(counter, {
       v: 100,
       duration: 1.45,
       ease: 'power2.inOut',
@@ -1066,40 +1189,124 @@
       },
       onComplete: () => {
         Promise.all([fontsReady, glReady]).then(() => {
+          if (finished) return;
           flight.started = true;
-          const tl = gsap.timeline({
-            onComplete: () => {
-              pre.remove();
-              unlockScroll();
-            }
+          window.dispatchEvent(new Event('preloader:exit'));
+          exitTl = gsap.timeline({
+            onComplete: () => finishPreloader({ instant: false })
           })
             .to('.preloader-center', { y: -14, scale: 1.04, autoAlpha: 0, duration: 0.6, ease: 'power3.out' }, 0);
 
           if (pre.classList.contains('preloader--3d')) {
             gsap.set('#preloader-canvas', { transition: 'none' });
-            tl.to(flight, { v: 1, duration: 1.9, ease: 'power2.inOut' }, 0.05)
+            exitTl.to(flight, { v: 1, duration: 1.9, ease: 'power2.inOut' }, 0.05)
               .to('.preloader-sky', { opacity: 0, duration: 0.9, ease: 'sine.inOut' }, 1.05)
               .add(() => {
-                pre.style.pointerEvents = 'none';
-                revealPage();
+                if (!finished) revealPage(false);
               }, 1.25)
               .to('#preloader-canvas', { opacity: 0, duration: 1.0, ease: 'sine.inOut' }, 1.25);
           } else {
             if (pre.classList.contains('preloader--fallback')) {
               gsap.set('.preloader-cloud', { transition: 'none' });
-              tl.to('.preloader-cloud--left', { xPercent: -65, scale: 1.24, opacity: 0, duration: 1.35, ease: 'power2.inOut' }, 0.05)
+              exitTl.to('.preloader-cloud--left', { xPercent: -65, scale: 1.24, opacity: 0, duration: 1.35, ease: 'power2.inOut' }, 0.05)
                 .to('.preloader-cloud--right', { xPercent: 65, scale: 1.24, opacity: 0, duration: 1.35, ease: 'power2.inOut' }, 0.05)
                 .to('.preloader-cloud--bottom', { yPercent: 55, scale: 1.16, opacity: 0, duration: 1.3, ease: 'power2.inOut' }, 0.08);
             }
-            tl.to('.preloader-sky', { opacity: 0, duration: 1.1, ease: 'sine.inOut' }, 0.3)
+            exitTl.to('.preloader-sky', { opacity: 0, duration: 1.1, ease: 'sine.inOut' }, 0.3)
               .add(() => {
-                pre.style.pointerEvents = 'none';
-                revealPage();
+                if (!finished) revealPage(false);
               }, 0.45);
           }
         });
       }
     });
+  }
+
+  function init3DScenes({ introWillPlay = false } = {}) {
+    const useWebGL = typeof window.hasWebGL === 'function' ? window.hasWebGL() : false;
+    const heroCanvas = $('#hero-canvas');
+    const apropos = $('#apropos');
+    const lotusCanvas = $('#lotus-canvas');
+
+    if (!useWebGL) {
+      document.documentElement.classList.add('no-webgl');
+      if (heroCanvas) heroCanvas.style.display = 'none';
+      if (lotusCanvas) lotusCanvas.style.display = 'none';
+      return;
+    }
+
+    if (heroCanvas) {
+      let heroLoaded = false;
+      let heroTimer = null;
+      const loadHero = () => {
+        if (heroLoaded) return;
+        heroLoaded = true;
+        clearTimeout(heroTimer);
+        window.removeEventListener('preloader:3d', onPreloader3dReady);
+        window.removeEventListener('app:ready', loadHero);
+        import('./hero-3d.js').catch((err) => {
+          console.error('[Portfolio] Échec du chargement de hero-3d.js (Three.js / importmap) :', err);
+          document.documentElement.classList.add('no-webgl');
+          heroCanvas.style.display = 'none';
+        });
+      };
+      const onPreloader3dReady = () => {
+        if (heroLoaded) return;
+        clearTimeout(heroTimer);
+        // Lancer la préparation du hero en milieu de compteur (ni au début, ni à la sortie)
+        heroTimer = setTimeout(loadHero, 450);
+      };
+      if (introWillPlay) {
+        if (typeof window.__preloader3dReady === 'boolean') {
+          onPreloader3dReady();
+        } else {
+          window.addEventListener('preloader:3d', onPreloader3dReady, { once: true });
+          heroTimer = setTimeout(loadHero, 550);
+        }
+        window.addEventListener('app:ready', loadHero, { once: true });
+      } else if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(loadHero);
+      } else {
+        setTimeout(loadHero, 60);
+      }
+    }
+
+    if (apropos && lotusCanvas) {
+      let lotusScheduled = false;
+      const loadLotus = () => {
+        import('./lotus-3d.js').catch((err) => {
+          console.error('[Portfolio] Échec du chargement de lotus-3d.js (Three.js / importmap) :', err);
+          lotusCanvas.style.display = 'none';
+        });
+      };
+      const scheduleLotus = (timeoutMs = 300) => {
+        if (lotusScheduled) return;
+        lotusScheduled = true;
+        window.removeEventListener('preloader:exit', onIntroExit);
+        window.removeEventListener('preloader:done', onIntroDone);
+        if (typeof window.requestIdleCallback === 'function') {
+          window.requestIdleCallback(loadLotus, { timeout: timeoutMs });
+        } else {
+          setTimeout(loadLotus, Math.min(timeoutMs, 120));
+        }
+      };
+      const onIntroExit = () => {
+        // Fin d'intro : l'écran est encore couvert par les nuages → préparer le lotus hors défilement
+        scheduleLotus(250);
+      };
+      const onIntroDone = () => {
+        // Intro sautée ou déjà terminée → préparer en idle rapidement avant tout défilement
+        scheduleLotus(500);
+      };
+      if (introWillPlay) {
+        window.addEventListener('preloader:exit', onIntroExit, { once: true });
+        window.addEventListener('preloader:done', onIntroDone, { once: true });
+      } else if (window.__preloaderDone) {
+        onIntroDone();
+      } else {
+        window.addEventListener('preloader:done', onIntroDone, { once: true });
+      }
+    }
   }
 
   /* ==========================================================================
@@ -1126,7 +1333,9 @@
         console.warn('[Portfolio] Erreur lors des animations :', err);
       }
       initProjectHash();
+      const introWillPlay = Boolean($('#preloader') && !shouldSkipPreloader());
       runPreloader();
+      init3DScenes({ introWillPlay });
       window.__appReady = true;
       document.documentElement.classList.add('app-ready');
 

@@ -398,15 +398,28 @@ function init() {
   }
 
   const intro = { v: reduceMotion ? 1 : 0, target: reduceMotion ? 1 : 0 };
-  const startIntro = () => { intro.target = 1; };
-  if (window.__appReadyFired) startIntro();
-  else window.addEventListener('app:ready', startIntro, { once: true });
-  setTimeout(startIntro, 7000);
-
+  let introEnded = Boolean(window.__appReadyFired || reduceMotion);
+  let firstFrameDone = false;
   let visible = true;
   let rafId = 0;
   const clock = new THREE.Clock();
   let time = 0;
+
+  const revealCanvasIfReady = () => {
+    if (firstFrameDone && introEnded) {
+      canvas.classList.add('is-ready');
+    }
+  };
+
+  const startIntro = () => {
+    intro.target = 1;
+    introEnded = true;
+    revealCanvasIfReady();
+    if (!reduceMotion) startLoop();
+  };
+  if (window.__appReadyFired) startIntro();
+  else window.addEventListener('app:ready', startIntro, { once: true });
+  setTimeout(startIntro, 7000);
 
   function renderFrame() {
     const dt = Math.min(clock.getDelta(), 0.05);
@@ -439,7 +452,11 @@ function init() {
     }
 
     renderer.render(scene, camera);
-    if (!reduceMotion && visible && !document.hidden) {
+    if (!firstFrameDone) {
+      firstFrameDone = true;
+      revealCanvasIfReady();
+    }
+    if (!reduceMotion && introEnded && visible && !document.hidden) {
       rafId = requestAnimationFrame(renderFrame);
     } else {
       rafId = 0;
@@ -451,6 +468,7 @@ function init() {
       renderFrame();
       return;
     }
+    if (!introEnded) return;
     if (!rafId && visible && !document.hidden) {
       clock.getDelta();
       rafId = requestAnimationFrame(renderFrame);
@@ -470,6 +488,9 @@ function init() {
     return;
   }
 
+  // Pré-rendu d'une image pendant l'intro (compilation shaders/textures hors transition)
+  renderFrame();
+
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     if (visible) startLoop();
@@ -481,7 +502,7 @@ function init() {
     else startLoop();
   });
 
-  startLoop();
+  if (introEnded) startLoop();
 }
 
 if (canvas && webglAvailable()) {

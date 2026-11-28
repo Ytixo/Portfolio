@@ -10,7 +10,7 @@
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const isTouchOnly = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
 
   const NETWORK_NODES_DATA = {
     wan: {
@@ -129,10 +129,14 @@ Station cible   : <span class="c-val">PC Arch Linux (LAN)</span>`
       document.documentElement.style.setProperty('--header-h', `${getHeaderHeight()}px`);
     };
     syncHeaderHeightVar();
-    window.addEventListener('resize', syncHeaderHeightVar, { passive: true });
+    if (typeof window.onViewportResize === 'function') {
+      window.onViewportResize(syncHeaderHeightVar);
+    } else {
+      window.addEventListener('resize', syncHeaderHeightVar, { passive: true });
+    }
 
     let lenis = null;
-    if (!reduceMotion && typeof window.Lenis !== 'undefined') {
+    if (!reduceMotion && !isTouchOnly && typeof window.Lenis !== 'undefined') {
       lenis = new window.Lenis({ duration: 1.1, smoothWheel: true });
       const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
       requestAnimationFrame(raf);

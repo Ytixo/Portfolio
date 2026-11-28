@@ -64,17 +64,21 @@ function makeRand(seed) {
 }
 
 // Répartition : tunnel ouvert au centre (logo lisible), mer rose en bas, mur central à traverser
-function buildCloudLayout() {
+function buildCloudLayout(small) {
   const rand = makeRand(1337);
   const items = [];
+  const tunnelCount = small ? 34 : 56;
+  const floorCount = small ? 12 : 18;
+  const wallCount = small ? 8 : 11;
+  const scaleBoost = small ? 1.15 : 1;
 
-  for (let i = 0; i < 56; i++) {
-    const t = i / 56;
+  for (let i = 0; i < tunnelCount; i++) {
+    const t = i / tunnelCount;
     let angle = rand() * Math.PI * 2;
     if (Math.sin(angle) > 0.55) angle += Math.PI * 0.55; // ciel dégagé en haut
     const radius = 2.7 + rand() * 3.4;
     const y = Math.sin(angle) * radius * 0.72 - 0.55;
-    const s = 3.0 + rand() * 3.6;
+    const s = (3.0 + rand() * 3.6) * scaleBoost;
     items.push({
       x: Math.cos(angle) * radius * 1.25,
       y,
@@ -87,12 +91,12 @@ function buildCloudLayout() {
     });
   }
 
-  for (let i = 0; i < 18; i++) {
-    const s = 6 + rand() * 3.5;
+  for (let i = 0; i < floorCount; i++) {
+    const s = (6 + rand() * 3.5) * scaleBoost;
     items.push({
       x: (rand() - 0.5) * 22,
       y: -3.4 - rand() * 1.1,
-      z: -46 + (i / 18) * 48,
+      z: -46 + (i / floorCount) * 48,
       sx: s * 1.5,
       sy: s * 0.8,
       seed: rand(),
@@ -101,8 +105,8 @@ function buildCloudLayout() {
     });
   }
 
-  for (let i = 0; i < 11; i++) {
-    const s = 4 + rand() * 2.4;
+  for (let i = 0; i < wallCount; i++) {
+    const s = (4 + rand() * 2.4) * (small ? 1.12 : 1);
     items.push({
       x: (rand() - 0.5) * 5.2,
       y: (rand() - 0.5) * 3.0,
@@ -120,8 +124,8 @@ function buildCloudLayout() {
   return items;
 }
 
-function createClouds() {
-  const items = buildCloudLayout();
+function createClouds(small) {
+  const items = buildCloudLayout(small);
   const base = new THREE.PlaneGeometry(2, 2);
   const geo = new THREE.InstancedBufferGeometry();
   geo.index = base.index;
@@ -360,8 +364,9 @@ function createStreaks(count) {
 function init() {
   const small = window.matchMedia('(max-width: 900px)').matches;
 
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5) * (small ? 0.6 : 0.75));
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: 'default' });
+  const maxDpr = small ? 1 : 1.5;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr) * (small ? 0.65 : 0.75));
   renderer.setClearColor(0x000000, 0);
 
   const scene = new THREE.Scene();
@@ -369,8 +374,8 @@ function init() {
   camera.position.set(0, 0.1, 8);
 
   const sun = createSun();
-  const clouds = createClouds();
-  const streaks = createStreaks(small ? 120 : 220);
+  const clouds = createClouds(small);
+  const streaks = createStreaks(small ? 64 : 220);
   const veil = createVeil();
   scene.add(sun.mesh, clouds.mesh, streaks.mesh, veil.mesh);
 
@@ -386,7 +391,9 @@ function init() {
     sun.mat.uniforms.uAspect.value = camera.aspect;
   }
   resize();
-  window.addEventListener('resize', resize);
+  const unsubResize = typeof window.onViewportResize === 'function'
+    ? window.onViewportResize(resize)
+    : (window.addEventListener('resize', resize, { passive: true }), () => window.removeEventListener('resize', resize));
 
   const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
   const onPointer = (e) => {
@@ -401,23 +408,64 @@ function init() {
   let rafId = 0;
   let disposed = false;
 
+  const disposeMaterial = (mat) => {
+    if (!mat) return;
+    Object.values(mat).forEach((val) => {
+      if (val && typeof val === 'object' && val.isTexture) val.dispose();
+    });
+    if (mat.uniforms) {
+      Object.values(mat.uniforms).forEach((u) => {
+        if (u && u.value && u.value.isTexture) u.value.dispose();
+      });
+    }
+    mat.dispose();
+  };
+
+  let stopped = false;
+
+  function stopRender() {
+    if (stopped) return;
+    stopped = true;
+    cancelAnimationFrame(rafId);
+    rafId = 0;
+    unsubResize();
+    window.removeEventListener('pointermove', onPointer);
+    document.removeEventListener('visibilitychange', onVisibility);
+    window.removeEventListener('preloader:stop', stopRender);
+  }
+
   function dispose() {
     if (disposed) return;
     disposed = true;
-    cancelAnimationFrame(rafId);
-    window.removeEventListener('resize', resize);
-    window.removeEventListener('pointermove', onPointer);
-    [sun, clouds, streaks, veil].forEach((o) => {
-      o.geo.dispose();
-      o.mat.dispose();
+    stopRender();
+    window.removeEventListener('preloader:dispose', dispose);
+    scene.traverse((obj) => {
+      if (obj.geometry) obj.geometry.dispose();
+      if (Array.isArray(obj.material)) obj.material.forEach(disposeMaterial);
+      else disposeMaterial(obj.material);
     });
     clouds.base.dispose();
+    scene.clear();
     renderer.dispose();
     renderer.forceContextLoss();
   }
 
+  function scheduleDispose() {
+    stopRender();
+    if (disposed) return;
+    setTimeout(() => {
+      if (disposed) return;
+      if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(dispose);
+      } else {
+        dispose();
+      }
+    }, 650);
+  }
+
   function frame() {
-    if (!canvas.isConnected) return dispose();
+    if (stopped || disposed) return;
+    if (!canvas.isConnected) return scheduleDispose();
     const dt = Math.min(clock.getDelta(), 0.05);
     time += dt;
 
@@ -454,8 +502,8 @@ function init() {
     rafId = requestAnimationFrame(frame);
   }
 
-  document.addEventListener('visibilitychange', () => {
-    if (disposed) return;
+  const onVisibility = () => {
+    if (stopped || disposed) return;
     if (document.hidden) {
       cancelAnimationFrame(rafId);
       rafId = 0;
@@ -463,7 +511,10 @@ function init() {
       clock.getDelta();
       rafId = requestAnimationFrame(frame);
     }
-  });
+  };
+  document.addEventListener('visibilitychange', onVisibility);
+  window.addEventListener('preloader:stop', stopRender, { once: true });
+  window.addEventListener('preloader:dispose', scheduleDispose, { once: true });
 
   // Premier rendu puis affichage WebGL (sauf si la sortie a déjà commencé)
   renderer.render(scene, camera);
@@ -482,7 +533,9 @@ if (pre && canvas) {
     signal(false);
   } else {
     try {
-      const ok = !!(document.createElement('canvas').getContext('webgl2') || document.createElement('canvas').getContext('webgl'));
+      const ok = typeof window.hasWebGL === 'function'
+        ? window.hasWebGL()
+        : !!(document.createElement('canvas').getContext('webgl2') || document.createElement('canvas').getContext('webgl'));
       if (!ok) throw new Error('WebGL absent');
       init();
     } catch (err) {

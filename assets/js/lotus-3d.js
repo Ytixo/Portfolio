@@ -16,6 +16,7 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 const smooth = THREE.MathUtils.smoothstep; // smoothstep(x, min, max)
 
 function webglAvailable() {
+  if (typeof window.hasWebGL === 'function') return window.hasWebGL();
   try {
     const c = document.createElement('canvas');
     return !!(c.getContext('webgl2') || c.getContext('webgl'));
@@ -145,6 +146,7 @@ function createPetalGeometry({ length, width, curl, cup, base, mid, tip, edge })
 function buildSatinLotus(small) {
   const flower = new THREE.Group();
   const petals = [];
+  const petalInstMeshes = [];
 
   // --- Réceptacle à graines (cœur du lotus) ---
   const podGeo = new THREE.CylinderGeometry(0.2, 0.12, 0.16, 28, 1);
@@ -230,30 +232,46 @@ function buildSatinLotus(small) {
     envMapIntensity: 1.25
   });
 
+  const instDummy = new THREE.Object3D();
+  instDummy.rotation.order = 'YXZ';
+
   rings.forEach((ring) => {
     const geo = createPetalGeometry(ring);
+    const instMesh = new THREE.InstancedMesh(geo, petalMat, ring.count);
     for (let i = 0; i < ring.count; i++) {
       const a = (i / ring.count) * Math.PI * 2 + ring.offset;
-      const pivot = new THREE.Group();
-      pivot.position.set(Math.cos(a) * ring.radius, ring.y, Math.sin(a) * ring.radius);
-      pivot.rotation.y = -a + Math.PI / 2 + (Math.random() - 0.5) * 0.12; // légère irrégularité naturelle
+      const px = Math.cos(a) * ring.radius;
+      const py = ring.y;
+      const pz = Math.sin(a) * ring.radius;
+      const yaw = -a + Math.PI / 2 + (Math.random() - 0.5) * 0.12;
+      const scale = 0.94 + Math.random() * 0.1;
 
-      const mesh = new THREE.Mesh(geo, petalMat);
-      mesh.scale.setScalar(0.94 + Math.random() * 0.1);
-      mesh.rotation.x = ring.openTilt;
-      pivot.add(mesh);
-      flower.add(pivot);
+      instDummy.position.set(px, py, pz);
+      instDummy.rotation.set(ring.openTilt, yaw, 0, 'YXZ');
+      instDummy.scale.setScalar(scale);
+      instDummy.updateMatrix();
+      instMesh.setMatrixAt(i, instDummy.matrix);
+
       petals.push({
-        mesh,
+        instMesh,
+        idx: i,
+        px,
+        py,
+        pz,
+        yaw,
+        scale,
         closedTilt: ring.closedTilt,
         openTilt: ring.openTilt,
         phase: Math.random() * Math.PI * 2
       });
     }
+    instMesh.instanceMatrix.needsUpdate = true;
+    flower.add(instMesh);
+    petalInstMeshes.push(instMesh);
   });
 
   flower.rotation.x = 0.48;
-  return { flower, petals };
+  return { flower, petals, petalInstMeshes };
 }
 
 /* ------------------------------------------------------------------ */
@@ -417,10 +435,10 @@ function getSectionProgress() {
 }
 
 /* ------------------------------------------------------------------ */
-function init() {
+async function init() {
   const small = window.matchMedia('(max-width: 900px)').matches;
 
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !small, alpha: true, powerPreference: 'high-performance' });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !small, alpha: true, powerPreference: 'default' });
   const pixelRatio = Math.min(window.devicePixelRatio, small ? 1.0 : 1.35);
   renderer.setPixelRatio(pixelRatio);
   renderer.setClearColor(0x000000, 0);
@@ -446,7 +464,7 @@ function init() {
   const carrier = new THREE.Group();
   scene.add(carrier);
 
-  const { flower, petals } = buildSatinLotus(small);
+  const { flower, petals, petalInstMeshes } = buildSatinLotus(small);
   carrier.add(flower);
 
   // Halo doux derrière la fleur
@@ -489,10 +507,10 @@ function init() {
   }));
   carrier.add(motes);
 
-  // Traînée + étincelles (désactivées si reduced-motion)
-  const TRAIL_N = small ? 36 : 56;
+  // Traînée simplifiée (longueur bornée) + étincelles (désactivées si reduced-motion)
+  const TRAIL_N = small ? 18 : 26;
   const trail = createRibbonTrail(TRAIL_N);
-  const sparks = createSparkles(small ? 40 : 90);
+  const sparks = createSparkles(small ? 32 : 72);
   if (!reduceMotion) scene.add(trail.mesh, sparks.points);
 
   const layout = { ampX: 2.2, scale: 0.9 };
@@ -512,30 +530,54 @@ function init() {
     sparks.mat.uniforms.uPixelRatio.value = renderer.getPixelRatio();
   }
   resize();
-  window.addEventListener('resize', resize);
+  const onResize = typeof window.onViewportResize === 'function'
+    ? window.onViewportResize
+    : (fn) => window.addEventListener('resize', fn, { passive: true });
+  onResize(resize);
 
-  /* ---------- Mise à jour traînée ---------- */
+  /* ---------- Mise à jour traînée (vitesse plafonnée, longueur bornée, fondu) ---------- */
   const head = new THREE.Vector3();
   const lastHead = new THREE.Vector3();
+  const MAX_PROGRESS_RATE = 0.45; // progression/s max (indépendant du framerate)
   let trailNeedsReset = true;
   let speedSmooth = 0;
+  let trailFade = 0;
 
   function resetTrail() {
     trail.pts.forEach((p) => p.copy(head));
     lastHead.copy(head);
     speedSmooth = 0;
+    trailFade = 0;
+    trail.mat.uniforms.uOpacity.value = 0;
     trailNeedsReset = false;
   }
 
   function updateTrail(dt, time) {
     const pts = trail.pts;
     pts[0].copy(head);
-    // Chaîne « élastique » : chaque point poursuit le précédent → courbe fluide
-    const k = 1 - Math.exp(-dt * 30);
+    // Poursuite amortie puis contrainte stricte de longueur maximale
+    const k = 1 - Math.exp(-dt * 24);
     for (let i = pts.length - 1; i >= 1; i--) pts[i].lerp(pts[i - 1], k);
 
+    const maxLen = 1.35 * layout.scale;
+    const maxSeg = maxLen / Math.max(1, pts.length - 1);
+    for (let i = 1; i < pts.length; i++) {
+      const dx = pts[i].x - pts[i - 1].x;
+      const dy = pts[i].y - pts[i - 1].y;
+      const dz = pts[i].z - pts[i - 1].z;
+      const dist = Math.hypot(dx, dy, dz);
+      if (dist > maxSeg) {
+        const inv = maxSeg / dist;
+        pts[i].set(
+          pts[i - 1].x + dx * inv,
+          pts[i - 1].y + dy * inv,
+          pts[i - 1].z + dz * inv
+        );
+      }
+    }
+
     const P = trail.positions;
-    const baseW = 0.3 * layout.scale;
+    const baseW = 0.24 * layout.scale;
     let nx = 0, ny = 1;
     for (let i = 0; i < pts.length; i++) {
       const t = i / (pts.length - 1);
@@ -546,8 +588,8 @@ function init() {
       const len = Math.hypot(tx, ty);
       if (len > 1e-5) { nx = -ty / len; ny = tx / len; }
 
-      const width = baseW * Math.pow(1 - t, 1.1) * (0.4 + 0.6 * smooth(t, 0, 0.15));
-      const wave = Math.sin(t * 9 - time * 4) * 0.06 * t * layout.scale;
+      const width = baseW * Math.pow(1 - t, 1.15) * (0.4 + 0.6 * smooth(t, 0, 0.18));
+      const wave = Math.sin(t * 7 - time * 3.5) * 0.045 * t * layout.scale;
       const cx = pts[i].x + nx * wave;
       const cy = pts[i].y + ny * wave;
       const o = i * 6;
@@ -556,9 +598,12 @@ function init() {
     }
     trail.geo.attributes.position.needsUpdate = true;
 
-    const targetOpacity = THREE.MathUtils.clamp(0.35 + speedSmooth * 0.3, 0, 1);
+    trailFade = Math.min(1, trailFade + dt * 2.4);
+    const speedFactor = THREE.MathUtils.clamp(speedSmooth / 1.5, 0, 1);
+    const overspeedFade = 1 - smooth(speedSmooth, 2.2, 4.0) * 0.55;
+    const targetOpacity = (0.26 + speedFactor * 0.44) * trailFade * overspeedFade;
     const u = trail.mat.uniforms;
-    u.uOpacity.value += (targetOpacity - u.uOpacity.value) * Math.min(1, dt * 5);
+    u.uOpacity.value += (targetOpacity - u.uOpacity.value) * Math.min(1, dt * 6);
     u.uTime.value = time;
   }
 
@@ -582,8 +627,11 @@ function init() {
 
   function updateSparks(dt, vx, vy) {
     const s = sparks;
-    s.acc += dt * (4 + speedSmooth * 22);
-    while (s.acc >= 1) { spawnSpark(vx, vy); s.acc -= 1; }
+    const cappedSpeed = Math.min(speedSmooth, 2.2);
+    s.acc += dt * (3 + cappedSpeed * 14);
+    let spawned = 0;
+    while (s.acc >= 1 && spawned < 3) { spawnSpark(vx, vy); s.acc -= 1; spawned++; }
+    if (s.acc > 3) s.acc = 0;
 
     const drag = Math.exp(-dt * 1.6);
     for (let i = 0; i < s.count; i++) {
@@ -610,6 +658,9 @@ function init() {
   const clock = new THREE.Clock();
   let time = 0;
   let smoothProgress = reduceMotion ? 0.5 : 0;
+  let catchup = null;
+  const petalDummy = new THREE.Object3D();
+  petalDummy.rotation.order = 'YXZ';
 
   function renderFrame() {
     const dt = Math.min(clock.getDelta(), 0.05);
@@ -618,15 +669,36 @@ function init() {
       if (!reduceMotion) time += dt;
 
       const target = reduceMotion ? 0.5 : getSectionProgress();
-      const step = THREE.MathUtils.clamp((target - smoothProgress) * 0.09, -0.025, 0.025);
-      smoothProgress += step;
+      if (catchup) {
+        catchup.elapsed += dt;
+        const u = Math.min(1, catchup.elapsed / catchup.duration);
+        const eased = 1 - Math.pow(1 - u, 3);
+        smoothProgress = THREE.MathUtils.lerp(catchup.start, target, eased);
+        if (u >= 1) catchup = null;
+      } else if (!reduceMotion && Math.abs(target - smoothProgress) > 0.35) {
+        smoothProgress = target;
+        trailNeedsReset = true;
+      } else {
+        const follow = 1 - Math.exp(-dt * 5.5);
+        const maxStep = MAX_PROGRESS_RATE * dt;
+        const step = THREE.MathUtils.clamp((target - smoothProgress) * follow, -maxStep, maxStep);
+        smoothProgress += step;
+      }
 
-      // Éclosion + respiration individuelle des pétales
+      // Éclosion + respiration individuelle des pétales (InstancedMesh)
       const bloom = 0.26 + 0.74 * Math.sin(smoothProgress * Math.PI * 0.85 + 0.15);
       for (let i = 0; i < petals.length; i++) {
         const p = petals[i];
         const breathe = reduceMotion ? 0 : Math.sin(time * 1.3 + p.phase) * 0.035;
-        p.mesh.rotation.x = THREE.MathUtils.lerp(p.closedTilt, p.openTilt, bloom) + breathe;
+        const tilt = THREE.MathUtils.lerp(p.closedTilt, p.openTilt, bloom) + breathe;
+        petalDummy.position.set(p.px, p.py, p.pz);
+        petalDummy.rotation.set(tilt, p.yaw, 0, 'YXZ');
+        petalDummy.scale.setScalar(p.scale);
+        petalDummy.updateMatrix();
+        p.instMesh.setMatrixAt(p.idx, petalDummy.matrix);
+      }
+      for (let i = 0; i < petalInstMeshes.length; i++) {
+        petalInstMeshes[i].instanceMatrix.needsUpdate = true;
       }
 
       // Trajectoire Droite (+ampX) -> Gauche (-ampX) -> Droite (+ampX)
@@ -648,10 +720,10 @@ function init() {
       if (!reduceMotion) {
         head.set(carrier.position.x, carrier.position.y, -0.35);
         if (trailNeedsReset) resetTrail();
-        const vx = dt > 0 ? (head.x - lastHead.x) / dt : 0;
-        const vy = dt > 0 ? (head.y - lastHead.y) / dt : 0;
+        const vx = dt > 0 ? THREE.MathUtils.clamp((head.x - lastHead.x) / dt, -4, 4) : 0;
+        const vy = dt > 0 ? THREE.MathUtils.clamp((head.y - lastHead.y) / dt, -4, 4) : 0;
         lastHead.copy(head);
-        speedSmooth += (Math.hypot(vx, vy) - speedSmooth) * Math.min(1, dt * 6);
+        speedSmooth += (Math.min(Math.hypot(vx, vy), 4) - speedSmooth) * Math.min(1, dt * 6);
         updateTrail(dt, time);
         updateSparks(dt, vx, vy);
       }
@@ -666,13 +738,28 @@ function init() {
     }
   }
 
+  function revealCanvas() {
+    if (canvas.classList.contains('is-ready')) return;
+    requestAnimationFrame(() => canvas.classList.add('is-ready'));
+  }
+
+  // Pré-compilation asynchrone si KHR_parallel_shader_compile existe (Chromium),
+  // sinon premier rendu invisible (canvas opacity: 0) en idle hors scroll (Firefox/Safari)
+  const gl = renderer.getContext();
+  const hasParallelCompile = Boolean(gl && gl.getExtension('KHR_parallel_shader_compile'));
+  if (hasParallelCompile && typeof renderer.compileAsync === 'function') {
+    await renderer.compileAsync(scene, camera);
+  }
+
   if (reduceMotion) {
     renderFrame();
-    window.addEventListener('resize', renderFrame);
+    revealCanvas();
+    onResize(renderFrame);
     return;
   }
 
   window.addEventListener('anchor:done', () => {
+    catchup = null;
     smoothProgress = reduceMotion ? 0.5 : getSectionProgress();
     trailNeedsReset = true; // évite une longue traînée parasite après un saut d'ancre
   });
@@ -680,7 +767,10 @@ function init() {
   function startLoop() {
     if (!rafId && visible && !document.hidden) {
       clock.getDelta();
-      trailNeedsReset = true;
+      if (!catchup) {
+        smoothProgress = getSectionProgress();
+        trailNeedsReset = true;
+      }
       rafId = requestAnimationFrame(renderFrame);
     }
   }
@@ -691,6 +781,19 @@ function init() {
       rafId = 0;
     }
   }
+
+  // Premier rendu invisible (canvas à opacity: 0) : force la compilation hors scroll puis fondu
+  const secRect = section ? section.getBoundingClientRect() : null;
+  const alreadyVisible = Boolean(secRect && secRect.top < window.innerHeight && secRect.bottom > 0);
+  if (alreadyVisible && getSectionProgress() > 0.02) {
+    smoothProgress = 0;
+    catchup = { elapsed: 0, duration: 0.6, start: 0 };
+  } else {
+    smoothProgress = getSectionProgress();
+  }
+  trailNeedsReset = true;
+  renderFrame();
+  revealCanvas();
 
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
@@ -705,12 +808,10 @@ function init() {
 }
 
 if (canvas && webglAvailable()) {
-  try {
-    init();
-  } catch (err) {
+  init().catch((err) => {
     console.warn('[lotus-3d] WebGL indisponible, repli CSS.', err);
     canvas.style.display = 'none';
-  }
+  });
 } else if (canvas) {
   canvas.style.display = 'none';
 }
