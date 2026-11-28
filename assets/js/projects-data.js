@@ -16,7 +16,7 @@ const PROFILE_DATA = {
   title: "Développeur logiciel & systèmes",
   status: "Ouvert aux stages & alternances",
   location: "Nantes, France",
-  email: "luzrobertrand@gmail.com",
+  emailParts: ["luzrobertrand", "gmail.com"],
   github: "https://github.com/Ytixo",
   linkedin: "https://www.linkedin.com/in/noah-bertrand-42a3a7375/",
   cvPath: "assets/docs/BERTRAND_Noah_CV.pdf",

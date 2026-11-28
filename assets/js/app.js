@@ -597,10 +597,29 @@
     toastTimer = setTimeout(() => el.classList.remove('is-visible'), 2600);
   }
 
+  function getProfileEmail() {
+    if (typeof PROFILE_DATA === 'undefined') return '';
+    if (Array.isArray(PROFILE_DATA.emailParts) && PROFILE_DATA.emailParts.length === 2) {
+      return `${PROFILE_DATA.emailParts[0]}@${PROFILE_DATA.emailParts[1]}`;
+    }
+    return PROFILE_DATA.email || '';
+  }
+
   function initContact() {
+    const email = getProfileEmail();
+    if (!email) return;
+
+    $$('[data-email-link]').forEach((a) => {
+      a.setAttribute('href', `mailto:${email}`);
+      if (a.hasAttribute('data-email-display')) a.textContent = email;
+    });
+
     const btn = $('#copy-email');
     if (!btn) return;
-    const email = (typeof PROFILE_DATA !== 'undefined' && PROFILE_DATA.email) || 'luzrobertrand@gmail.com';
+    const textEl = btn.querySelector('[data-email-text]') || btn.querySelector('span');
+    if (textEl) textEl.textContent = email;
+    btn.setAttribute('aria-label', `Copier l'adresse email ${email}`);
+
     btn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(email);
