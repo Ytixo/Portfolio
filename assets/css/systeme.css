@@ -1,647 +1,478 @@
-/* ==============================================================================
-   STYLES DE LA PAGE SYSTÈME & INFRASTRUCTURE — NOAH BERTRAND
-   ============================================================================== */
+/* ==========================================================================
+   PAGE HOMELAB / SYSTÈME — NOAH BERTRAND
+   S'appuie sur le design system éditorial défini dans site.css.
+   ========================================================================== */
 
-/* Hero Système */
 .sys-hero {
-  padding: 6rem 0 3.5rem 0;
-  position: relative;
+  padding: calc(var(--header-h) + 2.5rem) 0 clamp(4rem, 8vw, 7rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.sys-back {
+  display: inline-block;
+  color: var(--muted);
+  margin-bottom: 2.5rem;
+  transition: color 0.3s, transform 0.4s var(--ease);
+}
+
+.sys-back:hover {
+  color: var(--ink);
+  transform: translateX(-4px);
 }
 
 .sys-hero-grid {
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 3rem;
-  align-items: center;
-}
-
-.sys-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.4rem 1rem;
-  background: var(--accent-cyan-bg);
-  border: 1px solid rgba(56, 189, 248, 0.3);
-  border-radius: var(--radius-full);
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--accent-cyan);
-  margin-bottom: 1.2rem;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: end;
 }
 
 .sys-title {
-  font-size: clamp(2rem, 4vw, 3rem);
-  line-height: 1.15;
-  margin-bottom: 1.2rem;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(3.5rem, 8.5vw, 8.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  margin: 1rem 0 1.75rem;
+}
+
+.sys-title em {
+  color: var(--accent);
 }
 
 .sys-lead {
-  font-size: 1.1rem;
-  color: var(--text-secondary);
-  line-height: 1.7;
-  margin-bottom: 2rem;
+  color: var(--ink-2);
+  max-width: 54ch;
+  margin-bottom: 2.25rem;
 }
 
-/* Carte de specs matérielles dans le hero */
-.sys-hardware-card {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: 2rem;
-  box-shadow: var(--shadow-md);
-  position: relative;
-  overflow: hidden;
-}
-
-.sys-hardware-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: var(--primary);
-}
-
-.sys-hw-header {
+.sys-hero-actions {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1.5rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.sys-hw-title {
-  display: flex;
-  align-items: center;
+  flex-wrap: wrap;
   gap: 0.75rem;
-  font-size: 1.1rem;
-  font-weight: 700;
 }
 
-.sys-hw-icon {
-  width: 2.5rem;
-  height: 2.5rem;
-  background: rgba(99, 102, 241, 0.15);
-  color: var(--primary);
-  border-radius: var(--radius-sm);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.2rem;
+/* Fiche technique */
+.sys-specs {
+  border-top: 1px solid var(--ink);
+  padding-top: 1.25rem;
 }
 
-.sys-specs-list {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-}
-
-.sys-spec-item {
-  background: var(--bg-surface-elevated);
-  padding: 0.85rem 1rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-subtle);
-}
-
-.sys-spec-label {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  font-family: var(--font-mono);
-  margin-bottom: 0.3rem;
-  display: block;
-}
-
-.sys-spec-val {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  font-family: var(--font-mono);
-}
-
-/* ==============================================================================
-   SCHÉMA RÉSEAU INTERACTIF
-   ============================================================================== */
-
-.network-schema-wrapper {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-xl);
-  padding: 2.5rem;
-  box-shadow: var(--shadow-lg);
-  margin-bottom: 4rem;
-  position: relative;
-}
-
-.schema-toolbar {
+.sys-specs-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-bottom: 2rem;
-  padding-bottom: 1.2rem;
-  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 1.25rem;
+  color: var(--muted);
 }
 
-.schema-legend {
-  display: flex;
-  gap: 1.5rem;
-  flex-wrap: wrap;
-  font-size: 0.85rem;
-  font-family: var(--font-mono);
-}
-
-.legend-item {
-  display: flex;
+.sys-live {
+  display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  color: var(--text-secondary);
+  color: var(--ink);
 }
 
-.legend-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
+.sys-live .dot {
+  background: var(--accent);
 }
 
-.legend-wan { background: var(--accent-cyan); }
-.legend-router { background: var(--accent-amber); }
-.legend-server { background: var(--primary); }
-.legend-lan { background: var(--accent-emerald); }
+.sys-specs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 1.5rem;
+}
 
-/* Grille de diagramme */
-.network-diagram-grid {
+.sys-specs-grid > div {
+  border-top: 1px solid var(--line);
+  padding-top: 0.75rem;
+}
+
+.sys-specs-grid dt {
+  color: var(--muted);
+}
+
+.sys-specs-grid dd {
+  margin-top: 0.25rem;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+}
+
+/* Sections */
+.sys-section {
+  padding-block: clamp(5rem, 10vw, 9rem);
+}
+
+.sys-section--alt {
+  background: var(--bg-2);
+}
+
+.sys-section-desc {
+  color: var(--ink-2);
+  margin-top: 1.25rem;
+  max-width: 56ch;
+}
+
+/* Nœuds réseau interactifs */
+.net-nodes {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 1.5rem;
-  position: relative;
-  align-items: stretch;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
 }
 
-@media (max-width: 992px) {
-  .network-diagram-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* Nœuds du réseau */
-.net-node-card {
-  background: var(--bg-surface-elevated);
-  border: 2px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 1.5rem;
-  transition: all var(--transition-normal);
-  cursor: pointer;
-  position: relative;
+.net-node {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: transparent;
+  transition: border-color 0.35s, background-color 0.35s, color 0.35s, transform 0.5s var(--ease);
 }
 
-.net-node-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--border-hover);
-  box-shadow: var(--shadow-md);
+.net-node:hover {
+  border-color: var(--ink);
+  transform: translateY(-3px);
 }
 
-.net-node-card.active {
-  border-color: var(--primary);
-  background: var(--bg-surface);
-  box-shadow: var(--shadow-sm);
+.net-node.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
 }
 
-.net-node-header {
+.net-node-top {
+  width: 100%;
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  margin-bottom: 1rem;
+  color: var(--muted);
 }
 
-.net-node-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-sm);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.25rem;
+.net-node.is-active .net-node-top {
+  color: var(--cream-50);
 }
-
-.icon-wan { background: rgba(56, 189, 248, 0.15); color: var(--accent-cyan); }
-.icon-router { background: rgba(245, 158, 11, 0.15); color: var(--accent-amber); }
-.icon-server { background: rgba(99, 102, 241, 0.2); color: var(--primary); }
-.icon-lan { background: rgba(16, 185, 129, 0.15); color: var(--accent-emerald); }
-
-.net-node-badge {
-  font-size: 0.7rem;
-  padding: 0.2rem 0.55rem;
-  border-radius: var(--radius-full);
-  font-family: var(--font-mono);
-  font-weight: 600;
-}
-
-.badge-wan { background: var(--accent-cyan-bg); color: var(--accent-cyan); }
-.badge-router { background: rgba(245, 158, 11, 0.15); color: var(--accent-amber); }
-.badge-server { background: var(--primary-light); color: var(--primary); }
-.badge-lan { background: var(--accent-emerald-bg); color: var(--accent-emerald); }
 
 .net-node-name {
-  font-size: 1.15rem;
-  margin-bottom: 0.4rem;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 2.2vw, 2.1rem);
+  line-height: 1;
 }
 
 .net-node-ip {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  margin-bottom: 1rem;
+  color: var(--accent);
 }
 
-.net-node-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
+.net-node.is-active .tag {
+  border-color: var(--cream-20);
+  color: var(--bg);
+}
+
+.net-node .tags {
   margin-top: auto;
+  padding-top: 0.5rem;
 }
 
-.net-mini-tag {
-  font-size: 0.72rem;
-  padding: 0.2rem 0.5rem;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--border-subtle);
-  border-radius: 4px;
-  font-family: var(--font-mono);
-  color: var(--text-secondary);
+/* Inspecteur */
+.net-inspector {
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  background: var(--bg);
 }
 
-/* Panneau d'inspection réseau contextuel */
-.network-inspector {
-  margin-top: 2rem;
-  background: var(--bg-surface-elevated);
-  border: 1px solid var(--border-accent);
-  border-radius: var(--radius-lg);
-  padding: 1.8rem;
-  animation: fadeIn 0.3s ease;
-}
-
-.inspector-header {
+.net-inspector-head {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  margin-bottom: 1.2rem;
-  padding-bottom: 0.8rem;
-  border-bottom: 1px solid var(--border-subtle);
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid var(--line);
 }
 
-.inspector-title {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-size: 1.15rem;
-  color: var(--text-primary);
+.net-inspector-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  line-height: 1.05;
 }
 
-.inspector-grid {
+.net-inspector-grid {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 1.8rem;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 2.25rem;
+  align-items: start;
 }
 
-@media (max-width: 768px) {
-  .inspector-grid {
-    grid-template-columns: 1fr;
-  }
+.net-inspector-grid > *,
+.sys-split > *,
+.sys-hero-grid > * {
+  min-width: 0;
+}
+
+.net-inspector-desc {
+  color: var(--ink-2);
+  margin-bottom: 1.5rem;
+}
+
+.net-inspector-meta {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.net-inspector-meta > div {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 1rem;
+  border-top: 1px solid var(--line);
+  padding-top: 0.7rem;
+  align-items: baseline;
+}
+
+.net-inspector-meta dt {
+  color: var(--muted);
+}
+
+.mono-val {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+}
+
+.net-code-label {
+  color: var(--muted);
+  margin-bottom: 0.6rem;
 }
 
 .code-box {
-  background: var(--bg-code);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  padding: 1rem;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  color: #e2e8f0;
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 6px;
+  padding: 1.25rem 1.4rem;
   overflow-x: auto;
-  line-height: 1.6;
-}
-
-.code-box .c-keyword { color: #c084fc; font-weight: 600; }
-.code-box .c-param { color: #38bdf8; }
-.code-box .c-val { color: #a7f3d0; }
-.code-box .c-comment { color: #64748b; font-style: italic; }
-
-/* ==============================================================================
-   GRILLE BENTO TECHNIQUE (DNS, REVERSE PROXY, WOWLAN, SÉCURITÉ)
-   ============================================================================== */
-
-.sys-bento-grid {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 1.5rem;
-  margin-bottom: 4rem;
-}
-
-.bento-col-8 { grid-column: span 8; }
-.bento-col-4 { grid-column: span 4; }
-.bento-col-6 { grid-column: span 6; }
-.bento-col-12 { grid-column: span 12; }
-
-@media (max-width: 992px) {
-  .bento-col-8, .bento-col-4, .bento-col-6 {
-    grid-column: span 12;
-  }
-}
-
-.sys-card {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: 2rem;
-  box-shadow: var(--shadow-sm);
-  display: flex;
-  flex-direction: column;
-}
-
-.sys-card:hover {
-  border-color: var(--border-hover);
-  box-shadow: var(--shadow-md);
-}
-
-.sys-card-header {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-}
-
-.sys-card-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: var(--radius-sm);
-  background: var(--primary-light);
-  color: var(--primary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.25rem;
-}
-
-.sys-card-title {
-  font-size: 1.25rem;
-}
-
-.sys-card-desc {
-  color: var(--text-secondary);
-  font-size: 0.95rem;
+  font-family: var(--mono);
+  font-size: 0.8rem;
   line-height: 1.7;
-  margin-bottom: 1.5rem;
 }
 
-/* Tableau des sous-domaines */
-.subdomains-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.88rem;
-  font-family: var(--font-mono);
-  margin-top: 0.5rem;
-}
+.code-box .c-keyword { color: #f49ac2; }
+.code-box .c-param { color: #7cc9f2; }
+.code-box .c-val { color: #a6e3c2; }
+.code-box .c-comment { color: #8c9bb5; font-style: italic; }
 
-.subdomains-table th {
-  text-align: left;
-  padding: 0.75rem 1rem;
-  background: var(--bg-surface-elevated);
-  color: var(--text-muted);
-  border-bottom: 1px solid var(--border-subtle);
-  font-weight: 600;
-  text-transform: uppercase;
-  font-size: 0.75rem;
-}
-
-.subdomains-table td {
-  padding: 0.85rem 1rem;
-  border-bottom: 1px solid var(--border-subtle);
-  color: var(--text-secondary);
-}
-
-.subdomains-table tr:hover td {
-  background: rgba(255, 255, 255, 0.02);
-  color: var(--text-primary);
-}
-
-.badge-status-ok {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  color: var(--accent-emerald);
-  font-weight: 600;
-  font-size: 0.78rem;
-}
-
-.badge-status-ok::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  background: var(--accent-emerald);
-  border-radius: 50%;
-}
-
-/* Étapes du WoWLAN (Flowchart interactif) */
-.wol-steps-track {
-  display: flex;
-  flex-direction: column;
-  gap: 1.2rem;
-  position: relative;
-  margin-top: 1rem;
-}
-
-.wol-step-item {
-  display: flex;
-  gap: 1.2rem;
-  align-items: flex-start;
-  padding: 1rem 1.2rem;
-  background: var(--bg-surface-elevated);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  transition: all var(--transition-fast);
-}
-
-.wol-step-item:hover {
-  border-color: var(--accent-emerald);
-  transform: translateX(4px);
-}
-
-.wol-step-num {
-  width: 32px;
-  height: 32px;
-  min-width: 32px;
-  border-radius: 50%;
-  background: var(--accent-emerald-bg);
-  color: var(--accent-emerald);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
-}
-
-.wol-step-content h4 {
-  font-size: 1rem;
-  margin-bottom: 0.25rem;
-  color: var(--text-primary);
-}
-
-.wol-step-content p {
-  font-size: 0.88rem;
-  color: var(--text-secondary);
-  line-height: 1.5;
-}
-
-/* Pilier de Sécurité */
-.security-pillars-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1rem;
-  margin-top: 1rem;
-}
-
-.security-pillar-box {
-  background: var(--bg-surface-elevated);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 1.2rem;
-}
-
-.sec-pill-icon {
-  font-size: 1.5rem;
-  color: var(--primary);
-  margin-bottom: 0.75rem;
-}
-
-.security-pillar-box h4 {
-  font-size: 1rem;
-  margin-bottom: 0.4rem;
-}
-
-.security-pillar-box p {
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-  line-height: 1.5;
-}
-
-/* Bannière d'appel à l'action / retour */
-.sys-back-banner {
-  background: var(--bg-surface-elevated);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-xl);
-  padding: 3rem;
-  text-align: center;
-  margin: 4rem 0;
-}
-
-.sys-back-banner h3 {
-  font-size: 1.8rem;
-  margin-bottom: 0.8rem;
-}
-
-.sys-back-banner p {
-  color: var(--text-secondary);
-  max-width: 600px;
-  margin: 0 auto 2rem auto;
-  line-height: 1.6;
-}
-
-/* Animations */
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* Responsiveness Mobile */
-@media (max-width: 768px) {
-  .d-none-mobile {
-    display: none !important;
-  }
-  .sys-hero {
-    padding: 4.5rem 0 2rem 0;
-  }
-  .sys-hero-grid {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-  .sys-specs-list {
-    grid-template-columns: 1fr;
-  }
-  .network-schema-wrapper {
-    padding: 1.5rem;
-  }
-  .sys-card {
-    padding: 1.5rem;
-  }
-  .subdomains-table {
-    display: block;
-    overflow-x: auto;
-    white-space: nowrap;
-  }
-}
-
-/* ==============================================================================
-   CARTE GALERIE & SLIDER D'IMAGES DU SYSTÈME
-   ============================================================================== */
-
-.sys-gallery-card {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-xl);
-  padding: 1.75rem;
-  margin-top: 2rem;
-  box-shadow: var(--shadow-md);
-  transition: border-color var(--transition-fast);
-}
-
-.sys-gallery-card:hover {
-  border-color: var(--border-hover);
-}
-
-.sys-gallery-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1.25rem;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-.sys-gallery-title {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.sys-gallery-title h4 {
-  font-size: 1.15rem;
-  font-family: var(--font-title);
-  color: var(--text-main);
-  margin: 0;
-}
-
-.sys-schema-view {
-  background: var(--bg-code);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: 1.25rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+/* Schéma SVG */
+.sys-schema {
+  margin-top: 2.5rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
   overflow: hidden;
 }
 
-.sys-schema-img {
+.sys-schema-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.4rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.sys-schema-frame {
+  background: var(--ink);
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+.sys-schema-frame img {
   width: 100%;
   height: auto;
-  max-width: 100%;
-  display: block;
-  border-radius: var(--radius-md);
+}
+
+/* Tableau des services + encadré Forward Auth */
+.sys-split {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: start;
+}
+
+.sys-table-wrap {
+  overflow-x: auto;
+}
+
+.sys-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.sys-table th {
+  text-align: left;
+  padding: 0.9rem 0.75rem;
+  border-bottom: 1px solid var(--ink);
+  color: var(--muted);
+}
+
+.sys-table td {
+  padding: 1.1rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.tag--ok {
+  border-color: var(--ink);
+}
+
+.tag--accent {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.sys-aside {
+  border-top: 1px solid var(--ink);
+  padding-top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sys-aside-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.8rem, 2.8vw, 2.5rem);
+  line-height: 1;
+}
+
+.sys-aside p {
+  color: var(--ink-2);
+}
+
+.sys-aside-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  counter-reset: auth;
+}
+
+.sys-aside-list li {
+  position: relative;
+  padding: 0.75rem 0 0.75rem 2rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink-2);
+  counter-increment: auth;
+}
+
+.sys-aside-list li::before {
+  content: "0" counter(auth);
+  position: absolute;
+  left: 0;
+  top: 0.85rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+}
+
+.sys-aside code,
+.wol-steps code {
+  font-family: var(--mono);
+  font-size: 0.84em;
+  background: rgba(17, 22, 34, 0.07);
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+}
+
+/* WoWLAN */
+.sys-two-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 4vw, 4rem);
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.sys-block {
+  border-top: 1px solid var(--ink);
+  padding-top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.sys-block h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 3vw, 2.8rem);
+  line-height: 1.02;
+}
+
+.sys-block p {
+  color: var(--ink-2);
+}
+
+.wol-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.wol-steps li {
+  border-top: 1px solid var(--line);
+  padding-top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.wol-num {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(2.5rem, 4vw, 3.6rem);
+  line-height: 0.85;
+  color: var(--accent);
+}
+
+.wol-steps h4 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  margin-bottom: 0.4rem;
+}
+
+.wol-steps p {
+  color: var(--ink-2);
+}
+
+.sys-footer-section {
+  padding-top: clamp(5rem, 10vw, 8rem);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .sys-hero-grid,
+  .net-inspector-grid,
+  .sys-split {
+    grid-template-columns: 1fr;
+  }
+
+  .net-nodes,
+  .wol-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .sys-specs-grid,
+  .net-nodes,
+  .sys-two-cols,
+  .wol-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .net-inspector-meta > div {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
 }

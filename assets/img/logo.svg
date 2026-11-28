@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="skyPinkBg" x1="12%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#0e6bb8" />
+      <stop offset="48%" stop-color="#389fe2" />
+      <stop offset="82%" stop-color="#9ad4f5" />
+      <stop offset="100%" stop-color="#f6b5d6" />
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="76%" cy="18%" r="58%">
+      <stop offset="0%" stop-color="#fffef9" stop-opacity="0.46" />
+      <stop offset="100%" stop-color="#fffef9" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="cursorFill" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#ffe2f1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Badge squircle aux couleurs du portfolio -->
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#skyPinkBg)" />
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#sunGlow)" />
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="16.25" fill="none" stroke="#ffffff" stroke-opacity="0.38" stroke-width="1.5" />
+
+  <!-- Symbole terminal >_ net et géométrique -->
+  <path d="M17 21 L30 31.5 L17 42" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="34" y="39.5" width="15" height="5.5" rx="2.75" fill="url(#cursorFill)" />
+</svg>

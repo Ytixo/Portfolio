@@ -1,93 +1,77 @@
-# 🚀 Portfolio de Noah BERTRAND
+# Portfolio — Noah Bertrand
 
-Portfolio professionnel, moderne et réactif conçu pour présenter mes projets, compétences et mon parcours aux recruteurs et futurs employeurs.
+Portfolio statique (GitHub Pages, sans étape de build) pensé dans un style éditorial clair : fond crème, typographie *Instrument Serif* & *JetBrains Mono*, scène WebGL en hero et animations pilotées par le scroll.
 
 ---
 
-## 📁 Architecture du Projet
+## Architecture
 
 ```
 Portfolio/
-├── index.html                   # Page web principale (SEO & OpenGraph intégrés)
-├── CNAME                        # Configuration pour www.noahbertrand.fr
-├── README.md                    # Ce guide
+├── index.html                   # Page principale (SEO, OpenGraph, JSON-LD)
+├── systeme.html                 # Page dédiée au homelab (inspecteur réseau interactif)
+├── CNAME                        # www.noahbertrand.fr
+├── README.md
 └── assets/
     ├── css/
-    │   ├── variables.css        # Variables de design (thème sombre & clair, couleurs)
-    │   ├── main.css             # Styles de base, navigation, typographie et footer
-    │   └── components.css       # Cartes de projets, filtres, modal lightbox, terminal, badges
+    │   ├── site.css             # Design system éditorial (index + base commune)
+    │   └── systeme.css          # Styles spécifiques à systeme.html
     ├── js/
-    │   ├── projects-data.js     # ⭐ FICHIER CENTRAL : données des projets et compétences
-    │   └── main.js              # Logique des filtres, modal, thème et animations
-    ├── img/                     # Captures d'écran des projets, photo de profil et logo
+    │   ├── projects-data.js     # Données : profil, projets, compétences, parcours
+    │   ├── app.js               # Rendu, scroll horizontal, panneau projet, visionneuse, animations
+    │   ├── hero-3d.js           # Scène Three.js (sculpture simplex + poussière d'encre)
+    │   └── systeme.js           # Inspecteur réseau et navigation de systeme.html
+    ├── img/                     # Captures des projets et schéma réseau
     └── docs/
-        └── BERTRAND_Noah_CV.pdf # Votre CV au format PDF à télécharger
+        └── BERTRAND_Noah_CV.pdf # CV téléchargeable
 ```
 
 ---
 
-## ⭐ Comment ajouter un nouveau projet en 30 secondes ?
+## Ajouter un projet
 
-Tout est automatisé ! Vous n'avez **pas besoin de toucher au code HTML ni CSS**.
+Aucune modification HTML/CSS nécessaire :
 
-### Étape 1 : Ajoutez vos images
-Déposez les captures d'écran de votre projet dans le dossier :
-`assets/img/nom_de_votre_image.png`
-
-### Étape 2 : Ajoutez le projet dans `assets/js/projects-data.js`
-Ouvrez le fichier `assets/js/projects-data.js` et copiez-collez ce modèle à l'intérieur du tableau `PROJECTS_DATA` :
+1. Déposez les captures dans `assets/img/`.
+2. Ajoutez un objet dans `PROJECTS_DATA` dans `assets/js/projects-data.js` :
 
 ```javascript
 {
-  id: "mon-nouveau-projet",
-  title: "Titre de mon projet",
-  subtitle: "Cadre du projet (ex: IUT de Nantes, Projet Perso...)",
-  category: "academique", // Choix possibles : "web", "academique", "reseau", "logiciel"
-  categoryLabel: "Projet Académique (SAÉ)",
-  badge: "Nouveau", // Ex: "En Production", "En Équipe", "Algorithmique"...
-  year: "2025",
+  id: "mon-projet",
+  title: "Titre du projet",
+  subtitle: "Contexte (ex. IUT de Nantes — SAÉ)",
+  category: "academique", // "logiciel" | "systeme" | "academique" | "reseau"
+  categoryLabel: "Projet académique",
+  badge: "Nouveau",
+  year: "2026",
   featured: true,
-  summary: "Courte phrase résumant le projet affichée sur la carte principale.",
-  description: "Explication détaillée du projet affichée lorsque le recruteur clique sur 'Détails & Captures'.",
-  features: [
-    "Première fonctionnalité majeure",
-    "Deuxième fonctionnalité majeure",
-    "Troisième fonctionnalité majeure"
-  ],
-  technicalChallenges: [
-    "Défi technique résolu (ex: gestion mémoire, POO, architecture)",
-    "Autre défi relevé pendant le développement"
-  ],
-  tags: ["Langage1", "Framework/Outil", "Méthodologie"],
-  github: "https://github.com/Ytixo/mon-depot", // ou null si privé
-  demo: "https://lien-vers-le-site.fr",         // ou null si pas de démo en ligne
-  images: [
-    "assets/img/mon_image_1.png",
-    "assets/img/mon_image_2.png"
-  ]
-},
+  summary: "Résumé court affiché dans la galerie horizontale.",
+  description: "Présentation détaillée affichée dans le panneau latéral.",
+  features: ["Fonctionnalité 1", "Fonctionnalité 2"],
+  technicalChallenges: ["Défi technique 1", "Défi technique 2"],
+  tags: ["Langage", "Outil"],
+  github: "https://github.com/Ytixo/mon-depot", // ou null
+  demo: null,                                   // ou URL / page dédiée
+  images: ["assets/img/capture_1.png"]
+}
 ```
 
-Enregistrez le fichier : **le projet est immédiatement visible avec ses filtres, sa carte et sa modal avec galerie d'images !**
+Le projet, son index, le compteur de statistiques, le panneau de détail et la visionneuse plein écran sont générés automatiquement.
 
 ---
 
-## 🎨 Fonctionnalités Clés du Portfolio
+## Choix techniques
 
-1. **Filtres Dynamiques** : Filtrage instantané par catégorie (*Web*, *Académique/SAÉ*, *Réseau/Système*, *Logiciel Métier*) avec compteurs en temps réel.
-2. **Modal Détaillée & Lightbox** : Diaporama des captures au clavier (flèches gauche/droite, touche Échap) et présentation des défis techniques résolus.
-3. **Bascule Thème Sombre / Clair** : Style tech sombre par défaut ou style clair chaleureux avec mémorisation de la préférence (`localStorage`).
-4. **Copie d'Email en 1 Clic** : Copie automatique dans le presse-papier avec notification toast.
-5. **Zéro dépendance lourde** : Pas de node_modules, pas de Three.js lourd et fragile, 100% compatible GitHub Pages et chargement instantané.
+- **Sans build** : HTML/CSS/JS natifs, dépendances chargées via CDN (`Three.js`, `GSAP + ScrollTrigger`, `Lenis`) avec dégradation gracieuse si hors ligne ou si `prefers-reduced-motion` est actif.
+- **Scène 3D** : shader simplex sur sphère + particules, suspendue automatiquement hors écran, repli CSS si WebGL est indisponible.
+- **Navigation projets** : défilement horizontal épinglé sur desktop, empilement vertical sur mobile, panneau latéral avec galerie et visionneuse clavier/tactile.
 
 ---
 
-## 💻 Tester en Local
-
-Pour visualiser le site sur votre machine :
+## Aperçu local
 
 ```bash
-# Dans le dossier Portfolio
 python3 -m http.server 8000
 ```
-Puis ouvrez votre navigateur sur : `http://localhost:8000`
+
+Ouvrir `http://localhost:8000`.

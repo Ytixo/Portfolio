@@ -1,30 +1,28 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="dark">
+<html lang="fr">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Noah BERTRAND — Portfolio & Développeur Logiciel</title>
+  <title>Noah B.</title>
   <meta name="description"
-    content="Portfolio de Noah BERTRAND — Étudiant en BUT Informatique à l'IUT de Nantes. Projets en Go, Python, Kotlin, Infrastructure Système & Réseau (Raspberry Pi, WoWLAN) et applications métier.">
+    content="Noah Bertrand, étudiant en BUT Informatique à l'IUT de Nantes. Logiciels desktop, IA générative et infrastructure auto-hébergée. Ouvert aux stages et alternances.">
+  <meta name="theme-color" content="#f7f9fc">
   <link rel="canonical" href="https://www.noahbertrand.fr/">
 
-  <!-- OpenGraph / Réseaux Sociaux -->
-  <meta property="og:title" content="Noah BERTRAND — Portfolio & Développeur Logiciel">
+  <!-- OpenGraph / Réseaux sociaux -->
+  <meta property="og:title" content="Noah Bertrand — Développeur logiciel & systèmes">
   <meta property="og:description"
-    content="Étudiant en BUT Informatique à l'IUT de Nantes. Découvrez mes projets en Go, Python, Kotlin, Systèmes & Réseau.">
+    content="Logiciels desktop, IA générative et infrastructure auto-hébergée. Étudiant en BUT Informatique à Nantes.">
   <meta property="og:image" content="https://www.noahbertrand.fr/assets/img/index.png">
   <meta property="og:url" content="https://www.noahbertrand.fr">
   <meta property="og:type" content="website">
-
-  <!-- Twitter Cards -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Noah BERTRAND — Portfolio & Développeur Logiciel">
+  <meta name="twitter:title" content="Noah Bertrand — Développeur logiciel & systèmes">
   <meta name="twitter:description"
-    content="Étudiant en BUT Informatique à l'IUT de Nantes. Découvrez mes projets en Go, Python, Kotlin, Systèmes & Réseau.">
+    content="Logiciels desktop, IA générative et infrastructure auto-hébergée. Étudiant en BUT Informatique à Nantes.">
   <meta name="twitter:image" content="https://www.noahbertrand.fr/assets/img/index.png">
 
-  <!-- Données structurées JSON-LD (Schema.org) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -33,7 +31,7 @@
         "@type": "Person",
         "@id": "https://www.noahbertrand.fr/#person",
         "name": "Noah Bertrand",
-        "jobTitle": "Développeur Logiciel & Web",
+        "jobTitle": "Développeur logiciel & systèmes",
         "url": "https://www.noahbertrand.fr",
         "email": "luzrobertrand@gmail.com",
         "sameAs": [
@@ -49,487 +47,343 @@
         "@type": "WebSite",
         "@id": "https://www.noahbertrand.fr/#website",
         "url": "https://www.noahbertrand.fr",
-        "name": "Noah BERTRAND — Portfolio & Développeur Logiciel",
+        "name": "Noah Bertrand — Développeur logiciel & systèmes",
         "publisher": { "@id": "https://www.noahbertrand.fr/#person" }
       }
     ]
   }
   </script>
 
-  <!-- Favicon -->
-  <link rel="icon" href="assets/img/logo.png" type="image/png">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
 
-  <!-- Polices Google : Inter & JetBrains Mono (Studio Minimaliste) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet">
 
-  <!-- Font Awesome Icons CDN -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/site.css">
 
-  <!-- Feuilles de style CSS -->
-  <link rel="stylesheet" href="assets/css/variables.css">
-  <link rel="stylesheet" href="assets/css/main.css">
-  <link rel="stylesheet" href="assets/css/components.css">
+  <noscript>
+    <style>
+      .preloader {
+        display: none !important;
+      }
+
+      body {
+        overflow: auto !important;
+      }
+    </style>
+  </noscript>
+
+  <script type="importmap">
+  { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js" } }
+  </script>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js" crossorigin>
+  <link rel="modulepreload" href="assets/js/preloader-3d.js">
 </head>
 
-<body>
+<body class="is-loading">
 
-  <!-- ==========================================
-       BARRE DE NAVIGATION (NAVBAR)
-       ========================================== -->
-  <header class="navbar" id="navbar">
-    <div class="container nav-container">
-      <a href="#accueil" class="nav-brand">
-        <img src="assets/img/logo.png" alt="Noah Bertrand" class="nav-logo-img dark-logo" width="36" height="36">
-        <img src="assets/img/logo-light.png" alt="Noah Bertrand" class="nav-logo-img light-logo" width="36" height="36">
-        <span>Noah Bertrand</span>
-      </a>
-
-      <nav>
-        <ul class="nav-links" id="nav-links">
-          <li><a href="#accueil" class="nav-link active">Accueil</a></li>
-          <li><a href="#projets" class="nav-link">Projets</a></li>
-          <li><a href="#competences" class="nav-link">Compétences</a></li>
-          <li><a href="#parcours" class="nav-link">Parcours</a></li>
-          <li><a href="#contact" class="nav-link">Contact</a></li>
-        </ul>
-      </nav>
-
-      <div class="nav-actions">
-        <!-- Bouton Thème Sombre / Clair -->
-        <button class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Changer de thème"
-          title="Bascule mode sombre/clair">
-          <i class="fa-solid fa-sun" id="theme-icon"></i>
-        </button>
-
-        <!-- Télécharger le CV -->
-        <a href="assets/docs/BERTRAND_Noah_CV.pdf" download="Noah_BERTRAND_CV.pdf" class="btn btn-sm btn-primary">
-          <i class="fa-solid fa-file-arrow-down"></i>
-          <span>Mon CV</span>
-        </a>
-
-        <!-- Menu Mobile Burger -->
-        <button class="nav-mobile-toggle" id="nav-mobile-toggle" aria-label="Menu mobile">
-          <i class="fa-solid fa-bars"></i>
-        </button>
+  <!-- Préchargement : traversée des nuages -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-sky"></div>
+    <canvas class="preloader-canvas" id="preloader-canvas"></canvas>
+    <svg class="preloader-cloud preloader-cloud--left" viewBox="0 0 700 500" preserveAspectRatio="xMinYMid slice">
+      <defs>
+        <linearGradient id="preCloudL" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="68%" stop-color="#fff4fa" />
+          <stop offset="100%" stop-color="#f7c4de" />
+        </linearGradient>
+      </defs>
+      <path fill="url(#preCloudL)"
+        d="M-60,520 L-60,40 C40,20 130,55 185,120 C245,75 345,95 385,175 C460,170 535,225 530,305 C595,335 615,435 550,520 Z" />
+    </svg>
+    <svg class="preloader-cloud preloader-cloud--right" viewBox="0 0 700 500" preserveAspectRatio="xMaxYMid slice">
+      <defs>
+        <linearGradient id="preCloudR" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fffef9" />
+          <stop offset="65%" stop-color="#ffeff7" />
+          <stop offset="100%" stop-color="#f5bad8" />
+        </linearGradient>
+      </defs>
+      <path fill="url(#preCloudR)"
+        d="M760,520 L760,30 C650,15 560,65 510,130 C445,85 350,115 315,195 C235,195 165,250 175,330 C110,360 95,445 155,520 Z" />
+    </svg>
+    <svg class="preloader-cloud preloader-cloud--bottom" viewBox="0 0 1440 340" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="preCloudB" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fde3f0" />
+          <stop offset="55%" stop-color="#f8bed9" />
+          <stop offset="100%" stop-color="#eea1c6" />
+        </linearGradient>
+      </defs>
+      <path fill="url(#preCloudB)"
+        d="M-40,360 L-40,180 C40,110 170,110 245,165 C315,85 465,70 560,135 C655,65 820,65 915,140 C1005,80 1155,90 1230,160 C1315,105 1420,120 1480,185 L1480,360 Z" />
+    </svg>
+    <div class="preloader-center">
+      <img class="preloader-logo" src="assets/img/logo.svg" alt="" width="68" height="68">
+      <div class="preloader-bar"><span id="preloader-bar"></span></div>
+      <div class="preloader-meta mono">
+        <span>Nantes — Portfolio</span>
+        <span id="preloader-count">00%</span>
       </div>
     </div>
+  </div>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <a class="skip-link" href="#main">Aller au contenu</a>
+
+  <!-- En-tête -->
+  <header class="site-header" id="site-header">
+    <a href="#accueil" class="brand" aria-label="Noah Bertrand — retour en haut">
+      <img class="brand-logo" src="assets/img/logo.svg" alt="" width="36" height="36">
+    </a>
+
+    <button class="menu-toggle mono" id="menu-toggle" type="button" aria-expanded="false"
+      aria-controls="mobile-menu" data-magnetic>Menu</button>
   </header>
 
-  <main>
-    <!-- ==========================================
-         HERO SECTION
-         ========================================== -->
-    <section class="hero-section" id="accueil">
-      <div class="container hero-grid">
-        <div class="hero-content">
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Navigation principale" aria-hidden="true">
+    <a href="#projets">Projets</a>
+    <a href="#competences">Compétences</a>
+    <a href="#parcours">Parcours</a>
+    <a href="#contact">Contact</a>
+    <a href="assets/docs/BERTRAND_Noah_CV.pdf" download="Noah_BERTRAND_CV.pdf"><em>CV ↓</em></a>
+  </nav>
 
-          <div class="hero-greeting">
-            <span class="status-pill"><i class="fa-solid fa-circle" style="font-size: 0.5rem;"></i> BUT Informatique
-              Nantes • En recherche de stage</span>
-          </div>
+  <main id="main">
 
-          <h1 class="hero-title">
-            Noah Bertrand<br>
-            <span style="color: var(--text-secondary); font-size: 0.72em; font-weight: 600;">Développeur Logiciel &amp;
-              Systèmes</span>
+    <!-- HERO -->
+    <section class="hero" id="accueil">
+      <div class="hero-stage">
+        <div class="hero-clouds" aria-hidden="true"></div>
+        <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+        <div class="hero-fallback" aria-hidden="true"></div>
+
+        <div class="hero-inner">
+          <p class="hero-eyebrow mono" data-fade><span class="dot"></span> Ouvert aux stages &amp; alternances</p>
+
+          <h1 class="hero-title" aria-label="Noah Bertrand">
+            <span class="line" aria-hidden="true"><span class="line-inner" data-chars>Noah</span></span>
+            <span class="line line--indent" aria-hidden="true"><span class="line-inner"
+                data-chars><em>Bertrand</em></span></span>
           </h1>
 
-          <p class="hero-bio">
-            Étudiant en 2ème année de <strong>BUT Informatique à l'IUT de Nantes</strong> (concours Geipi).
-            Je conçois des applications logicielles, des infrastructures auto-hébergées.
-            Et plein de petits projets personnels !
-          </p>
-
-          <div class="hero-actions">
-            <a href="#projets" class="btn btn-primary btn-lg">
-              <span>Découvrir mes projets</span>
-              <i class="fa-solid fa-arrow-down"></i>
-            </a>
-            <a href="assets/docs/BERTRAND_Noah_CV.pdf" download="Noah_BERTRAND_CV.pdf" class="btn btn-secondary btn-lg">
-              <i class="fa-solid fa-download"></i>
-              <span>Télécharger mon CV</span>
-            </a>
-            <a href="#contact" class="btn btn-outline btn-lg">
-              <i class="fa-solid fa-envelope"></i>
-              <span>Me contacter</span>
-            </a>
-          </div>
-
-          <div class="hero-stats-row">
-            <div class="stat-box">
-              <span class="stat-value">6</span>
-              <span class="stat-label">Projets Concrets</span>
-            </div>
-            <div class="stat-box">
-              <span class="stat-value">2+</span>
-              <span class="stat-label">Années en Informatique</span>
-            </div>
-            <div class="stat-box">
-              <span class="stat-value">8+</span>
-              <span class="stat-label">Technologies Clés</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="hero-visual">
-          <div class="hero-avatar-card">
-            <div class="avatar-wrapper">
-              <img src="assets/img/index.webp" alt="Noah Bertrand" class="avatar-img" width="180" height="180">
-            </div>
-            <h2 class="hero-card-name">Noah Bertrand</h2>
-            <p class="hero-card-role">Étudiant BUT Informatique Nantes</p>
-
-            <div class="hero-card-badges">
-              <span class="tech-mini-tag"><i class="fa-solid fa-code"></i> Kotlin KMP</span>
-              <span class="tech-mini-tag"><i class="fa-brands fa-linux"></i> Linux</span>
-              <span class="tech-mini-tag"><i class="fa-brands fa-golang"></i> Go</span>
-              <span class="tech-mini-tag"><i class="fa-brands fa-python"></i> Python</span>
-              <span class="tech-mini-tag"><i class="fa-solid fa-database"></i> SQL &amp; APIs</span>
-            </div>
+          <div class="hero-bottom">
+            <p class="hero-role" data-fade>Développeur logiciel <em>&amp;</em> systèmes.<br>BUT Informatique — IUT de
+              Nantes.</p>
+            <a href="#projets" class="hero-cta mono" data-fade>Explorer les projets <span
+                aria-hidden="true">↓</span></a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==========================================
-         SECTION PROJETS (DYNAMIQUE)
-         ========================================== -->
-    <section class="section-wrapper" id="projets">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title">Mes Réalisations</h2>
-          <p class="section-desc">
-            Explorez mes projets universitaires (SAÉ), mes réalisations pour clients réels et mes initiatives
-            personnelles.
+    <!-- À PROPOS -->
+    <section class="manifesto" id="apropos">
+      <div class="manifesto-stage" aria-hidden="true">
+        <canvas class="manifesto-lotus-canvas" id="lotus-canvas"></canvas>
+        <div class="manifesto-lotus-fallback"></div>
+      </div>
+      <div class="manifesto-content">
+        <div class="manifesto-head">
+          <p class="label mono">(À propos)</p>
+          <div class="manifesto-progress" aria-hidden="true"><span id="manifesto-progress-bar"></span></div>
+        </div>
+        <div>
+          <p class="manifesto-text" data-words>Je conçois des logiciels qui tournent vraiment — applications desktop,
+            pipelines
+            d'IA générative et serveurs auto-hébergés. J'aime comprendre chaque couche, de l'interface jusqu'au réseau.
           </p>
+          <div class="stats" id="stats"></div>
         </div>
+      </div>
+    </section>
 
-        <!-- Filtres par catégorie -->
-        <div class="projects-filters">
-          <button class="filter-btn active" data-filter="all">Tous les projets</button>
-          <button class="filter-btn" data-filter="systeme">Système & Infra</button>
-          <button class="filter-btn" data-filter="academique">Académique (SAÉ)</button>
-          <button class="filter-btn" data-filter="reseau">Réseau & Client/Serveur</button>
-          <button class="filter-btn" data-filter="logiciel">Logiciel Métier</button>
+    <!-- PROJETS -->
+    <section class="projects" id="projets">
+      <div class="container">
+        <div class="projects-head">
+          <div>
+            <p class="label mono">(Projets — <span data-projects-total>06</span>)</p>
+            <h2 class="section-title" data-split>Travaux <em>sélectionnés</em></h2>
+          </div>
+          <div class="projects-head-right">
+            <p class="intro-text">Stage en entreprise, projet client, SAÉ et homelab. Ouvrez une fiche pour le détail
+              technique et les captures.</p>
+            <div class="projects-filters" id="projects-filters" role="tablist"
+              aria-label="Filtrer les projets par catégorie"></div>
+          </div>
         </div>
-
-        <!-- Grille injectée en JavaScript -->
         <div class="projects-grid" id="projects-grid"></div>
       </div>
     </section>
 
-
-
-    <!-- ==========================================
-         SECTION COMPÉTENCES (BENTO GRID)
-         ========================================== -->
-    <section class="section-wrapper" id="competences">
+    <!-- COMPÉTENCES -->
+    <section class="skills" id="competences">
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track" id="marquee-track"></div>
+      </div>
       <div class="container">
-        <div class="section-header">
-          <span class="section-tag"><i class="fa-solid fa-layer-group"></i> Stack Technique</span>
-          <h2 class="section-title">Compétences & Technologies</h2>
-          <p class="section-desc">
-            Les langages, environnements de développement et méthodologies de conception que je pratique au quotidien.
-          </p>
+        <div class="section-head">
+          <p class="label mono">(Compétences)</p>
+          <h2 class="section-title" data-split>Une stack <em>du front au back</em></h2>
         </div>
+        <div id="skills-groups"></div>
+      </div>
+    </section>
 
-        <div class="skills-bento-grid">
-          <!-- Carte Langages -->
-          <div class="bento-card">
-            <div class="bento-header">
-              <div class="bento-icon"><i class="fa-solid fa-code"></i></div>
-              <h3>Langages de Programmation</h3>
+    <!-- PARCOURS -->
+    <section class="journey" id="parcours">
+      <div class="container">
+        <div class="section-head">
+          <p class="label mono">(Parcours)</p>
+          <h2 class="section-title" data-split>Expériences <em>&amp;</em> formation</h2>
+        </div>
+        <div class="journey-cols">
+          <div>
+            <h3 class="col-title mono">Expériences</h3>
+            <div class="timeline-wrap">
+              <span class="timeline-progress" aria-hidden="true"></span>
+              <ol class="timeline" id="experiences-list"></ol>
             </div>
-            <div class="skills-list" id="skills-languages-list"></div>
           </div>
-
-          <!-- Carte Outils & Systèmes -->
-          <div class="bento-card">
-            <div class="bento-header">
-              <div class="bento-icon"><i class="fa-solid fa-toolbox"></i></div>
-              <h3>Outils & Environnements</h3>
+          <div>
+            <h3 class="col-title mono">Formation</h3>
+            <div class="timeline-wrap">
+              <span class="timeline-progress" aria-hidden="true"></span>
+              <ol class="timeline" id="formation-list"></ol>
             </div>
-            <div class="skills-list" id="skills-tools-list"></div>
-          </div>
-
-          <!-- Carte Méthodologies & Bonnes Pratiques -->
-          <div class="bento-card">
-            <div class="bento-header">
-              <div class="bento-icon"><i class="fa-solid fa-diagram-project"></i></div>
-              <h3>Méthodologies Logicielles</h3>
-            </div>
-            <div class="skills-list" id="skills-methods-list"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==========================================
-         SECTION PARCOURS & EXPÉRIENCES
-         ========================================== -->
-    <section class="section-wrapper" id="parcours"
-      style="background: var(--bg-surface-elevated); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);">
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
       <div class="container">
-        <div class="section-header">
-          <span class="section-tag"><i class="fa-solid fa-graduation-cap"></i> Parcours</span>
-          <h2 class="section-title">Formation & Expériences</h2>
-          <p class="section-desc">
-            Mon cursus académique en génie informatique et mes expériences pratiques sur le terrain.
-          </p>
-        </div>
+        <p class="label mono">(Contact)</p>
+        <h2 class="contact-title" data-split>Un stage, une alternance, <em>un projet&nbsp;?</em></h2>
 
-        <div
-          style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 3rem; max-width: 1000px; margin: 0 auto;">
-          <!-- Formation Académique -->
-          <div>
-            <h3 style="margin-bottom: 2rem; display: flex; align-items: center; gap: 0.75rem;">
-              <i class="fa-solid fa-building-columns" style="color: var(--primary);"></i>
-              Formation Académique
-            </h3>
-            <div class="timeline-track" id="formation-timeline"></div>
-          </div>
+        <button class="email-btn" id="copy-email" type="button" data-magnetic
+          aria-label="Copier l'adresse email luzrobertrand@gmail.com">
+          <span>luzrobertrand@gmail.com</span>
+          <small class="mono">Cliquer pour copier</small>
+        </button>
 
-          <!-- Expériences & Missions -->
-          <div>
-            <h3 style="margin-bottom: 2rem; display: flex; align-items: center; gap: 0.75rem;">
-              <i class="fa-solid fa-briefcase" style="color: var(--accent-cyan);"></i>
-              Expériences Pratiques
-            </h3>
-            <div class="timeline-track" id="experiences-timeline"></div>
-          </div>
-        </div>
+        <ul class="contact-links">
+          <li><a href="https://www.linkedin.com/in/noah-bertrand-42a3a7375/" target="_blank"
+              rel="noopener noreferrer">LinkedIn ↗</a></li>
+          <li><a href="https://github.com/Ytixo" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+          <li><a href="mailto:luzrobertrand@gmail.com">Email ↗</a></li>
+          <li><a href="assets/docs/BERTRAND_Noah_CV.pdf" download="Noah_BERTRAND_CV.pdf">CV (PDF) ↓</a></li>
+        </ul>
       </div>
-    </section>
 
-    <!-- ==========================================
-         SECTION CONTACT
-         ========================================== -->
-    <section class="section-wrapper" id="contact">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag"><i class="fa-solid fa-paper-plane"></i> Contact</span>
-          <h2 class="section-title">Restons en contact !</h2>
-          <p class="section-desc">
-            Vous recherchez un étudiant motivé et rigoureux pour un stage ou une alternance ? N'hésitez pas à me
-            contacter.
-          </p>
+      <footer class="footer">
+        <div class="footer-row mono">
+          <span>© 2026 Noah Bertrand</span>
+          <span>Nantes, France</span>
+          <a href="#accueil">Haut de page ↑</a>
         </div>
-
-        <div class="contact-grid">
-          <!-- Carte Email avec Copie en 1 clic -->
-          <div class="contact-card" id="copy-email-card" role="button" tabindex="0" title="Cliquez pour copier l'email"
-            aria-label="Copier l'adresse email de Noah Bertrand dans le presse-papier">
-            <div class="contact-card-icon"><i class="fa-solid fa-envelope"></i></div>
-            <h4>Email Professionnel</h4>
-            <p>luzrobertrand@gmail.com</p>
-            <div class="contact-action-hint">
-              <i class="fa-solid fa-copy"></i> Cliquer pour copier l'adresse
-            </div>
-          </div>
-
-          <!-- Carte LinkedIn -->
-          <a href="https://www.linkedin.com/in/noah-bertrand-42a3a7375/" target="_blank" rel="noopener noreferrer"
-            class="contact-card" aria-label="Profil LinkedIn de Noah Bertrand">
-            <div class="contact-card-icon"><i class="fa-brands fa-linkedin-in"></i></div>
-            <h4>LinkedIn</h4>
-            <p>Noah Bertrand</p>
-            <div class="contact-action-hint">
-              <i class="fa-solid fa-arrow-up-right-from-square"></i> Consulter mon profil
-            </div>
-          </a>
-
-          <!-- Carte GitHub -->
-          <a href="https://github.com/Ytixo" target="_blank" rel="noopener noreferrer" class="contact-card"
-            aria-label="Profil GitHub de Noah Bertrand">
-            <div class="contact-card-icon"><i class="fa-brands fa-github"></i></div>
-            <h4>GitHub</h4>
-            <p>@Ytixo</p>
-            <div class="contact-action-hint">
-              <i class="fa-solid fa-arrow-up-right-from-square"></i> Consulter mes dépôts
-            </div>
-          </a>
-
-          <!-- Carte CV -->
-          <a href="assets/docs/BERTRAND_Noah_CV.pdf" download="Noah_BERTRAND_CV.pdf" class="contact-card"
-            aria-label="Télécharger le CV de Noah Bertrand au format PDF">
-            <div class="contact-card-icon"><i class="fa-solid fa-file-pdf"></i></div>
-            <h4>Curriculum Vitae</h4>
-            <p>Format PDF complet</p>
-            <div class="contact-action-hint">
-              <i class="fa-solid fa-download"></i> Télécharger le document
-            </div>
-          </a>
-        </div>
-      </div>
+        <div class="footer-big" aria-hidden="true"><span>Noah Bertrand</span></div>
+      </footer>
     </section>
   </main>
 
-  <!-- ==========================================
-       FOOTER
-       ========================================== -->
-  <footer class="footer">
-    <div class="container footer-content">
-      <div class="footer-brand">Noah Bertrand</div>
-      <p style="color: var(--text-muted); max-width: 500px;">
-        Étudiant en BUT Informatique à l'IUT de Nantes. Développeur passionné par la conception de solutions logicielles
-        durables et performantes.
-      </p>
-
-      <nav class="footer-nav">
-        <a href="#accueil">Accueil</a>
-        <a href="#projets">Projets</a>
-        <a href="#competences">Compétences</a>
-        <a href="#parcours">Parcours</a>
-        <a href="#contact">Contact</a>
-      </nav>
-
-      <div class="footer-socials">
-        <a href="https://www.linkedin.com/in/noah-bertrand-42a3a7375/" target="_blank" rel="noopener noreferrer"
-          class="social-circle-btn" aria-label="LinkedIn">
-          <i class="fa-brands fa-linkedin-in"></i>
-        </a>
-        <a href="https://github.com/Ytixo" target="_blank" rel="noopener noreferrer" class="social-circle-btn"
-          aria-label="GitHub">
-          <i class="fa-brands fa-github"></i>
-        </a>
-        <a href="mailto:luzrobertrand@gmail.com" class="social-circle-btn" aria-label="Email">
-          <i class="fa-solid fa-envelope"></i>
-        </a>
-        <a href="assets/docs/BERTRAND_Noah_CV.pdf" download="Noah_BERTRAND_CV.pdf" class="social-circle-btn"
-          aria-label="CV">
-          <i class="fa-solid fa-file-pdf"></i>
-        </a>
+  <!-- Détail d'un projet (panneau latéral) -->
+  <div class="drawer" id="project-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title"
+    aria-hidden="true">
+    <div class="drawer-overlay" data-close></div>
+    <div class="drawer-panel">
+      <div class="drawer-head mono">
+        <span id="drawer-index">(01)</span>
+        <span id="drawer-category"></span>
+        <button class="drawer-close mono" type="button" data-close>Fermer ✕</button>
       </div>
-
-      <div class="footer-bottom">
-        <span>© 2026 Noah BERTRAND — Tous droits réservés.</span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ==========================================
-       MODALE DE DÉTAIL PROJET (DEEP DIVE & LIGHTBOX)
-       ========================================== -->
-  <div class="modal-backdrop" id="project-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-card">
-      <div class="modal-header">
-        <div class="modal-title-group">
-          <h3 id="modal-title">Titre du Projet</h3>
-          <p id="modal-subtitle">Sous-titre / Catégorie</p>
-        </div>
-        <button class="modal-close-btn" id="modal-close-btn" aria-label="Fermer la modal">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-
-      <div class="modal-scrollable-body">
-        <!-- Diaporama d'images -->
+      <div class="drawer-scroll" data-lenis-prevent>
         <div>
-          <div class="modal-slider-box" id="modal-slider-box" role="button" tabindex="0"
-            title="Cliquer pour afficher en plein écran" aria-label="Afficher les captures en plein écran">
-            <button class="slider-nav-btn slider-prev" id="modal-slider-prev" aria-label="Image précédente">
-              <i class="fa-solid fa-chevron-left"></i>
-            </button>
-            <img src="" alt="Capture du projet" class="modal-slide-img" id="modal-slide-img">
-            <button class="slider-nav-btn slider-next" id="modal-slider-next" aria-label="Image suivante">
-              <i class="fa-solid fa-chevron-right"></i>
-            </button>
-            <span class="slider-counter" id="modal-slider-counter">1 / 1</span>
-            <div class="modal-slider-zoom-hint">
-              <i class="fa-solid fa-expand"></i>
-              <span>Plein écran</span>
-            </div>
-          </div>
-          <div class="modal-slider-dots" id="modal-slider-dots"></div>
+          <h3 class="drawer-title" id="drawer-title"></h3>
+          <p class="drawer-sub mono" id="drawer-subtitle"></p>
+        </div>
+        <dl class="drawer-meta" id="drawer-meta"></dl>
+
+        <div class="gallery">
+          <button class="gallery-main" id="gallery-main" type="button" aria-label="Agrandir la capture">
+            <img id="gallery-img" src="data:," alt="">
+            <span class="gallery-count mono" id="gallery-count"></span>
+            <span class="gallery-zoom mono">Agrandir ⤢</span>
+          </button>
+          <div class="gallery-thumbs" id="gallery-thumbs"></div>
         </div>
 
-        <!-- Description complète -->
-        <div>
-          <h4 class="modal-subhead"><i class="fa-solid fa-circle-info"></i> Présentation du projet</h4>
-          <p id="modal-desc" style="color: var(--text-secondary); line-height: 1.7;"></p>
-        </div>
+        <p class="drawer-desc" id="drawer-desc"></p>
 
-        <!-- Grille détails : Fonctionnalités & Défis -->
-        <div class="modal-details-grid">
+        <div class="drawer-cols">
           <div>
-            <h4 class="modal-subhead"><i class="fa-solid fa-list-check"></i> Fonctionnalités clés</h4>
-            <ul class="modal-feature-list" id="modal-features-list"></ul>
+            <h4 class="mono">Fonctionnalités</h4>
+            <ul class="drawer-list" id="drawer-features"></ul>
           </div>
           <div>
-            <h4 class="modal-subhead"><i class="fa-solid fa-gears"></i> Défis techniques résolus</h4>
-            <ul class="modal-feature-list" id="modal-challenges-list"></ul>
+            <h4 class="mono">Défis techniques</h4>
+            <ul class="drawer-list" id="drawer-challenges"></ul>
           </div>
         </div>
 
-        <!-- Technologies -->
         <div>
-          <h4 class="modal-subhead"><i class="fa-solid fa-tags"></i> Technologies employées</h4>
-          <div class="project-tags-list" id="modal-tags-wrap"></div>
+          <h4 class="mono">Stack</h4>
+          <ul class="tags" id="drawer-tags"></ul>
         </div>
-      </div>
 
-      <div class="modal-footer">
-        <div id="modal-actions-wrap" style="display: flex; gap: 0.75rem; flex-wrap: wrap;"></div>
-        <button class="btn btn-sm btn-secondary" id="modal-footer-close-btn">
-          Fermer
-        </button>
+        <p class="drawer-note" id="drawer-note" hidden></p>
+        <div class="drawer-actions" id="drawer-actions"></div>
       </div>
     </div>
   </div>
 
-  <!-- ==========================================
-       SYSTÈME DE VISUALISATION D'IMAGES & LIGHTBOX (SLIDER)
-       ========================================== -->
-  <div class="image-lightbox" id="image-lightbox" role="dialog" aria-modal="true" aria-hidden="true">
-    <div class="lightbox-overlay" id="lightbox-overlay"></div>
-    <div class="lightbox-container">
-      <!-- Barre d'outils supérieure -->
-      <div class="lightbox-header">
-        <div class="lightbox-info">
-          <span class="lightbox-title" id="lightbox-title">Titre du Projet</span>
-          <span class="lightbox-counter" id="lightbox-counter">1 / 1</span>
-        </div>
-        <div class="lightbox-actions">
-          <button class="lightbox-btn" id="lightbox-fullscreen-btn" aria-label="Plein écran navigateur"
-            title="Plein écran (F)">
-            <i class="fa-solid fa-expand" id="lightbox-fs-icon"></i>
-          </button>
-          <button class="lightbox-btn lightbox-close-btn" id="lightbox-close-btn" aria-label="Fermer"
-            title="Fermer (Échap)">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
-        </div>
-      </div>
-
-      <!-- Scène centrale avec image et flèches de navigation -->
-      <div class="lightbox-stage">
-        <button class="lightbox-nav-btn lightbox-prev" id="lightbox-prev" aria-label="Image précédente"
-          title="Précédent (Flèche gauche)">
-          <i class="fa-solid fa-chevron-left"></i>
-        </button>
-        <div class="lightbox-img-wrap" id="lightbox-img-wrap">
-          <img src="" alt="" class="lightbox-img" id="lightbox-img">
-        </div>
-        <button class="lightbox-nav-btn lightbox-next" id="lightbox-next" aria-label="Image suivante"
-          title="Suivant (Flèche droite)">
-          <i class="fa-solid fa-chevron-right"></i>
-        </button>
-      </div>
-
-      <!-- Barre inférieure avec bande de miniatures (thumbnails) -->
-      <div class="lightbox-footer">
-        <div class="lightbox-thumbnails-track" id="lightbox-thumbnails-track"></div>
+  <!-- Visionneuse plein écran -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true"
+    aria-label="Visionneuse de captures">
+    <div class="lightbox-head mono">
+      <span id="lightbox-title"></span>
+      <span id="lightbox-counter"></span>
+      <div class="lightbox-tools">
+        <button type="button" id="lightbox-fs" aria-label="Plein écran (F)">⤢</button>
+        <button type="button" id="lightbox-close" aria-label="Fermer (Échap)">✕</button>
       </div>
     </div>
+    <div class="lightbox-stage" id="lightbox-stage">
+      <button class="lb-nav lb-prev" type="button" id="lightbox-prev" aria-label="Image précédente">←</button>
+      <img id="lightbox-img" src="data:," alt="">
+      <button class="lb-nav lb-next" type="button" id="lightbox-next" aria-label="Image suivante">→</button>
+    </div>
+    <div class="lightbox-thumbs" id="lightbox-thumbs"></div>
   </div>
 
-  <!-- Fichiers JavaScript -->
-  <script src="assets/js/projects-data.js"></script>
-  <script src="assets/js/main.js"></script>
+  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Filet de sécurité : ne jamais rester bloqué sur le préchargement -->
+  <script>
+    setTimeout(function () {
+      if (window.__appReady) return;
+      var p = document.getElementById('preloader');
+      if (p) p.remove();
+      document.body.classList.remove('is-loading');
+    }, 6000);
+  </script>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script defer src="assets/js/projects-data.js"></script>
+  <script defer src="assets/js/app.js"></script>
+  <script type="module" src="assets/js/preloader-3d.js"></script>
+  <script type="module" src="assets/js/hero-3d.js"></script>
+  <script type="module" src="assets/js/lotus-3d.js"></script>
 </body>
 
 </html>

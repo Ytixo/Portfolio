@@ -1,0 +1,12 @@
+# Local working notes, dev script & design inspiration
+Inspi/
+consignes.md
+dev.sh
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.vscode/
+.idea/
