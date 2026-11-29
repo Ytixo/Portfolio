@@ -22,22 +22,10 @@ function signalReady(ok) {
   window.dispatchEvent(new Event('lotus:3d-ready'));
 }
 
-function nextFrame() {
-  return new Promise((resolve) => {
-    if (document.hidden) {
-      setTimeout(resolve, 16);
-      return;
-    }
-    let done = false;
-    const finish = () => {
-      if (done) return;
-      done = true;
-      resolve();
-    };
-    requestAnimationFrame(() => setTimeout(finish, 0));
-    setTimeout(finish, 100);
-  });
-}
+const nextFrame = () =>
+  typeof window.nextFrame === 'function'
+    ? window.nextFrame()
+    : new Promise((resolve) => setTimeout(resolve, 16));
 
 function webglAvailable() {
   if (typeof window.hasWebGL === 'function') return window.hasWebGL();
