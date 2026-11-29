@@ -5,18 +5,19 @@
  *   (liseré argenté côté soleil, dessous rose barbe-à-papa, brume lointaine).
  * - Soleil : halo + rayons volumétriques dont l'intensité suit le chargement.
  * - Sortie : la caméra fonce à travers les nuages (FOV qui s'ouvre, traînées
- *   de lumière, voile nacré), piloté par window.__preloaderFlight.v (GSAP).
+ *   de lumière, voile nacré), piloté par window.NB.preloaderFlight.v (GSAP).
  * Repli : les SVG du preloader restent affichés si WebGL est absent.
  * ==============================================================================
  */
 import * as THREE from 'three';
 
+const NB = (window.NB = window.NB || {});
 const pre = document.getElementById('preloader');
 const canvas = document.getElementById('preloader-canvas');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function signal(ok) {
-  window.__preloader3dReady = ok;
+  NB.preloader3dReady = ok;
   window.dispatchEvent(new CustomEvent('preloader:3d', { detail: { ok } }));
 }
 
@@ -469,8 +470,8 @@ function init() {
     const dt = Math.min(clock.getDelta(), 0.05);
     time += dt;
 
-    const fv = window.__preloaderFlight ? window.__preloaderFlight.v : 0;
-    const progress = window.__preloaderProgress || 0;
+    const fv = NB.preloaderFlight ? NB.preloaderFlight.v : 0;
+    const progress = NB.preloaderProgress || 0;
     sunLevel += (progress - sunLevel) * 0.06;
     mouse.x += (mouse.tx - mouse.x) * 0.05;
     mouse.y += (mouse.ty - mouse.y) * 0.05;
@@ -518,7 +519,7 @@ function init() {
 
   // Premier rendu puis affichage WebGL (sauf si la sortie a déjà commencé)
   renderer.render(scene, camera);
-  if (window.__preloaderFlight && window.__preloaderFlight.started) {
+  if (NB.preloaderFlight && NB.preloaderFlight.started) {
     dispose();
     signal(false);
     return;

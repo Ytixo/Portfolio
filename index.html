@@ -16,6 +16,7 @@
 
   <script>
     (function () {
+      window.NB = window.NB || {};
       var docEl = document.documentElement;
       docEl.classList.add('js');
       var skip = false;
@@ -817,7 +818,7 @@
   <!-- Filet de sécurité : ne jamais rester bloqué sur le préchargement -->
   <script>
     setTimeout(function () {
-      if (window.__appReady) return;
+      if (window.NB && window.NB.appReady) return;
       var p = document.getElementById('preloader');
       if (p) p.remove();
       document.body.classList.remove('is-loading');

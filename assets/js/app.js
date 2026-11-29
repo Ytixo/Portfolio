@@ -8,6 +8,8 @@
 (() => {
   'use strict';
 
+  const NB = (window.NB = window.NB || {});
+
   /* ---------- Utilitaires ---------- */
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
@@ -83,33 +85,17 @@
     }
   }
 
-  const IMAGE_DIMENSIONS = {
-    'assets/img/Mocapia1.webp': [2521, 1348],
-    'assets/img/Mocapia2.webp': [2519, 1350],
-    'assets/img/Mocapia3.webp': [2510, 1332],
-    'assets/img/Mocapia4.webp': [2501, 1334],
-    'assets/img/Mocapia5.webp': [2504, 1330],
-    'assets/img/idia_tech.webp': [224, 224],
-    'assets/img/homelab.webp': [1536, 1024],
-    'assets/img/infra_schema.svg': [800, 450],
-    'assets/img/particule_1.png': [798, 596],
-    'assets/img/particule_2.png': [792, 602],
-    'assets/img/particule_3.png': [797, 601],
-    'assets/img/f7_1.png': [1178, 960],
-    'assets/img/f7_2.png': [1182, 970],
-    'assets/img/f7_3.png': [1182, 965],
-    'assets/img/f7_4.png': [1172, 965],
-    'assets/img/chess_1.png': [1277, 1012],
-    'assets/img/chess_2.png': [1282, 1032]
-  };
+  function getImageDims(src) {
+    return typeof IMAGE_DIMENSIONS !== 'undefined' ? IMAGE_DIMENSIONS[src] : null;
+  }
 
   function imgDimsAttrs(src) {
-    const d = IMAGE_DIMENSIONS[src];
+    const d = getImageDims(src);
     return d ? ` width="${d[0]}" height="${d[1]}"` : '';
   }
 
   function applyImgDims(img, src) {
-    const d = IMAGE_DIMENSIONS[src];
+    const d = getImageDims(src);
     if (d) {
       img.setAttribute('width', String(d[0]));
       img.setAttribute('height', String(d[1]));
@@ -253,15 +239,15 @@
     const finishJump = () => {
       clearTimeout(jumpTimer);
       jumpTimer = null;
-      if (!window.__anchorJumping) return;
-      window.__anchorJumping = false;
+      if (!NB.anchorJumping) return;
+      NB.anchorJumping = false;
       document.documentElement.classList.remove('is-jumping');
       window.dispatchEvent(new Event('anchor:done'));
     };
 
     if (skippingManifesto) {
       clearTimeout(jumpTimer);
-      window.__anchorJumping = true;
+      NB.anchorJumping = true;
       document.documentElement.classList.add('is-jumping');
     }
 
@@ -427,7 +413,7 @@
       return;
     }
     const openNow = () => openDrawer(slug, { trigger: findCardTrigger(slug), pushHistory: false });
-    if (window.__appReadyFired) openNow();
+    if (NB.appReadyFired) openNow();
     else window.addEventListener('app:ready', openNow, { once: true });
   }
 
@@ -883,14 +869,14 @@
     const manifestoSection = $('#apropos');
     const progressBar = $('#manifesto-progress-bar');
     if (manifestoSection) {
-      window.__manifestoProgress = 0;
+      NB.manifestoProgress = 0;
       ScrollTrigger.create({
         trigger: manifestoSection,
         start: 'top 85%',
         end: 'bottom 25%',
         scrub: true,
         onUpdate: (self) => {
-          window.__manifestoProgress = self.progress;
+          NB.manifestoProgress = self.progress;
           if (progressBar) progressBar.style.transform = `scaleX(${self.progress})`;
         }
       });
@@ -1007,8 +993,8 @@
   }
 
   function revealPage(instant = false) {
-    if (window.__appReadyFired) return;
-    window.__appReadyFired = true;
+    if (NB.appReadyFired) return;
+    NB.appReadyFired = true;
     window.dispatchEvent(new CustomEvent('app:ready', { detail: { instant } }));
   }
 
@@ -1021,8 +1007,8 @@
   }
 
   function notifyPreloaderDone(instant = false) {
-    if (window.__preloaderDone) return;
-    window.__preloaderDone = true;
+    if (NB.preloaderDone) return;
+    NB.preloaderDone = true;
     window.dispatchEvent(new CustomEvent('preloader:done', { detail: { instant } }));
   }
 
@@ -1048,8 +1034,8 @@
     ]);
     const counter = { v: 0 };
     // État partagé avec preloader-3d.js (traversée des nuages pilotée par GSAP)
-    const flight = (window.__preloaderFlight = { v: 0, started: false });
-    window.__preloaderProgress = 0;
+    const flight = (NB.preloaderFlight = { v: 0, started: false });
+    NB.preloaderProgress = 0;
 
     const useWebGL = typeof window.hasWebGL === 'function' ? window.hasWebGL() : false;
     const use3DPreloader = useWebGL;
@@ -1060,7 +1046,7 @@
       import('./preloader-3d.js').catch((err) => {
         console.error('[Portfolio] Échec du chargement de preloader-3d.js (Three.js / importmap) :', err);
         pre.classList.add('preloader--fallback');
-        window.__preloader3dReady = false;
+        NB.preloader3dReady = false;
         window.dispatchEvent(new Event('preloader:3d'));
       });
     }
@@ -1068,7 +1054,7 @@
     const glReady = !use3DPreloader
       ? Promise.resolve()
       : new Promise((resolve) => {
-          if (typeof window.__preloader3dReady === 'boolean') return resolve();
+          if (typeof NB.preloader3dReady === 'boolean') return resolve();
           window.addEventListener('preloader:3d', () => resolve(), { once: true });
           setTimeout(resolve, 2400);
         });
@@ -1137,7 +1123,7 @@
       duration: 1.45,
       ease: 'power2.inOut',
       onUpdate: () => {
-        window.__preloaderProgress = counter.v / 100;
+        NB.preloaderProgress = counter.v / 100;
         if (countEl) countEl.textContent = `${pad(Math.round(counter.v))}%`;
         if (barEl) barEl.style.width = `${counter.v}%`;
       },
@@ -1211,7 +1197,7 @@
         heroTimer = setTimeout(loadHero, 450);
       };
       if (introWillPlay) {
-        if (typeof window.__preloader3dReady === 'boolean') {
+        if (typeof NB.preloader3dReady === 'boolean') {
           onPreloader3dReady();
         } else {
           window.addEventListener('preloader:3d', onPreloader3dReady, { once: true });
@@ -1255,7 +1241,7 @@
       if (introWillPlay) {
         window.addEventListener('preloader:exit', onIntroExit, { once: true });
         window.addEventListener('preloader:done', onIntroDone, { once: true });
-      } else if (window.__preloaderDone) {
+      } else if (NB.preloaderDone) {
         onIntroDone();
       } else {
         window.addEventListener('preloader:done', onIntroDone, { once: true });
@@ -1290,7 +1276,7 @@
       const introWillPlay = Boolean($('#preloader') && !shouldSkipPreloader());
       runPreloader();
       init3DScenes({ introWillPlay });
-      window.__appReady = true;
+      NB.appReady = true;
       document.documentElement.classList.add('app-ready');
 
       if (hasGSAP) {

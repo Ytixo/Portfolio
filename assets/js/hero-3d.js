@@ -397,8 +397,9 @@ function init() {
     }, { passive: true });
   }
 
+  const NB = (window.NB = window.NB || {});
   const intro = { v: reduceMotion ? 1 : 0, target: reduceMotion ? 1 : 0 };
-  let introEnded = Boolean(window.__appReadyFired || reduceMotion);
+  let introEnded = Boolean(NB.appReadyFired || reduceMotion);
   let firstFrameDone = false;
   let visible = true;
   let rafId = 0;
@@ -417,7 +418,7 @@ function init() {
     revealCanvasIfReady();
     if (!reduceMotion) startLoop();
   };
-  if (window.__appReadyFired) startIntro();
+  if (NB.appReadyFired) startIntro();
   else window.addEventListener('app:ready', startIntro, { once: true });
   setTimeout(startIntro, 7000);
 

@@ -423,8 +423,9 @@ function createSparkles(count) {
 
 /* ------------------------------------------------------------------ */
 function getSectionProgress() {
-  if (typeof window.__manifestoProgress === 'number') {
-    return THREE.MathUtils.clamp(window.__manifestoProgress, 0, 1);
+  const nb = window.NB;
+  if (nb && typeof nb.manifestoProgress === 'number') {
+    return THREE.MathUtils.clamp(nb.manifestoProgress, 0, 1);
   }
   if (!section) return 0.5;
   const r = section.getBoundingClientRect();
@@ -665,7 +666,7 @@ async function init() {
   function renderFrame() {
     const dt = Math.min(clock.getDelta(), 0.05);
 
-    if (!window.__anchorJumping) {
+    if (!(window.NB && window.NB.anchorJumping)) {
       if (!reduceMotion) time += dt;
 
       const target = reduceMotion ? 0.5 : getSectionProgress();

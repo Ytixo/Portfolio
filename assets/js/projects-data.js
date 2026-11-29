@@ -17,6 +17,26 @@ const PROFILE_DATA = {
   cvPath: "assets/docs/BERTRAND_Noah_CV.pdf"
 };
 
+const IMAGE_DIMENSIONS = {
+  'assets/img/Mocapia1.webp': [2521, 1348],
+  'assets/img/Mocapia2.webp': [2519, 1350],
+  'assets/img/Mocapia3.webp': [2510, 1332],
+  'assets/img/Mocapia4.webp': [2501, 1334],
+  'assets/img/Mocapia5.webp': [2504, 1330],
+  'assets/img/idia_tech.webp': [224, 224],
+  'assets/img/homelab.webp': [1536, 1024],
+  'assets/img/infra_schema.svg': [800, 450],
+  'assets/img/particule_1.png': [798, 596],
+  'assets/img/particule_2.png': [792, 602],
+  'assets/img/particule_3.png': [797, 601],
+  'assets/img/f7_1.png': [1178, 960],
+  'assets/img/f7_2.png': [1182, 970],
+  'assets/img/f7_3.png': [1182, 965],
+  'assets/img/f7_4.png': [1172, 965],
+  'assets/img/chess_1.png': [1277, 1012],
+  'assets/img/chess_2.png': [1282, 1032]
+};
+
 const PROJECTS_DATA = [
   {
     id: "mocapia",
