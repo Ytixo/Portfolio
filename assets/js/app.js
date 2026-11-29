@@ -1018,6 +1018,23 @@
     notifyPreloaderDone(instant);
   }
 
+  function nextFrame() {
+    return new Promise((resolve) => {
+      if (document.hidden) {
+        setTimeout(resolve, 16);
+        return;
+      }
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        resolve();
+      };
+      requestAnimationFrame(() => setTimeout(finish, 0));
+      setTimeout(finish, 100);
+    });
+  }
+
   function runPreloader() {
     const pre = $('#preloader');
     if (!pre || shouldSkipPreloader()) {
@@ -1028,10 +1045,6 @@
 
     const countEl = $('#preloader-count');
     const barEl = $('#preloader-bar');
-    const fontsReady = Promise.race([
-      document.fonts ? document.fonts.ready : Promise.resolve(),
-      new Promise((r) => setTimeout(r, 2500))
-    ]);
     const counter = { v: 0 };
     // État partagé avec preloader-3d.js (traversée des nuages pilotée par GSAP)
     const flight = (NB.preloaderFlight = { v: 0, started: false });
@@ -1039,6 +1052,8 @@
 
     const useWebGL = typeof window.hasWebGL === 'function' ? window.hasWebGL() : false;
     const use3DPreloader = useWebGL;
+    const hasHero = useWebGL && Boolean($('#hero-canvas'));
+    const hasLotus = useWebGL && Boolean($('#apropos') && $('#lotus-canvas'));
 
     if (!use3DPreloader) {
       pre.classList.add('preloader--fallback');
@@ -1051,17 +1066,47 @@
       });
     }
 
-    const glReady = !use3DPreloader
-      ? Promise.resolve()
-      : new Promise((resolve) => {
-          if (typeof NB.preloader3dReady === 'boolean') return resolve();
-          window.addEventListener('preloader:3d', () => resolve(), { once: true });
-          setTimeout(resolve, 2400);
-        });
+    const state = {
+      fonts: false,
+      pre3d: !use3DPreloader,
+      hero: !hasHero,
+      lotus: !hasLotus
+    };
+    const isAllReady = () => state.fonts && state.pre3d && state.hero && state.lotus;
+
+    Promise.race([
+      document.fonts ? document.fonts.ready : Promise.resolve(),
+      new Promise((r) => setTimeout(r, 2500))
+    ]).then(() => {
+      state.fonts = true;
+    });
+
+    const onPreloader3d = () => { state.pre3d = true; };
+    const onHeroReady = () => { state.hero = true; };
+    const onLotusReady = () => { state.lotus = true; };
+
+    let glFallbackTimer = null;
+    if (use3DPreloader) {
+      if (typeof NB.preloader3dReady === 'boolean') state.pre3d = true;
+      else {
+        window.addEventListener('preloader:3d', onPreloader3d, { once: true });
+        glFallbackTimer = setTimeout(onPreloader3d, 2400);
+      }
+    }
+    if (hasHero) {
+      if (typeof NB.hero3dReady === 'boolean') state.hero = true;
+      else window.addEventListener('hero:3d-ready', onHeroReady, { once: true });
+    }
+    if (hasLotus) {
+      if (typeof NB.lotus3dReady === 'boolean') state.lotus = true;
+      else window.addEventListener('lotus:3d-ready', onLotusReady, { once: true });
+    }
 
     let finished = false;
-    let counterTween = null;
+    let exitStarted = false;
+    let timedOut = false;
     let exitTl = null;
+    let extraWaitTimer = null;
     let safetyTimer = null;
     let swallowTimer = null;
 
@@ -1076,16 +1121,21 @@
     const cleanupSkip = () => {
       pre.removeEventListener('pointerdown', onPointerSkip);
       document.removeEventListener('keydown', onKeySkip, true);
+      window.removeEventListener('preloader:3d', onPreloader3d);
+      window.removeEventListener('hero:3d-ready', onHeroReady);
+      window.removeEventListener('lotus:3d-ready', onLotusReady);
+      clearTimeout(glFallbackTimer);
+      clearTimeout(extraWaitTimer);
       clearTimeout(safetyTimer);
     };
 
     const finishPreloader = ({ instant = false } = {}) => {
       if (finished) return;
       finished = true;
+      gsap.ticker.remove(tickCounter);
       cleanupSkip();
       markIntroSeen();
       flight.started = true;
-      if (counterTween) { counterTween.kill(); counterTween = null; }
       if (exitTl) { exitTl.kill(); exitTl = null; }
       pre.remove();
       window.dispatchEvent(new Event('preloader:stop'));
@@ -1094,6 +1144,43 @@
       revealPage(instant);
       unlockScroll();
       notifyPreloaderDone(instant);
+    };
+
+    const startExitFlight = () => {
+      if (finished || exitStarted) return;
+      exitStarted = true;
+      gsap.ticker.remove(tickCounter);
+      clearTimeout(extraWaitTimer);
+      extraWaitTimer = null;
+      clearTimeout(safetyTimer);
+      safetyTimer = setTimeout(() => finishPreloader({ instant: true }), 4000);
+      flight.started = true;
+      window.dispatchEvent(new Event('preloader:exit'));
+      exitTl = gsap.timeline({
+        onComplete: () => finishPreloader({ instant: false })
+      })
+        .to('.preloader-center', { y: -14, scale: 1.04, autoAlpha: 0, duration: 0.6, ease: 'power3.out' }, 0);
+
+      if (pre.classList.contains('preloader--3d')) {
+        gsap.set('#preloader-canvas', { transition: 'none' });
+        exitTl.to(flight, { v: 1, duration: 1.9, ease: 'power2.inOut' }, 0.05)
+          .to('.preloader-sky', { opacity: 0, duration: 0.9, ease: 'sine.inOut' }, 1.05)
+          .add(() => {
+            if (!finished) revealPage(false);
+          }, 1.25)
+          .to('#preloader-canvas', { opacity: 0, duration: 1.0, ease: 'sine.inOut' }, 1.25);
+      } else {
+        if (pre.classList.contains('preloader--fallback')) {
+          gsap.set('.preloader-cloud', { transition: 'none' });
+          exitTl.to('.preloader-cloud--left', { xPercent: -65, scale: 1.24, opacity: 0, duration: 1.35, ease: 'power2.inOut' }, 0.05)
+            .to('.preloader-cloud--right', { xPercent: 65, scale: 1.24, opacity: 0, duration: 1.35, ease: 'power2.inOut' }, 0.05)
+            .to('.preloader-cloud--bottom', { yPercent: 55, scale: 1.16, opacity: 0, duration: 1.3, ease: 'power2.inOut' }, 0.08);
+        }
+        exitTl.to('.preloader-sky', { opacity: 0, duration: 1.1, ease: 'sine.inOut' }, 0.3)
+          .add(() => {
+            if (!finished) revealPage(false);
+          }, 0.45);
+      }
     };
 
     const onPointerSkip = (e) => {
@@ -1116,50 +1203,62 @@
 
     pre.addEventListener('pointerdown', onPointerSkip);
     document.addEventListener('keydown', onKeySkip, true);
-    safetyTimer = setTimeout(() => finishPreloader({ instant: true }), 7000);
+    safetyTimer = setTimeout(() => finishPreloader({ instant: true }), 9500);
 
-    counterTween = gsap.to(counter, {
-      v: 100,
-      duration: 1.45,
-      ease: 'power2.inOut',
-      onUpdate: () => {
-        NB.preloaderProgress = counter.v / 100;
-        if (countEl) countEl.textContent = `${pad(Math.round(counter.v))}%`;
-        if (barEl) barEl.style.width = `${counter.v}%`;
-      },
-      onComplete: () => {
-        Promise.all([fontsReady, glReady]).then(() => {
-          if (finished) return;
-          flight.started = true;
-          window.dispatchEvent(new Event('preloader:exit'));
-          exitTl = gsap.timeline({
-            onComplete: () => finishPreloader({ instant: false })
-          })
-            .to('.preloader-center', { y: -14, scale: 1.04, autoAlpha: 0, duration: 0.6, ease: 'power3.out' }, 0);
+    const MIN_COUNTER_MS = 1450;
+    const MAX_EXTRA_WAIT_MS = 3000;
+    const startTime = performance.now();
+    let lastTick = startTime;
 
-          if (pre.classList.contains('preloader--3d')) {
-            gsap.set('#preloader-canvas', { transition: 'none' });
-            exitTl.to(flight, { v: 1, duration: 1.9, ease: 'power2.inOut' }, 0.05)
-              .to('.preloader-sky', { opacity: 0, duration: 0.9, ease: 'sine.inOut' }, 1.05)
-              .add(() => {
-                if (!finished) revealPage(false);
-              }, 1.25)
-              .to('#preloader-canvas', { opacity: 0, duration: 1.0, ease: 'sine.inOut' }, 1.25);
-          } else {
-            if (pre.classList.contains('preloader--fallback')) {
-              gsap.set('.preloader-cloud', { transition: 'none' });
-              exitTl.to('.preloader-cloud--left', { xPercent: -65, scale: 1.24, opacity: 0, duration: 1.35, ease: 'power2.inOut' }, 0.05)
-                .to('.preloader-cloud--right', { xPercent: 65, scale: 1.24, opacity: 0, duration: 1.35, ease: 'power2.inOut' }, 0.05)
-                .to('.preloader-cloud--bottom', { yPercent: 55, scale: 1.16, opacity: 0, duration: 1.3, ease: 'power2.inOut' }, 0.08);
-            }
-            exitTl.to('.preloader-sky', { opacity: 0, duration: 1.1, ease: 'sine.inOut' }, 0.3)
-              .add(() => {
-                if (!finished) revealPage(false);
-              }, 0.45);
-          }
-        });
+    function tickCounter() {
+      if (finished || exitStarted) return;
+      const now = performance.now();
+      const dt = Math.min(Math.max((now - lastTick) / 1000, 0), 0.05);
+      lastTick = now;
+      const elapsed = now - startTime;
+      const ready = isAllReady();
+
+      if (!ready && !timedOut && elapsed >= MIN_COUNTER_MS && !extraWaitTimer) {
+        extraWaitTimer = setTimeout(() => {
+          timedOut = true;
+        }, MAX_EXTRA_WAIT_MS);
       }
-    });
+
+      const canComplete = ready || timedOut;
+      let targetPct;
+      if (canComplete && elapsed >= MIN_COUNTER_MS) {
+        targetPct = 100;
+      } else if (canComplete) {
+        targetPct = Math.min(99, (elapsed / MIN_COUNTER_MS) * 100);
+      } else {
+        const milestoneCap =
+          15 +
+          (state.pre3d ? 20 : 0) +
+          (state.fonts ? 15 : 0) +
+          (state.hero ? 20 : 0) +
+          (state.lotus ? 20 : 0);
+        const ceiling = Math.min(90, milestoneCap + 20);
+        targetPct = Math.min(ceiling, (elapsed / MIN_COUNTER_MS) * 90);
+      }
+
+      const k = canComplete && elapsed >= MIN_COUNTER_MS ? 20 : 8;
+      const nextVal = counter.v + (targetPct - counter.v) * (1 - Math.exp(-k * dt));
+      counter.v = Math.max(counter.v, canComplete ? nextVal : Math.min(90, nextVal));
+
+      NB.preloaderProgress = counter.v / 100;
+      if (countEl) countEl.textContent = `${pad(Math.round(counter.v))}%`;
+      if (barEl) barEl.style.width = `${counter.v}%`;
+
+      if (canComplete && elapsed >= MIN_COUNTER_MS && counter.v >= 99.0) {
+        counter.v = 100;
+        NB.preloaderProgress = 1;
+        if (countEl) countEl.textContent = '100%';
+        if (barEl) barEl.style.width = '100%';
+        startExitFlight();
+      }
+    }
+
+    gsap.ticker.add(tickCounter);
   }
 
   function init3DScenes({ introWillPlay = false } = {}) {
@@ -1172,80 +1271,95 @@
       document.documentElement.classList.add('no-webgl');
       if (heroCanvas) heroCanvas.style.display = 'none';
       if (lotusCanvas) lotusCanvas.style.display = 'none';
+      NB.hero3dReady = false;
+      NB.lotus3dReady = false;
+      window.dispatchEvent(new Event('hero:3d-ready'));
+      window.dispatchEvent(new Event('lotus:3d-ready'));
       return;
     }
 
-    if (heroCanvas) {
-      let heroLoaded = false;
-      let heroTimer = null;
-      const loadHero = () => {
-        if (heroLoaded) return;
-        heroLoaded = true;
-        clearTimeout(heroTimer);
-        window.removeEventListener('preloader:3d', onPreloader3dReady);
-        window.removeEventListener('app:ready', loadHero);
-        import('./hero-3d.js').catch((err) => {
-          console.error('[Portfolio] Échec du chargement de hero-3d.js (Three.js / importmap) :', err);
-          document.documentElement.classList.add('no-webgl');
-          heroCanvas.style.display = 'none';
-        });
-      };
-      const onPreloader3dReady = () => {
-        if (heroLoaded) return;
-        clearTimeout(heroTimer);
-        // Lancer la préparation du hero en milieu de compteur (ni au début, ni à la sortie)
-        heroTimer = setTimeout(loadHero, 450);
-      };
-      if (introWillPlay) {
-        if (typeof NB.preloader3dReady === 'boolean') {
-          onPreloader3dReady();
-        } else {
-          window.addEventListener('preloader:3d', onPreloader3dReady, { once: true });
-          heroTimer = setTimeout(loadHero, 550);
-        }
-        window.addEventListener('app:ready', loadHero, { once: true });
-      } else if (typeof window.requestIdleCallback === 'function') {
-        window.requestIdleCallback(loadHero);
-      } else {
-        setTimeout(loadHero, 60);
+    const waitUntilNotFlying = () => {
+      if (!(NB.preloaderFlight && NB.preloaderFlight.started && !NB.preloaderDone)) {
+        return Promise.resolve();
       }
-    }
+      return new Promise((resolve) => {
+        window.addEventListener('preloader:done', () => resolve(), { once: true });
+      });
+    };
 
-    if (apropos && lotusCanvas) {
-      let lotusScheduled = false;
-      const loadLotus = () => {
-        import('./lotus-3d.js').catch((err) => {
-          console.error('[Portfolio] Échec du chargement de lotus-3d.js (Three.js / importmap) :', err);
-          lotusCanvas.style.display = 'none';
-        });
-      };
-      const scheduleLotus = (timeoutMs = 300) => {
-        if (lotusScheduled) return;
-        lotusScheduled = true;
-        window.removeEventListener('preloader:exit', onIntroExit);
-        window.removeEventListener('preloader:done', onIntroDone);
-        if (typeof window.requestIdleCallback === 'function') {
-          window.requestIdleCallback(loadLotus, { timeout: timeoutMs });
-        } else {
-          setTimeout(loadLotus, Math.min(timeoutMs, 120));
-        }
-      };
-      const onIntroExit = () => {
-        // Fin d'intro : l'écran est encore couvert par les nuages → préparer le lotus hors défilement
-        scheduleLotus(250);
-      };
-      const onIntroDone = () => {
-        // Intro sautée ou déjà terminée → préparer en idle rapidement avant tout défilement
-        scheduleLotus(500);
-      };
-      if (introWillPlay) {
-        window.addEventListener('preloader:exit', onIntroExit, { once: true });
-        window.addEventListener('preloader:done', onIntroDone, { once: true });
-      } else if (NB.preloaderDone) {
-        onIntroDone();
-      } else {
-        window.addEventListener('preloader:done', onIntroDone, { once: true });
+    const waitForHeroReady = () => {
+      if (typeof NB.hero3dReady === 'boolean') return Promise.resolve();
+      return new Promise((resolve) => {
+        const done = () => {
+          clearTimeout(t);
+          window.removeEventListener('hero:3d-ready', done);
+          resolve();
+        };
+        const t = setTimeout(done, 4000);
+        window.addEventListener('hero:3d-ready', done, { once: true });
+      });
+    };
+
+    const loadHero = async () => {
+      if (!heroCanvas) return;
+      await waitUntilNotFlying();
+      try {
+        await import('./hero-3d.js');
+      } catch (err) {
+        console.error('[Portfolio] Échec du chargement de hero-3d.js (Three.js / importmap) :', err);
+        document.documentElement.classList.add('no-webgl');
+        heroCanvas.style.display = 'none';
+        NB.hero3dReady = false;
+        window.dispatchEvent(new Event('hero:3d-ready'));
+        return;
       }
+      await waitForHeroReady();
+    };
+
+    const loadLotus = async () => {
+      if (!apropos || !lotusCanvas) return;
+      await waitUntilNotFlying();
+      try {
+        await import('./lotus-3d.js');
+      } catch (err) {
+        console.error('[Portfolio] Échec du chargement de lotus-3d.js (Three.js / importmap) :', err);
+        lotusCanvas.style.display = 'none';
+        NB.lotus3dReady = false;
+        window.dispatchEvent(new Event('lotus:3d-ready'));
+      }
+    };
+
+    const runStages = async () => {
+      if (introWillPlay) {
+        // Étape 0 : attendre le 1er rendu de l'intro (ou un passage immédiat au clic/clavier)
+        if (typeof NB.preloader3dReady !== 'boolean' && !NB.preloaderDone) {
+          await new Promise((resolve) => {
+            const done = () => {
+              clearTimeout(t);
+              window.removeEventListener('preloader:3d', done);
+              window.removeEventListener('preloader:skip', done);
+              window.removeEventListener('preloader:done', done);
+              resolve();
+            };
+            const t = setTimeout(done, 1200);
+            window.addEventListener('preloader:3d', done, { once: true });
+            window.addEventListener('preloader:skip', done, { once: true });
+            window.addEventListener('preloader:done', done, { once: true });
+          });
+        }
+        await nextFrame();
+      }
+      await loadHero();
+      await nextFrame();
+      await loadLotus();
+    };
+
+    if (introWillPlay) {
+      runStages();
+    } else if (typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(() => runStages(), { timeout: 120 });
+    } else {
+      setTimeout(() => runStages(), 0);
     }
   }
 

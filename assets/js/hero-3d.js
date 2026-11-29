@@ -12,6 +12,30 @@ import * as THREE from 'three';
 
 const canvas = document.getElementById('hero-canvas');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NB = (window.NB = window.NB || {});
+
+function signalReady(ok) {
+  if (typeof NB.hero3dReady === 'boolean') return;
+  NB.hero3dReady = ok;
+  window.dispatchEvent(new Event('hero:3d-ready'));
+}
+
+function nextFrame() {
+  return new Promise((resolve) => {
+    if (document.hidden) {
+      setTimeout(resolve, 16);
+      return;
+    }
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      resolve();
+    };
+    requestAnimationFrame(() => setTimeout(finish, 0));
+    setTimeout(finish, 100);
+  });
+}
 
 /* ------------------------------------------------------------------------------
  * RÉGLAGES
@@ -292,7 +316,7 @@ function makeCloudTexture({ shape, palette, blur, seed }) {
  * SCÈNE
  * ---------------------------------------------------------------------------- */
 
-function init() {
+async function init() {
   const small = window.matchMedia('(max-width: 900px)').matches;
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: 'high-performance' });
@@ -397,7 +421,6 @@ function init() {
     }, { passive: true });
   }
 
-  const NB = (window.NB = window.NB || {});
   const intro = { v: reduceMotion ? 1 : 0, target: reduceMotion ? 1 : 0 };
   let introEnded = Boolean(NB.appReadyFired || reduceMotion);
   let firstFrameDone = false;
@@ -420,7 +443,7 @@ function init() {
   };
   if (NB.appReadyFired) startIntro();
   else window.addEventListener('app:ready', startIntro, { once: true });
-  setTimeout(startIntro, 7000);
+  setTimeout(startIntro, 9500);
 
   function renderFrame() {
     const dt = Math.min(clock.getDelta(), 0.05);
@@ -484,13 +507,23 @@ function init() {
   }
 
   if (reduceMotion) {
+    resize();
     renderFrame();
     window.addEventListener('resize', renderFrame);
+    signalReady(true);
     return;
   }
 
-  // Pré-rendu d'une image pendant l'intro (compilation shaders/textures hors transition)
+  // Laisser une image avant le premier rendu invisible (compilation shaders/textures à taille réelle)
+  await nextFrame();
+  resize();
+  const gl = renderer.getContext();
+  const hasParallelCompile = Boolean(gl && gl.getExtension('KHR_parallel_shader_compile'));
+  if (hasParallelCompile && typeof renderer.compileAsync === 'function') {
+    await renderer.compileAsync(scene, camera);
+  }
   renderFrame();
+  signalReady(true);
 
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
@@ -507,12 +540,12 @@ function init() {
 }
 
 if (canvas && webglAvailable()) {
-  try {
-    init();
-  } catch (err) {
+  init().catch((err) => {
     console.warn('[hero-3d] WebGL indisponible, repli CSS.', err);
     document.documentElement.classList.add('no-webgl');
-  }
+    signalReady(false);
+  });
 } else {
   document.documentElement.classList.add('no-webgl');
+  signalReady(false);
 }

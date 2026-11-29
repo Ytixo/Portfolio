@@ -14,6 +14,30 @@ const canvas = document.getElementById('lotus-canvas');
 const section = document.getElementById('apropos');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const smooth = THREE.MathUtils.smoothstep; // smoothstep(x, min, max)
+const NB = (window.NB = window.NB || {});
+
+function signalReady(ok) {
+  if (typeof NB.lotus3dReady === 'boolean') return;
+  NB.lotus3dReady = ok;
+  window.dispatchEvent(new Event('lotus:3d-ready'));
+}
+
+function nextFrame() {
+  return new Promise((resolve) => {
+    if (document.hidden) {
+      setTimeout(resolve, 16);
+      return;
+    }
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      resolve();
+    };
+    requestAnimationFrame(() => setTimeout(finish, 0));
+    setTimeout(finish, 100);
+  });
+}
 
 function webglAvailable() {
   if (typeof window.hasWebGL === 'function') return window.hasWebGL();
@@ -744,8 +768,12 @@ async function init() {
     requestAnimationFrame(() => canvas.classList.add('is-ready'));
   }
 
+  // Laisser une image entre la construction et la compilation / premier rendu invisible à taille réelle
+  await nextFrame();
+  resize();
+
   // Pré-compilation asynchrone si KHR_parallel_shader_compile existe (Chromium),
-  // sinon premier rendu invisible (canvas opacity: 0) en idle hors scroll (Firefox/Safari)
+  // sinon premier rendu invisible (canvas opacity: 0) hors transition (Firefox/Safari)
   const gl = renderer.getContext();
   const hasParallelCompile = Boolean(gl && gl.getExtension('KHR_parallel_shader_compile'));
   if (hasParallelCompile && typeof renderer.compileAsync === 'function') {
@@ -754,6 +782,7 @@ async function init() {
 
   if (reduceMotion) {
     renderFrame();
+    signalReady(true);
     revealCanvas();
     onResize(renderFrame);
     return;
@@ -783,7 +812,7 @@ async function init() {
     }
   }
 
-  // Premier rendu invisible (canvas à opacity: 0) : force la compilation hors scroll puis fondu
+  // Premier rendu invisible (canvas à opacity: 0) : force la compilation hors transition puis fondu
   const secRect = section ? section.getBoundingClientRect() : null;
   const alreadyVisible = Boolean(secRect && secRect.top < window.innerHeight && secRect.bottom > 0);
   if (alreadyVisible && getSectionProgress() > 0.02) {
@@ -794,6 +823,7 @@ async function init() {
   }
   trailNeedsReset = true;
   renderFrame();
+  signalReady(true);
   revealCanvas();
 
   new IntersectionObserver(([entry]) => {
@@ -812,7 +842,9 @@ if (canvas && webglAvailable()) {
   init().catch((err) => {
     console.warn('[lotus-3d] WebGL indisponible, repli CSS.', err);
     canvas.style.display = 'none';
+    signalReady(false);
   });
-} else if (canvas) {
-  canvas.style.display = 'none';
+} else {
+  if (canvas) canvas.style.display = 'none';
+  signalReady(false);
 }
