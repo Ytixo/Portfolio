@@ -1,7 +1,7 @@
 /**
  * ==============================================================================
  * PAGE HOMELAB / SYSTÈME — NOAH BERTRAND
- * Inspecteur réseau interactif, navigation mobile, horloge, Lenis & curseur.
+ * Inspecteur réseau interactif, navigation mobile & défilement fluide (Lenis).
  * ==============================================================================
  */
 (() => {

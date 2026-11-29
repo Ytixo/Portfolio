@@ -516,11 +516,6 @@ em {
   color: rgba(18, 56, 95, 0.82);
 }
 
-/* ---------- Grain (désactivé pour performances optimales) ---------- */
-.grain {
-  display: none;
-}
-
 /* ---------- En-tête ---------- */
 .site-header {
   position: fixed;
@@ -2443,7 +2438,6 @@ em {
     overflow: auto !important;
   }
 
-  .grain,
   .marquee-track,
   .dot,
   .hero-cta span[aria-hidden="true"] {

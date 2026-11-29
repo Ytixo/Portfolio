@@ -1,7 +1,7 @@
 /**
  * ==============================================================================
  * PORTFOLIO — NOAH BERTRAND : rendu des données, interactions et animations
- * Dépendances (CDN, optionnelles) : GSAP + ScrollTrigger, Lenis.
+ * Dépendances locales (optionnelles) : GSAP + ScrollTrigger, Lenis.
  * Le site reste entièrement utilisable si elles ne se chargent pas.
  * ==============================================================================
  */
