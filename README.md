@@ -24,12 +24,12 @@ Portfolio/
     │   ├── site.css             # Design system « Ciel & Nuage Rose » (accueil + base commune)
     │   └── systeme.css          # Styles spécifiques à systeme.html
     ├── js/
-    │   ├── webgl-support.js     # Détection de disponibilité WebGL partagée
+    │   ├── webgl-support.js     # Détection WebGL, resize régulé et nextFrame partagés
     │   ├── projects-data.js     # Données : PROFILE_DATA, PROJECTS_DATA, IMAGE_DIMENSIONS
     │   ├── site-common.js       # Logique partagée (email, CV, hauteur d'en-tête, menu mobile)
     │   ├── app.js               # Accueil : intro, Lenis, filtres, panneau projet, visionneuse
     │   ├── preloader-3d.js      # Intro WebGL : tunnel de cumulus procéduraux (passable)
-    │   ├── hero-3d.js           # Scène WebGL du hero : cumulus volumétriques
+    │   ├── hero-3d.js           # Scène WebGL du hero : ciel en fragment shader fBm et entrée paradis
     │   ├── lotus-3d.js          # Scène WebGL d'#apropos : lotus nacré + traînée lumineuse
     │   └── systeme.js           # Inspecteur réseau interactif de systeme.html
     ├── fonts/                   # Polices WOFF2 auto-hébergées (Instrument Serif, Inter, JetBrains Mono)

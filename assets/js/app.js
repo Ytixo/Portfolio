@@ -993,10 +993,10 @@
     );
   }
 
-  function revealPage(instant = false) {
+  function revealPage(instant = false, fromSkip = false) {
     if (NB.appReadyFired) return;
     NB.appReadyFired = true;
-    window.dispatchEvent(new CustomEvent('app:ready', { detail: { instant } }));
+    window.dispatchEvent(new CustomEvent('app:ready', { detail: { instant, fromSkip } }));
   }
 
   function unlockScroll() {
@@ -1013,8 +1013,8 @@
     window.dispatchEvent(new CustomEvent('preloader:done', { detail: { instant } }));
   }
 
-  function announceReady(instant = false) {
-    revealPage(instant);
+  function announceReady(instant = false, fromSkip = false) {
+    revealPage(instant, fromSkip);
     unlockScroll();
     notifyPreloaderDone(instant);
   }
@@ -1027,10 +1027,14 @@
   function runPreloader() {
     const pre = $('#preloader');
     if (!pre || shouldSkipPreloader()) {
+      NB.introSkippedAuto = true;
+      NB.introSkippedByUser = false;
       pre?.remove();
-      announceReady(true);
+      announceReady(true, false);
       return;
     }
+    NB.introSkippedAuto = false;
+    NB.introSkippedByUser = false;
 
     const countEl = $('#preloader-count');
     const barEl = $('#preloader-bar');
@@ -1118,9 +1122,10 @@
       clearTimeout(safetyTimer);
     };
 
-    const finishPreloader = ({ instant = false } = {}) => {
+    const finishPreloader = ({ instant = false, fromSkip = false } = {}) => {
       if (finished) return;
       finished = true;
+      if (fromSkip) NB.introSkippedByUser = true;
       gsap.ticker.remove(tickCounter);
       cleanupSkip();
       markIntroSeen();
@@ -1130,7 +1135,7 @@
       window.dispatchEvent(new Event('preloader:stop'));
       window.dispatchEvent(new Event('preloader:dispose'));
       if (instant) window.dispatchEvent(new Event('preloader:skip'));
-      revealPage(instant);
+      revealPage(instant, fromSkip);
       unlockScroll();
       notifyPreloaderDone(instant);
     };
@@ -1152,12 +1157,15 @@
 
       if (pre.classList.contains('preloader--3d')) {
         gsap.set('#preloader-canvas', { transition: 'none' });
-        exitTl.to(flight, { v: 1, duration: 1.9, ease: 'power2.inOut' }, 0.05)
-          .to('.preloader-sky', { opacity: 0, duration: 0.9, ease: 'sine.inOut' }, 1.05)
+        exitTl.to(flight, { v: 1, duration: 1.75, ease: 'power2.inOut' }, 0.05)
+          .to('.preloader-sky', { opacity: 0, duration: 0.95, ease: 'sine.inOut' }, 1.0)
+          .to('#preloader-canvas', { opacity: 0, duration: 1.35, ease: 'sine.inOut' }, 1.2)
           .add(() => {
-            if (!finished) revealPage(false);
-          }, 1.25)
-          .to('#preloader-canvas', { opacity: 0, duration: 1.0, ease: 'sine.inOut' }, 1.25);
+            if (finished) return;
+            // Couper la boucle WebGL d'intro avant de lancer le ciel du hero (zéro chevauchement GPU)
+            window.dispatchEvent(new Event('preloader:stop'));
+            revealPage(false);
+          }, 1.65);
       } else {
         if (pre.classList.contains('preloader--fallback')) {
           gsap.set('.preloader-cloud', { transition: 'none' });
@@ -1179,7 +1187,7 @@
       e.stopImmediatePropagation();
       window.addEventListener('click', swallowNextClick, true);
       swallowTimer = setTimeout(() => window.removeEventListener('click', swallowNextClick, true), 500);
-      finishPreloader({ instant: true });
+      finishPreloader({ instant: true, fromSkip: true });
     };
 
     const onKeySkip = (e) => {
@@ -1187,7 +1195,7 @@
       e.preventDefault();
       e.stopPropagation();
       e.stopImmediatePropagation();
-      finishPreloader({ instant: true });
+      finishPreloader({ instant: true, fromSkip: true });
     };
 
     pre.addEventListener('pointerdown', onPointerSkip);
