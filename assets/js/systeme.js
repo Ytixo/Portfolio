@@ -124,16 +124,7 @@ Station cible   : <span class="c-val">PC Arch Linux (LAN)</span>`
   }
 
   function initChrome() {
-    const getHeaderHeight = () => Math.round($('#site-header')?.getBoundingClientRect().height || 76);
-    const syncHeaderHeightVar = () => {
-      document.documentElement.style.setProperty('--header-h', `${getHeaderHeight()}px`);
-    };
-    syncHeaderHeightVar();
-    if (typeof window.onViewportResize === 'function') {
-      window.onViewportResize(syncHeaderHeightVar);
-    } else {
-      window.addEventListener('resize', syncHeaderHeightVar, { passive: true });
-    }
+    window.SiteCommon?.bindHeaderHeightSync();
 
     let lenis = null;
     if (!reduceMotion && !isTouchOnly && typeof window.Lenis !== 'undefined') {
@@ -142,49 +133,9 @@ Station cible   : <span class="c-val">PC Arch Linux (LAN)</span>`
       requestAnimationFrame(raf);
     }
 
-    const menu = $('#mobile-menu');
-    const toggle = $('#menu-toggle');
-    const mainEl = $('#main');
-    const footerEl = $('#site-footer');
-    if (menu) menu.inert = true;
-
-    const setMenu = (open, { restoreFocus = false } = {}) => {
-      if (!menu || !toggle) return;
-      if (menu.classList.contains('is-open') === open) return;
-      menu.classList.toggle('is-open', open);
-      menu.inert = !open;
-      toggle.setAttribute('aria-expanded', String(open));
-      toggle.textContent = open ? 'Fermer' : 'Menu';
-      document.documentElement.classList.toggle('is-locked', open);
-      if (mainEl) mainEl.inert = open;
-      if (footerEl) footerEl.inert = open;
-      if (lenis) { if (open) lenis.stop(); else lenis.start(); }
-      if (open) {
-        menu.querySelector('a')?.focus({ preventScroll: true });
-      } else if (restoreFocus) {
-        toggle.focus({ preventScroll: true });
-      }
-    };
-
-    toggle?.addEventListener('click', () => {
-      const willOpen = !menu.classList.contains('is-open');
-      setMenu(willOpen, { restoreFocus: !willOpen });
-    });
-    menu?.querySelectorAll('a:not([href^="#"])').forEach((a) => {
-      a.addEventListener('click', () => setMenu(false));
-    });
-    document.addEventListener('keydown', (e) => {
-      if (!menu?.classList.contains('is-open')) return;
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        setMenu(false, { restoreFocus: true });
-      } else if (e.key === 'Tab') {
-        const focusables = [toggle, ...$$('a[href]', menu)].filter((el) => el && el.offsetParent !== null);
-        if (!focusables.length) return;
-        const first = focusables[0];
-        const last = focusables[focusables.length - 1];
-        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    const menuCtrl = window.SiteCommon?.initMobileMenu({
+      onToggle: (open) => {
+        if (lenis) { if (open) lenis.stop(); else lenis.start(); }
       }
     });
 
@@ -193,11 +144,12 @@ Station cible   : <span class="c-val">PC Arch Linux (LAN)</span>`
         const target = document.getElementById(a.getAttribute('href').slice(1));
         if (!target) return;
         e.preventDefault();
-        setMenu(false);
+        menuCtrl?.closeMenu();
         const anchor = target.id === 'accueil-infra'
           ? target
           : (target.querySelector('.section-head, .container') || target);
-        const offsetPx = target.id === 'accueil-infra' ? 0 : getHeaderHeight() + 16;
+        const headerH = window.SiteCommon ? window.SiteCommon.getHeaderHeight() : 76;
+        const offsetPx = target.id === 'accueil-infra' ? 0 : headerH + 16;
         if (lenis) {
           lenis.scrollTo(anchor, { offset: -offsetPx, duration: 1.2 });
         } else {

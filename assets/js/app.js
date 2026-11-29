@@ -153,10 +153,7 @@
   }
 
   function initCvLinks() {
-    if (typeof PROFILE_DATA === 'undefined' || !PROFILE_DATA.cvPath) return;
-    $$('[data-cv-link]').forEach((a) => {
-      a.setAttribute('href', PROFILE_DATA.cvPath);
-    });
+    window.SiteCommon?.hydrateCvLinks();
   }
 
   function initProjectFilters() {
@@ -240,12 +237,7 @@
   }
 
   function getHeaderHeight() {
-    return Math.round($('#site-header')?.getBoundingClientRect().height || 76);
-  }
-
-  function syncHeaderHeightVar() {
-    const h = getHeaderHeight();
-    document.documentElement.style.setProperty('--header-h', `${h}px`);
+    return window.SiteCommon ? window.SiteCommon.getHeaderHeight() : Math.round($('#site-header')?.getBoundingClientRect().height || 76);
   }
 
   function getScrollAnchor(target) {
@@ -336,40 +328,16 @@
   let closeMobileMenu = () => {};
 
   function initNav() {
-    syncHeaderHeightVar();
-    if (typeof window.onViewportResize === 'function') {
-      window.onViewportResize(syncHeaderHeightVar);
-    } else {
-      window.addEventListener('resize', syncHeaderHeightVar, { passive: true });
-    }
-    const menu = $('#mobile-menu');
-    const toggle = $('#menu-toggle');
-    if (menu) menu.inert = true;
-
-    const setMenu = (open, { restoreFocus = false } = {}) => {
-      if (!menu || !toggle) return;
-      if (menu.classList.contains('is-open') === open) return;
-      menu.classList.toggle('is-open', open);
-      toggle.setAttribute('aria-expanded', String(open));
-      toggle.textContent = open ? 'Fermer' : 'Menu';
-      lockScroll(open);
-      syncInertState();
-      if (open) {
-        menu.querySelector('a')?.focus({ preventScroll: true });
-      } else if (restoreFocus) {
-        toggle.focus({ preventScroll: true });
+    window.SiteCommon?.bindHeaderHeightSync();
+    const menuCtrl = window.SiteCommon?.initMobileMenu({
+      manageInert: false,
+      bindKeyboard: false,
+      onToggle: (open) => {
+        lockScroll(open);
+        syncInertState();
       }
-    };
-
-    closeMobileMenu = (opts) => setMenu(false, opts);
-
-    toggle?.addEventListener('click', () => {
-      const willOpen = !menu.classList.contains('is-open');
-      setMenu(willOpen, { restoreFocus: !willOpen });
     });
-    menu?.querySelectorAll('a:not([href^="#"])').forEach((a) => {
-      a.addEventListener('click', () => setMenu(false));
-    });
+    if (menuCtrl) closeMobileMenu = menuCtrl.closeMenu;
 
     $$('a[href^="#"]').forEach((a) => {
       a.addEventListener('click', (e) => {
@@ -378,7 +346,7 @@
         const target = document.getElementById(id.slice(1));
         if (!target) return;
         e.preventDefault();
-        setMenu(false);
+        closeMobileMenu();
         scrollToTarget(target);
       });
     });
@@ -735,22 +703,9 @@
     toastTimer = setTimeout(() => el.classList.remove('is-visible'), 2600);
   }
 
-  function getProfileEmail() {
-    if (typeof PROFILE_DATA === 'undefined') return '';
-    if (Array.isArray(PROFILE_DATA.emailParts) && PROFILE_DATA.emailParts.length === 2) {
-      return `${PROFILE_DATA.emailParts[0]}@${PROFILE_DATA.emailParts[1]}`;
-    }
-    return PROFILE_DATA.email || '';
-  }
-
   function initContact() {
-    const email = getProfileEmail();
+    const email = window.SiteCommon ? window.SiteCommon.hydrateEmailLinks() : '';
     if (!email) return;
-
-    $$('[data-email-link]').forEach((a) => {
-      a.setAttribute('href', `mailto:${email}`);
-      if (a.hasAttribute('data-email-display')) a.textContent = email;
-    });
 
     const btn = $('#copy-email');
     if (!btn) return;
