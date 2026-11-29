@@ -878,6 +878,7 @@
         onUpdate: (self) => {
           NB.manifestoProgress = self.progress;
           if (progressBar) progressBar.style.transform = `scaleX(${self.progress})`;
+          window.dispatchEvent(new CustomEvent('manifesto:progress', { detail: self.progress }));
         }
       });
     }

@@ -446,10 +446,9 @@ function createSparkles(count) {
 }
 
 /* ------------------------------------------------------------------ */
-function getSectionProgress() {
-  const nb = window.NB;
-  if (nb && typeof nb.manifestoProgress === 'number') {
-    return THREE.MathUtils.clamp(nb.manifestoProgress, 0, 1);
+function readSectionProgress() {
+  if (typeof NB.manifestoProgress === 'number') {
+    return THREE.MathUtils.clamp(NB.manifestoProgress, 0, 1);
   }
   if (!section) return 0.5;
   const r = section.getBoundingClientRect();
@@ -563,7 +562,9 @@ async function init() {
   /* ---------- Mise à jour traînée (vitesse plafonnée, longueur bornée, fondu) ---------- */
   const head = new THREE.Vector3();
   const lastHead = new THREE.Vector3();
-  const MAX_PROGRESS_RATE = 0.45; // progression/s max (indépendant du framerate)
+  const FOLLOW_K = 6.5;
+  const MIN_MAX_SPEED = 0.5; // progression/s plancher (rattrapage max en 0,8 s)
+  const MAX_CATCHUP_S = 0.8;
   let trailNeedsReset = true;
   let speedSmooth = 0;
   let trailFade = 0;
@@ -628,7 +629,7 @@ async function init() {
     const overspeedFade = 1 - smooth(speedSmooth, 2.2, 4.0) * 0.55;
     const targetOpacity = (0.26 + speedFactor * 0.44) * trailFade * overspeedFade;
     const u = trail.mat.uniforms;
-    u.uOpacity.value += (targetOpacity - u.uOpacity.value) * Math.min(1, dt * 6);
+    u.uOpacity.value += (targetOpacity - u.uOpacity.value) * (1 - Math.exp(-6 * dt));
     u.uTime.value = time;
   }
 
@@ -677,36 +678,39 @@ async function init() {
     s.geo.attributes.aHue.needsUpdate = true;
   }
 
-  /* ---------- Boucle ---------- */
+  /* ---------- Boucle & progression cible (hors renderFrame) ---------- */
   let visible = false;
+  let wasOffscreen = true;
   let rafId = 0;
   const clock = new THREE.Clock();
   let time = 0;
+  let targetProgress = reduceMotion ? 0.5 : readSectionProgress();
   let smoothProgress = reduceMotion ? 0.5 : 0;
-  let catchup = null;
   const petalDummy = new THREE.Object3D();
   petalDummy.rotation.order = 'YXZ';
+
+  function syncTargetProgress(explicitValue) {
+    if (reduceMotion) {
+      targetProgress = 0.5;
+      return;
+    }
+    if (typeof explicitValue === 'number' && Number.isFinite(explicitValue)) {
+      targetProgress = THREE.MathUtils.clamp(explicitValue, 0, 1);
+      return;
+    }
+    targetProgress = readSectionProgress();
+  }
 
   function renderFrame() {
     const dt = Math.min(clock.getDelta(), 0.05);
 
-    if (!(window.NB && window.NB.anchorJumping)) {
-      if (!reduceMotion) time += dt;
-
-      const target = reduceMotion ? 0.5 : getSectionProgress();
-      if (catchup) {
-        catchup.elapsed += dt;
-        const u = Math.min(1, catchup.elapsed / catchup.duration);
-        const eased = 1 - Math.pow(1 - u, 3);
-        smoothProgress = THREE.MathUtils.lerp(catchup.start, target, eased);
-        if (u >= 1) catchup = null;
-      } else if (!reduceMotion && Math.abs(target - smoothProgress) > 0.35) {
-        smoothProgress = target;
-        trailNeedsReset = true;
-      } else {
-        const follow = 1 - Math.exp(-dt * 5.5);
-        const maxStep = MAX_PROGRESS_RATE * dt;
-        const step = THREE.MathUtils.clamp((target - smoothProgress) * follow, -maxStep, maxStep);
+    if (!(NB && NB.anchorJumping)) {
+      if (!reduceMotion) {
+        time += dt;
+        const diff = targetProgress - smoothProgress;
+        const follow = 1 - Math.exp(-FOLLOW_K * dt);
+        const maxStep = Math.max(MIN_MAX_SPEED, Math.abs(diff) / MAX_CATCHUP_S) * dt;
+        const step = THREE.MathUtils.clamp(diff * follow, -maxStep, maxStep);
         smoothProgress += step;
       }
 
@@ -744,11 +748,14 @@ async function init() {
 
       if (!reduceMotion) {
         head.set(carrier.position.x, carrier.position.y, -0.35);
-        if (trailNeedsReset) resetTrail();
+        const jumpLimit = Math.max(layout.ampX * 0.55, 0.25 * layout.scale);
+        if (trailNeedsReset || head.distanceTo(lastHead) > jumpLimit) {
+          resetTrail();
+        }
         const vx = dt > 0 ? THREE.MathUtils.clamp((head.x - lastHead.x) / dt, -4, 4) : 0;
         const vy = dt > 0 ? THREE.MathUtils.clamp((head.y - lastHead.y) / dt, -4, 4) : 0;
         lastHead.copy(head);
-        speedSmooth += (Math.min(Math.hypot(vx, vy), 4) - speedSmooth) * Math.min(1, dt * 6);
+        speedSmooth += (Math.min(Math.hypot(vx, vy), 4) - speedSmooth) * (1 - Math.exp(-6 * dt));
         updateTrail(dt, time);
         updateSparks(dt, vx, vy);
       }
@@ -788,17 +795,25 @@ async function init() {
     return;
   }
 
+  window.addEventListener('manifesto:progress', (ev) => {
+    syncTargetProgress(ev.detail);
+  });
+  if (typeof NB.manifestoProgress !== 'number') {
+    window.addEventListener('scroll', () => syncTargetProgress(), { passive: true });
+  }
+  onResize(() => syncTargetProgress());
+
   window.addEventListener('anchor:done', () => {
-    catchup = null;
-    smoothProgress = reduceMotion ? 0.5 : getSectionProgress();
+    syncTargetProgress();
+    smoothProgress = targetProgress;
     trailNeedsReset = true; // évite une longue traînée parasite après un saut d'ancre
   });
 
-  function startLoop() {
+  function startLoop({ snap = false } = {}) {
     if (!rafId && visible && !document.hidden) {
       clock.getDelta();
-      if (!catchup) {
-        smoothProgress = getSectionProgress();
+      if (snap) {
+        smoothProgress = targetProgress;
         trailNeedsReset = true;
       }
       rafId = requestAnimationFrame(renderFrame);
@@ -813,28 +828,41 @@ async function init() {
   }
 
   // Premier rendu invisible (canvas à opacity: 0) : force la compilation hors transition puis fondu
+  syncTargetProgress();
   const secRect = section ? section.getBoundingClientRect() : null;
   const alreadyVisible = Boolean(secRect && secRect.top < window.innerHeight && secRect.bottom > 0);
-  if (alreadyVisible && getSectionProgress() > 0.02) {
+  visible = alreadyVisible;
+  wasOffscreen = !alreadyVisible;
+  if (alreadyVisible && targetProgress > 0.02) {
+    // Section déjà visible (ex. limite 3 s dépassée) : partir de l'état initial et rattraper pendant le fondu
     smoothProgress = 0;
-    catchup = { elapsed: 0, duration: 0.6, start: 0 };
   } else {
-    smoothProgress = getSectionProgress();
+    smoothProgress = targetProgress;
   }
   trailNeedsReset = true;
+  clock.getDelta();
   renderFrame();
   signalReady(true);
   revealCanvas();
 
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
-    if (visible) startLoop();
-    else stopLoop();
+    if (visible) {
+      syncTargetProgress();
+      startLoop({ snap: wasOffscreen });
+      wasOffscreen = false;
+    } else {
+      wasOffscreen = true;
+      stopLoop();
+    }
   }, { rootMargin: '120px 0px' }).observe(section || canvas);
 
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) stopLoop();
-    else startLoop();
+    else {
+      syncTargetProgress();
+      startLoop({ snap: false });
+    }
   });
 }
 
